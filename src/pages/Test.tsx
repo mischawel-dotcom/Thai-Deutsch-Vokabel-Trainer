@@ -42,7 +42,7 @@ import {
   PotpourriSessionView,
   PotpourriStartDialog,
 } from "../features/potpourri";
-import type { PotpourriCard } from "../features/potpourri";
+import type { PotpourriCard, PotpourriPoolMode } from "../features/potpourri";
 import { NumberQuickStartDialog } from "../features/test/components/NumberQuickStartDialog";
 import { LessonTestDialog } from "../features/test/components/LessonTestDialog";
 import { SessionActionConfirmDialog } from "../features/test/components/SessionActionConfirmDialog";
@@ -123,6 +123,7 @@ export default function Test() {
   const [oftenWrongLimit, setOftenWrongLimit] = useState<string>("10");
   const [potpourriDialogOpen, setPotpourriDialogOpen] = useState<boolean>(false);
   const [potpourriLimit, setPotpourriLimit] = useState<string>("");
+  const [potpourriPoolMode, setPotpourriPoolMode] = useState<PotpourriPoolMode>("recent");
   const [potpourriSession, setPotpourriSession] = useState<{
     pool: PotpourriCard[];
     learnedPool: PotpourriCard[];
@@ -845,7 +846,7 @@ export default function Test() {
   async function startPotpourriSession() {
     const parsedLimit = potpourriLimit.trim() ? Number.parseInt(potpourriLimit, 10) : NaN;
     const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 20;
-    const result = await loadPotpourriCards(limit);
+    const result = await loadPotpourriCards(limit, potpourriPoolMode);
     if (!result.ok) {
       setStatus(result.message);
       return;
@@ -2082,6 +2083,8 @@ export default function Test() {
         onOpenChange={setPotpourriDialogOpen}
         limit={potpourriLimit}
         onLimitChange={setPotpourriLimit}
+        poolMode={potpourriPoolMode}
+        onPoolModeChange={setPotpourriPoolMode}
         onStart={() => void startPotpourriSession()}
       />
 
