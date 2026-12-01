@@ -10,6 +10,7 @@ type SrsProgress = {
   dueAt: number;
   lastGrade?: number;
   lastReviewed?: number;
+  wrongCount?: number;
   updatedAt: number;
 };
 
@@ -27,18 +28,29 @@ export function nextProgress(prev: SrsProgress | undefined, grade: Grade): SrsPr
     intervalDays: 0,
     repetitions: 0,
     dueAt: now,
+    wrongCount: 0,
     updatedAt: now,
   };
 
   let ease = p.ease;
   let repetitions = p.repetitions;
   let intervalDays = p.intervalDays;
+  const wrongCount = p.wrongCount ?? 0;
 
   if (grade === 0) {
     repetitions = 0;
     intervalDays = 0;
     ease = clamp(ease - 0.2, 1.3, 3.0);
-    return { ...p, ease, repetitions, intervalDays, dueAt: now + 10 * 60 * 1000, lastGrade: grade, updatedAt: now };
+    return {
+      ...p,
+      ease,
+      repetitions,
+      intervalDays,
+      wrongCount: wrongCount + 1,
+      dueAt: now + 10 * 60 * 1000,
+      lastGrade: grade,
+      updatedAt: now,
+    };
   }
 
   repetitions += 1;
@@ -52,7 +64,16 @@ export function nextProgress(prev: SrsProgress | undefined, grade: Grade): SrsPr
     intervalDays = Math.max(1, Math.round(intervalDays * mult));
   }
 
-  return { ...p, ease, repetitions, intervalDays, dueAt: now + intervalDays * DAY, lastGrade: grade, updatedAt: now };
+  return {
+    ...p,
+    ease,
+    repetitions,
+    intervalDays,
+    wrongCount,
+    dueAt: now + intervalDays * DAY,
+    lastGrade: grade,
+    updatedAt: now,
+  };
 }
 
 export async function ensureProgress(entryId: number) {
@@ -65,6 +86,7 @@ export async function ensureProgress(entryId: number) {
     intervalDays: 0,
     repetitions: 0,
     dueAt: now,
+    wrongCount: 0,
     updatedAt: now,
   });
 }
@@ -85,6 +107,7 @@ export async function ensureProgressForEntries(entryIds: number[]) {
       intervalDays: 0,
       repetitions: 0,
       dueAt: now,
+      wrongCount: 0,
       updatedAt: now,
     }));
 
@@ -109,6 +132,7 @@ export async function ensureProgressForNumberEntries(entryIds: number[]) {
       intervalDays: 0,
       repetitions: 0,
       dueAt: now,
+      wrongCount: 0,
       updatedAt: now,
     }));
 
@@ -133,6 +157,7 @@ export async function ensureProgressForSentenceEntries(entryIds: number[]) {
       intervalDays: 0,
       repetitions: 0,
       dueAt: now,
+      wrongCount: 0,
       updatedAt: now,
     }));
 

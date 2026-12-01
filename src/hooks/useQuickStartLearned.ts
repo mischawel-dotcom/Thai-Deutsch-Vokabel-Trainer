@@ -8,6 +8,7 @@ import {
   buildQuickStartSessionPayload,
   filterDueOrUnfinishedLearnedIds,
   normalizeOptionalLimit,
+  selectOftenWrongVocabIds,
   selectRecentlyLearnedVocabIds,
 } from "./quickStartShared";
 
@@ -21,6 +22,8 @@ interface QuickStartLearnedOptions {
   includeAllLearned?: boolean;
   /** Neueste gelernte/getestete Karten statt Fälligkeitsfilter */
   recentLearned?: boolean;
+  /** Gelernte Karten mit höchstem wrongCount zuerst */
+  oftenWrong?: boolean;
   limit?: number;
 }
 
@@ -39,6 +42,7 @@ export function useQuickStartLearned({
       const vocab = await db.vocab.toArray();
       const includeAllLearned = options?.includeAllLearned ?? false;
       const recentLearned = options?.recentLearned ?? false;
+      const oftenWrong = options?.oftenWrong ?? false;
       const limit = normalizeOptionalLimit(options?.limit);
 
       // Ensure progress fuer alle
@@ -49,7 +53,15 @@ export function useQuickStartLearned({
 
       let ids: number[] = [];
 
-      if (recentLearned) {
+      if (oftenWrong) {
+        ids = await selectOftenWrongVocabIds(vocab, limit);
+        if (ids.length === 0) {
+          setStatus(
+            "Keine gelernten Karten für „Kritische Karten“. Lerne zuerst Karten auf der Seite 'Lernen'."
+          );
+          return;
+        }
+      } else if (recentLearned) {
         const recentLimit = limit ?? 10;
         ids = await selectRecentlyLearnedVocabIds(vocab, recentLimit);
         if (ids.length === 0) {
@@ -83,22 +95,25 @@ export function useQuickStartLearned({
       // Update allVocab damit current die Karten finden kann
       setAllVocab(vocab);
 
-      const cardsToUse = recentLearned
-        ? shuffle(ids)
-        : limit
-          ? shuffle(ids).slice(0, limit)
-          : shuffle(ids);
+      const cardsToUse =
+        oftenWrong || recentLearned
+          ? shuffle(ids)
+          : limit
+            ? shuffle(ids).slice(0, limit)
+            : shuffle(ids);
 
       dispatchSession({
         type: "set",
         payload: buildQuickStartSessionPayload(cardsToUse),
       });
 
-      const modeLabel = recentLearned
-        ? "zuletzt gelernte Karten"
-        : includeAllLearned
-          ? "gelernte Karten"
-          : "noch nicht 5x richtige Karten";
+      const modeLabel = oftenWrong
+        ? "Karten mit den meisten Fehlern"
+        : recentLearned
+          ? "zuletzt gelernte Karten"
+          : includeAllLearned
+            ? "gelernte Karten"
+            : "noch nicht 5x richtige Karten";
       setStatus(`Session gestartet: ${cardsToUse.length} ${modeLabel}`);
     },
     [dispatchSession, setAllVocab, setStatus]

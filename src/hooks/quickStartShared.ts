@@ -69,6 +69,41 @@ export async function selectRecentlyLearnedVocabIds(
   return ranked.slice(0, safeLimit).map((entry) => entry.id as number);
 }
 
+/**
+ * Gelernte Karten (`viewed`) nach Fehlerhäufigkeit: wrongCount absteigend,
+ * bei Gleichstand länger nicht gesehen zuerst (`lastReviewed` aufsteigend, fehlend = 0).
+ */
+export async function selectOftenWrongVocabIds(
+  vocab: VocabEntry[],
+  limit: number | undefined
+): Promise<number[]> {
+  const learnedIds = vocab
+    .filter((entry) => entry.viewed === true && typeof entry.id === "number")
+    .map((entry) => entry.id as number);
+  if (learnedIds.length === 0) return [];
+
+  const progressRows = await db.progress.bulkGet(learnedIds);
+  const ranked = learnedIds
+    .map((id, idx) => {
+      const row = progressRows[idx];
+      const wrongCount = typeof row?.wrongCount === "number" ? row.wrongCount : 0;
+      const lastReviewed =
+        typeof row?.lastReviewed === "number" && row.lastReviewed > 0 ? row.lastReviewed : 0;
+      return { id, wrongCount, lastReviewed };
+    })
+    .sort((a, b) => {
+      if (b.wrongCount !== a.wrongCount) return b.wrongCount - a.wrongCount;
+      if (a.lastReviewed !== b.lastReviewed) return a.lastReviewed - b.lastReviewed;
+      return a.id - b.id;
+    });
+
+  if (limit === undefined) {
+    return ranked.map((row) => row.id);
+  }
+  const safeLimit = Math.max(1, Math.floor(limit));
+  return ranked.slice(0, safeLimit).map((row) => row.id);
+}
+
 export function buildQuickStartSessionPayload(ids: number[]) {
   const currentRound = shuffle(ids);
   return {

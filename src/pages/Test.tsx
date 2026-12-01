@@ -34,6 +34,10 @@ import {
   RecentLearnedQuickStartDialog,
 } from "../features/test/components/RecentLearnedQuickStartDialog";
 import {
+  ALL_OFTEN_WRONG_LIMIT,
+  OftenWrongQuickStartDialog,
+} from "../features/test/components/OftenWrongQuickStartDialog";
+import {
   loadPotpourriCards,
   PotpourriSessionView,
   PotpourriStartDialog,
@@ -115,6 +119,8 @@ export default function Test() {
   const [quickStartDialogOpen, setQuickStartDialogOpen] = useState<boolean>(false);
   const [recentLearnedDialogOpen, setRecentLearnedDialogOpen] = useState<boolean>(false);
   const [recentLearnedLimit, setRecentLearnedLimit] = useState<string>("10");
+  const [oftenWrongDialogOpen, setOftenWrongDialogOpen] = useState<boolean>(false);
+  const [oftenWrongLimit, setOftenWrongLimit] = useState<string>("10");
   const [potpourriDialogOpen, setPotpourriDialogOpen] = useState<boolean>(false);
   const [potpourriLimit, setPotpourriLimit] = useState<string>("");
   const [potpourriSession, setPotpourriSession] = useState<{
@@ -817,6 +823,25 @@ export default function Test() {
     setRecentLearnedDialogOpen(false);
   }
 
+  function startOftenWrongSession() {
+    setSessionMode("vocab");
+    setSessionRequiredStreak(1);
+    if (oftenWrongLimit === ALL_OFTEN_WRONG_LIMIT) {
+      void quickStartLearnedHook({
+        oftenWrong: true,
+      });
+    } else {
+      const parsedLimit = oftenWrongLimit.trim() ? Number.parseInt(oftenWrongLimit, 10) : NaN;
+      const wrongLimit =
+        Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
+      void quickStartLearnedHook({
+        oftenWrong: true,
+        limit: wrongLimit,
+      });
+    }
+    setOftenWrongDialogOpen(false);
+  }
+
   async function startPotpourriSession() {
     const parsedLimit = potpourriLimit.trim() ? Number.parseInt(potpourriLimit, 10) : NaN;
     const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 20;
@@ -1200,6 +1225,15 @@ export default function Test() {
               aria-label="Schnellstart: Zuletzt gelernt testen"
             >
               🕐 Zuletzt gelernt testen
+            </Button>
+            <Button
+              onClick={() => setOftenWrongDialogOpen(true)}
+              size="lg"
+              className="w-full h-12 text-base font-semibold bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800"
+              title="Gelernte Karten mit den meisten Fehlern zuerst"
+              aria-label="Schnellstart: Kritische Karten testen"
+            >
+              ⚡ Kritische Karten
             </Button>
             <Button
               onClick={() => setPotpourriDialogOpen(true)}
@@ -2029,6 +2063,18 @@ export default function Test() {
         limit={recentLearnedLimit}
         onLimitChange={setRecentLearnedLimit}
         onStart={startRecentLearnedSession}
+      />
+
+      <OftenWrongQuickStartDialog
+        open={oftenWrongDialogOpen}
+        onOpenChange={setOftenWrongDialogOpen}
+        direction={direction}
+        onDirectionChange={handleTestDirectionChange}
+        showTransliteration={showTransliteration}
+        onShowTransliterationChange={setShowTransliteration}
+        limit={oftenWrongLimit}
+        onLimitChange={setOftenWrongLimit}
+        onStart={startOftenWrongSession}
       />
 
       <PotpourriStartDialog

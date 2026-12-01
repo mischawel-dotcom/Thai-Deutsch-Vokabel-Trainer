@@ -1,0 +1,359 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nong Chang – Erste Schritte (Vorschau)</title>
+    <style>
+      :root {
+        --bg: #f7f1e8;
+        --card: #fffdf9;
+        --ink: #2c241c;
+        --muted: #6b5e52;
+        --accent-soft: #fef3c7;
+        --line: #e8dccf;
+        --ok: #0f766e;
+        --warn: #b45309;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at top, #fff7ed 0%, transparent 55%),
+          linear-gradient(180deg, var(--bg), #efe4d6 100%);
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 3rem;
+      }
+      header {
+        text-align: center;
+        margin-bottom: 1rem;
+      }
+      header h1 {
+        margin: 0.4rem 0 0.25rem;
+        font-size: 1.45rem;
+      }
+      header p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .hero {
+        display: flex;
+        justify-content: center;
+        margin: 0.75rem 0 1.25rem;
+      }
+      .hero img {
+        width: min(280px, 70vw);
+        height: auto;
+        border-radius: 1.25rem;
+        box-shadow: 0 12px 40px rgba(44, 36, 28, 0.12);
+        background: #fff;
+      }
+      .status {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        padding: 0.85rem 1rem;
+        margin-bottom: 1rem;
+        font-size: 0.92rem;
+        line-height: 1.45;
+        color: var(--muted);
+      }
+      .status strong {
+        color: var(--ink);
+      }
+      .status .ok {
+        color: var(--ok);
+      }
+      .status .miss {
+        color: var(--warn);
+      }
+      .choices {
+        display: grid;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+      }
+      @media (min-width: 560px) {
+        .choices {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      button {
+        font: inherit;
+        cursor: pointer;
+        border-radius: 0.85rem;
+        border: 1px solid var(--line);
+        padding: 0.85rem 1rem;
+        background: var(--card);
+        color: var(--ink);
+        text-align: left;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+      }
+      button:hover:not(:disabled) {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 18px rgba(44, 36, 28, 0.08);
+      }
+      button.primary {
+        background: linear-gradient(135deg, #f59e0b, #d97706);
+        border-color: transparent;
+        color: #fff;
+        font-weight: 600;
+      }
+      button.secondary {
+        background: linear-gradient(135deg, #14b8a6, #0f766e);
+        border-color: transparent;
+        color: #fff;
+        font-weight: 600;
+      }
+      button.ghost {
+        background: transparent;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+      .panel {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 1rem;
+        padding: 1rem 1.1rem;
+        min-height: 12rem;
+      }
+      .label {
+        font-size: 0.75rem;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-bottom: 0.5rem;
+      }
+      #scriptText {
+        white-space: pre-wrap;
+        line-height: 1.55;
+        font-size: 1.02rem;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        align-items: center;
+      }
+      audio {
+        width: 100%;
+        margin-top: 0.75rem;
+      }
+      .hint {
+        margin-top: 0.85rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p>Vorschau · außerhalb der App</p>
+        <h1>Nong Chang stellt die App vor</h1>
+        <p>Stimme: Aufnahme deines Sohnes (wenn Dateien vorhanden)</p>
+      </header>
+
+      <div class="hero">
+        <img src="./look-C-thai.jpg" alt="Nong Chang – Look C" />
+      </div>
+
+      <section class="status" id="audioStatus">Prüfe Audio-Dateien …</section>
+
+      <section id="chooser" class="choices">
+        <button type="button" class="primary" data-path="A" id="btnA" disabled>
+          Ganz neu bei Thai<br />
+          <span style="font-weight: 400; opacity: 0.92; font-size: 0.9rem"
+            >Weg A · Anfänger</span
+          >
+        </button>
+        <button type="button" class="secondary" data-path="B" id="btnB" disabled>
+          Schon ein bisschen Thai<br />
+          <span style="font-weight: 400; opacity: 0.92; font-size: 0.9rem"
+            >Weg B · Wiedereinsteiger</span
+          >
+        </button>
+      </section>
+
+      <section id="player" class="panel hidden">
+        <div class="label" id="pathLabel">Weg</div>
+        <div id="scriptText"></div>
+        <audio id="audioEl" controls preload="metadata"></audio>
+        <div class="controls">
+          <button type="button" class="primary" id="btnPlay">▶ Anhören</button>
+          <button type="button" id="btnStop">Stopp</button>
+          <button type="button" class="ghost" id="btnBack">← Andere Wahl</button>
+        </div>
+        <p class="hint">
+          Dateien liegen unter <code>docs/nong-chang/audio/</code> – siehe
+          <code>audio/README.md</code>.
+        </p>
+      </section>
+    </main>
+
+    <script>
+      const EXTS = ["m4a", "mp3", "wav", "ogg"];
+
+      const PATHS = {
+        A: {
+          title: "Weg A · Anfänger",
+          base: "audio/path-A",
+          lines: [
+            "สวัสดีครับ!",
+            "Ich bin Nong Chang. Ich begleite dich beim Thai-Lernen in dieser App.",
+            "Du bist ganz neu bei Thai? Super. Wir gehen ganz langsam vor – erst ein paar Wörter hören und verstehen, Schrift kommt gleich danach.",
+            "Zuerst: Lernen, Vokabeln, Lektion 1. Nimm nur wenige Karten – zum Beispiel fünf bis zehn. Nutze die Lautschrift unter dem Thai und hör jede Karte an. Markiere eine Karte erst, wenn du sie verstehst.",
+            "Dann schau kurz bei Thai-Schrift vorbei: Mittelklasse-Konsonanten, Vokale Teil 1 und ein paar Leseübungen. Ziel ist nur: Silben erkennen – nicht alles auswendig.",
+            "Dann geh zu Tests. Nutze „Zuletzt gelernt“ oder den Test zu Lektion 1. So merkst du, was wirklich sitzt – nicht nur umgedreht.",
+            "Wenn du magst, lern danach Zahlen: erst null bis zwanzig, später null bis hundert. Das geht schnell und hilft im Alltag.",
+            "Tonregeln und Sätze kommen später, wenn die ersten Wörter sitzen. Ich bleibe dabei.",
+            "Lieber klein und regelmäßig als zu viel auf einmal.",
+            "พร้อมแล้วไหม?",
+          ],
+        },
+        B: {
+          title: "Weg B · Wiedereinsteiger",
+          base: "audio/path-B",
+          lines: [
+            "สวัสดีครับ!",
+            "Ich bin Nong Chang. Ich begleite dich beim Thai-Lernen in dieser App.",
+            "Du kannst schon ein bisschen Thai? Gut – dann nutzen wir, was du schon kannst, und stopfen Lücken.",
+            "Unter Thai-Schrift: zieh fehlende Buchstaben nach und mach die Tonregeln – erst die Erklärung, dann die Übung in drei Teilen. Merk dir: Bei Tonzeichen machen Mittelklasse und Hochklasse dasselbe. Die Tiefklasse weicht ab.",
+            "Dann absichern: Tests, fällige Karten oder deine aktuelle Lektion. Wechsle die Richtung – Thai zu Deutsch und Deutsch zu Thai. Ziel ist Abrufen, nicht nur Wiedererkennen.",
+            "Sobald genug Vokabeln getestet sind, schaltest du Sätze frei. Da wird aus Wörtern richtiges Thai.",
+            "Für den Alltag: Auf der Startseite „Heute fällig“. Wenn eine Lektion bereit ist – Examen. Spiele nur zur Abwechslung.",
+            "Lieber klein und regelmäßig als alles auf einmal. Wenn du unsicher bist, fang wie ein Anfänger an und komm später hierher zurück.",
+            "พร้อมแล้วไหม?",
+            "Los geht’s!",
+          ],
+        },
+      };
+
+      const statusEl = document.getElementById("audioStatus");
+      const chooser = document.getElementById("chooser");
+      const player = document.getElementById("player");
+      const pathLabel = document.getElementById("pathLabel");
+      const scriptText = document.getElementById("scriptText");
+      const audioEl = document.getElementById("audioEl");
+      const btnPlay = document.getElementById("btnPlay");
+      const btnStop = document.getElementById("btnStop");
+      const btnBack = document.getElementById("btnBack");
+      const btnA = document.getElementById("btnA");
+      const btnB = document.getElementById("btnB");
+
+      /** @type {Record<string, string|null>} */
+      const resolved = { A: null, B: null };
+      let currentPath = null;
+
+      function escapeHtml(s) {
+        return s
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;");
+      }
+
+      function probeUrl(url) {
+        return new Promise((resolve) => {
+          const a = new Audio();
+          let done = false;
+          const finish = (ok) => {
+            if (done) return;
+            done = true;
+            a.removeAttribute("src");
+            a.load();
+            resolve(ok ? url : null);
+          };
+          a.addEventListener("canplaythrough", () => finish(true), { once: true });
+          a.addEventListener("error", () => finish(false), { once: true });
+          a.preload = "metadata";
+          a.src = url + "?t=" + Date.now();
+        });
+      }
+
+      async function resolvePathAudio(base) {
+        for (const ext of EXTS) {
+          const url = `${base}.${ext}`;
+          const found = await probeUrl(url);
+          if (found) return found.split("?")[0];
+        }
+        return null;
+      }
+
+      async function checkAudio() {
+        resolved.A = await resolvePathAudio(PATHS.A.base);
+        resolved.B = await resolvePathAudio(PATHS.B.base);
+
+        const line = (key, label) =>
+          resolved[key]
+            ? `<div class="ok">✓ ${label}: <code>${resolved[key]}</code></div>`
+            : `<div class="miss">○ ${label}: fehlt – bitte <code>audio/path-${key}.m4a</code> (oder mp3/wav) ablegen</div>`;
+
+        statusEl.innerHTML = `
+          <strong>Audio-Status</strong>
+          ${line("A", "Weg A")}
+          ${line("B", "Weg B")}
+          <div style="margin-top:0.5rem">Anleitung: <code>docs/nong-chang/audio/README.md</code></div>
+        `;
+
+        btnA.disabled = !resolved.A;
+        btnB.disabled = !resolved.B;
+      }
+
+      function stopAudio() {
+        audioEl.pause();
+        audioEl.currentTime = 0;
+      }
+
+      function showPath(key) {
+        const src = resolved[key];
+        if (!src) return;
+        stopAudio();
+        currentPath = key;
+        const data = PATHS[key];
+        pathLabel.textContent = data.title;
+        scriptText.innerHTML = data.lines
+          .map((t) => `<p style="margin:0 0 0.75rem">${escapeHtml(t)}</p>`)
+          .join("");
+        audioEl.src = src;
+        audioEl.load();
+        chooser.classList.add("hidden");
+        player.classList.remove("hidden");
+      }
+
+      chooser.querySelectorAll("[data-path]").forEach((btn) => {
+        btn.addEventListener("click", () => showPath(btn.getAttribute("data-path")));
+      });
+
+      btnPlay.addEventListener("click", () => {
+        audioEl.play().catch(() => {});
+      });
+      btnStop.addEventListener("click", stopAudio);
+      btnBack.addEventListener("click", () => {
+        stopAudio();
+        currentPath = null;
+        player.classList.add("hidden");
+        chooser.classList.remove("hidden");
+      });
+
+      checkAudio();
+    </script>
+  </body>
+</html>
