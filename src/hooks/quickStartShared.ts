@@ -70,6 +70,23 @@ export async function selectRecentlyLearnedVocabIds(
 }
 
 /**
+ * Zufällige Auswahl aus gelernten Karten (`viewed === true`).
+ */
+export function selectRandomLearnedVocabIds(
+  vocab: VocabEntry[],
+  limit: number | undefined
+): number[] {
+  const learnedIds = vocab
+    .filter((entry) => entry.viewed === true && typeof entry.id === "number")
+    .map((entry) => entry.id as number);
+  if (learnedIds.length === 0) return [];
+  const shuffled = shuffle(learnedIds);
+  if (limit === undefined) return shuffled;
+  const safeLimit = Math.max(1, Math.floor(limit));
+  return shuffled.slice(0, Math.min(safeLimit, shuffled.length));
+}
+
+/**
  * Gelernte Karten (`viewed`) nach Fehlerhäufigkeit: wrongCount absteigend,
  * bei Gleichstand länger nicht gesehen zuerst (`lastReviewed` aufsteigend, fehlend = 0).
  */

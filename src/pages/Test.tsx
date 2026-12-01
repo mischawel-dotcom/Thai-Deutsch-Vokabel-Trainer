@@ -38,6 +38,10 @@ import {
   OftenWrongQuickStartDialog,
 } from "../features/test/components/OftenWrongQuickStartDialog";
 import {
+  ALL_VOCAB_MIX_LIMIT,
+  VocabMixQuickStartDialog,
+} from "../features/test/components/VocabMixQuickStartDialog";
+import {
   loadPotpourriCards,
   PotpourriSessionView,
   PotpourriStartDialog,
@@ -121,6 +125,8 @@ export default function Test() {
   const [recentLearnedLimit, setRecentLearnedLimit] = useState<string>("10");
   const [oftenWrongDialogOpen, setOftenWrongDialogOpen] = useState<boolean>(false);
   const [oftenWrongLimit, setOftenWrongLimit] = useState<string>("10");
+  const [vocabMixDialogOpen, setVocabMixDialogOpen] = useState<boolean>(false);
+  const [vocabMixLimit, setVocabMixLimit] = useState<string>("10");
   const [potpourriDialogOpen, setPotpourriDialogOpen] = useState<boolean>(false);
   const [potpourriLimit, setPotpourriLimit] = useState<string>("");
   const [potpourriPoolMode, setPotpourriPoolMode] = useState<PotpourriPoolMode>("recent");
@@ -843,6 +849,25 @@ export default function Test() {
     setOftenWrongDialogOpen(false);
   }
 
+  function startVocabMixSession() {
+    setSessionMode("vocab");
+    setSessionRequiredStreak(1);
+    if (vocabMixLimit === ALL_VOCAB_MIX_LIMIT) {
+      void quickStartLearnedHook({
+        randomLearned: true,
+      });
+    } else {
+      const parsedLimit = vocabMixLimit.trim() ? Number.parseInt(vocabMixLimit, 10) : NaN;
+      const mixLimit =
+        Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
+      void quickStartLearnedHook({
+        randomLearned: true,
+        limit: mixLimit,
+      });
+    }
+    setVocabMixDialogOpen(false);
+  }
+
   async function startPotpourriSession() {
     const parsedLimit = potpourriLimit.trim() ? Number.parseInt(potpourriLimit, 10) : NaN;
     const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 20;
@@ -1235,6 +1260,15 @@ export default function Test() {
               aria-label="Schnellstart: Kritische Karten testen"
             >
               ⚡ Kritische Karten
+            </Button>
+            <Button
+              onClick={() => setVocabMixDialogOpen(true)}
+              size="lg"
+              className="w-full h-12 text-base font-semibold bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800"
+              title="Zufällige gelernte Karten umdrehen und bewerten"
+              aria-label="Schnellstart: Vokabel Mix"
+            >
+              🎲 Vokabel Mix
             </Button>
             <Button
               onClick={() => setPotpourriDialogOpen(true)}
@@ -2076,6 +2110,18 @@ export default function Test() {
         limit={oftenWrongLimit}
         onLimitChange={setOftenWrongLimit}
         onStart={startOftenWrongSession}
+      />
+
+      <VocabMixQuickStartDialog
+        open={vocabMixDialogOpen}
+        onOpenChange={setVocabMixDialogOpen}
+        direction={direction}
+        onDirectionChange={handleTestDirectionChange}
+        showTransliteration={showTransliteration}
+        onShowTransliterationChange={setShowTransliteration}
+        limit={vocabMixLimit}
+        onLimitChange={setVocabMixLimit}
+        onStart={startVocabMixSession}
       />
 
       <PotpourriStartDialog
