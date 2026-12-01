@@ -7,12 +7,15 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import type { PotpourriPoolMode } from "./loadPotpourriCards";
 
 type PotpourriStartDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   limit: string;
   onLimitChange: (value: string) => void;
+  poolMode: PotpourriPoolMode;
+  onPoolModeChange: (mode: PotpourriPoolMode) => void;
   onStart: () => void;
 };
 
@@ -21,6 +24,8 @@ export function PotpourriStartDialog({
   onOpenChange,
   limit,
   onLimitChange,
+  poolMode,
+  onPoolModeChange,
   onStart,
 }: PotpourriStartDialogProps) {
   return (
@@ -32,12 +37,42 @@ export function PotpourriStartDialog({
         <DialogHeader>
           <DialogTitle>Vokabel-Potpourri</DialogTitle>
           <DialogDescription>
-            Die zuletzt gelernten Karten – Text Thai↔Deutsch oder Audio nur Thai→Deutsch, 4
-            Antworten, Zähler bis zum Ziel.
+            Text Thai↔Deutsch oder Audio nur Thai→Deutsch, 4 Antworten, Zähler bis zum Ziel.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-4">
+          <div className="space-y-2">
+            <p className="text-sm font-medium">Kartenauswahl</p>
+            <div className="flex flex-wrap items-center gap-2">
+              <Button
+                type="button"
+                size="sm"
+                variant={poolMode === "recent" ? "default" : "outline"}
+                className="h-9"
+                onClick={() => onPoolModeChange("recent")}
+                aria-pressed={poolMode === "recent"}
+              >
+                Zuletzt gelernt
+              </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant={poolMode === "randomLearned" ? "default" : "outline"}
+                className="h-9"
+                onClick={() => onPoolModeChange("randomLearned")}
+                aria-pressed={poolMode === "randomLearned"}
+              >
+                Zufällig
+              </Button>
+            </div>
+            <p className="text-xs text-muted-foreground">
+              {poolMode === "recent"
+                ? "Die zuletzt unter Lernen markierten Karten."
+                : "Zufällige Auswahl aus allen gelernten Karten."}
+            </p>
+          </div>
+
           <div className="space-y-2">
             <label className="text-sm font-medium" htmlFor="potpourriLimit">
               Anzahl Karten
@@ -52,7 +87,7 @@ export function PotpourriStartDialog({
               placeholder="z.B. 20"
               value={limit}
               onChange={(e) => onLimitChange(e.target.value)}
-              aria-label="Anzahl der zuletzt gelernten Karten"
+              aria-label="Anzahl der Potpourri-Karten"
             />
             <div className="flex flex-wrap gap-2">
               {[10, 15, 20, 30].map((preset) => (
