@@ -7,8 +7,8 @@ import type { SessionDispatch } from "./useSessionState";
 interface UseSessionStartProps {
   dispatchSession: SessionDispatch;
   allVocab: VocabEntry[];
-  loadAllVocab: () => Promise<void>;
-  buildSessionIds: () => number[];
+  loadAllVocab: () => Promise<VocabEntry[]>;
+  buildSessionIds: (source?: VocabEntry[]) => number[];
   cardLimitAdvanced: string;
   selectedTags: string[];
   selectedLesson: number | undefined;
@@ -35,12 +35,10 @@ export function useSessionStart({
 }: UseSessionStartProps) {
   const startSession = useCallback(
     async () => {
-      // Für erweiterte Filter: Lade alle Vokabeln falls noch nicht geladen
-      if (allVocab.length === 0) {
-        await loadAllVocab();
-      }
+      // allVocab-State ist erst nach dem nächsten Render aktuell – geladene Liste direkt verwenden.
+      const source = allVocab.length === 0 ? await loadAllVocab() : allVocab;
 
-      const ids = buildSessionIds();
+      const ids = buildSessionIds(source);
       let idsAfterDueFilter = ids;
 
       if (onlyDue) {

@@ -135,7 +135,7 @@ export function LessonTestDialog({
               htmlFor="includeLearnedInDialog"
               className="text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 cursor-pointer"
             >
-              Bereits bestandene Karten einschließen
+              Bereits gelernte Karten einschließen
             </label>
           </div>
         </div>

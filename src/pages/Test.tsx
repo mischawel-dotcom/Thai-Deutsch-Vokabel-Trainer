@@ -412,7 +412,7 @@ export default function Test() {
     }
   }
 
-  async function loadAllVocab(silent: boolean = false) {
+  async function loadAllVocab(silent: boolean = false): Promise<VocabEntry[]> {
     setError("");
     if (!silent) {
       setStatus("Lade alle Vokabeln …");
@@ -444,12 +444,14 @@ export default function Test() {
           setStatus(`Geladen: ${vocab.length} Einträge${gateHint}`);
         }
       }
+      return vocab;
     } catch (e: any) {
       console.error(e);
       setError(e?.message ?? String(e));
       if (!silent) {
         setStatus("");
       }
+      return [];
     }
   }
 
@@ -784,9 +786,9 @@ export default function Test() {
 
   // ===== Helpers =====
   // Helper: Build session IDs
-  function buildSessionIds(): number[] {
+  function buildSessionIds(source: VocabEntry[] = allVocab): number[] {
     const ids: number[] = [];
-    for (const v of allVocab) {
+    for (const v of source) {
       if (!v.id) continue;
       if (!matchesLessonFilter(v)) continue;
       if (!matchesTagFilter(v)) continue;
@@ -1154,8 +1156,10 @@ export default function Test() {
             flipped: false,
             streaks: new Map(queue.map((id) => [id, 0])),
             doneIds: new Set(),
+            promptToken: Date.now(),
           },
         });
+        setDueDirProgress(new Map());
       } else {
         setSessionMode("vocab");
         setSessionRequiredStreak(5);

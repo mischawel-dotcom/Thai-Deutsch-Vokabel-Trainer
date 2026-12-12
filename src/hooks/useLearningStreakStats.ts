@@ -28,6 +28,13 @@ const EMPTY_STREAK_STATS: LearningStreakStats = {
   recentActivityDays: [],
 };
 
+/** Kalendertage statt fester 24 h – Tage mit Zeitumstellung haben 23 bzw. 25 h. */
+function shiftDayStart(dayStartMs: number, days: number): number {
+  const d = new Date(dayStartMs);
+  d.setDate(d.getDate() + days);
+  return d.setHours(0, 0, 0, 0);
+}
+
 export function useLearningStreakStats() {
   const [stats, setStats] = useState<LearningStreakStats>(EMPTY_STREAK_STATS);
 
@@ -40,9 +47,8 @@ export function useLearningStreakStats() {
       }
     }
 
-    const oneDayMs = 24 * 60 * 60 * 1000;
     const todayStart = new Date(nowMs).setHours(0, 0, 0, 0);
-    const yesterdayStart = todayStart - oneDayMs;
+    const yesterdayStart = shiftDayStart(todayStart, -1);
     const startDay = reviewedDayStarts.has(todayStart)
       ? todayStart
       : reviewedDayStarts.has(yesterdayStart)
@@ -54,7 +60,7 @@ export function useLearningStreakStats() {
       let cursor = startDay;
       while (reviewedDayStarts.has(cursor)) {
         computedStreak += 1;
-        cursor -= oneDayMs;
+        cursor = shiftDayStart(cursor, -1);
       }
     }
 
@@ -63,7 +69,7 @@ export function useLearningStreakStats() {
     let runningCurrent = 0;
     let prevDay: number | null = null;
     for (const day of sortedDays) {
-      if (prevDay !== null && day - prevDay === oneDayMs) {
+      if (prevDay !== null && day === shiftDayStart(prevDay, 1)) {
         runningCurrent += 1;
       } else {
         runningCurrent = 1;
@@ -76,9 +82,9 @@ export function useLearningStreakStats() {
     const storedBest = storedBestRaw ? parseInt(storedBestRaw, 10) : 0;
     const computedBestStreak = Math.max(runningBest, Number.isFinite(storedBest) ? storedBest : 0);
 
-    const weekStart = todayStart - 6 * oneDayMs;
+    const weekStart = shiftDayStart(todayStart, -6);
     const recent = Array.from({ length: 7 }, (_, idx): RecentActivityDay => {
-      const dayStart = weekStart + idx * oneDayMs;
+      const dayStart = shiftDayStart(todayStart, idx - 6);
       const date = new Date(dayStart);
       const weekdayShort = date.toLocaleDateString("de-DE", { weekday: "short" }).replace(".", "");
       return {
