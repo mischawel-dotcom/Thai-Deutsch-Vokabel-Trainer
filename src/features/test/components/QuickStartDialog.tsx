@@ -1,4 +1,3 @@
-import type { LearnDirection } from "../../../lib/sessionTypes";
 import { Button } from "@/components/ui/button";
 import {
   Dialog,
@@ -12,8 +11,6 @@ import {
 type QuickStartDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  direction: LearnDirection;
-  onDirectionChange: (direction: LearnDirection) => void;
   showTransliteration: boolean;
   onShowTransliterationChange: (checked: boolean) => void;
   limit: string;
@@ -24,8 +21,6 @@ type QuickStartDialogProps = {
 export function QuickStartDialog({
   open,
   onOpenChange,
-  direction,
-  onDirectionChange,
   showTransliteration,
   onShowTransliterationChange,
   limit,
@@ -38,47 +33,12 @@ export function QuickStartDialog({
         <DialogHeader>
           <DialogTitle>Fällige Karten testen</DialogTitle>
           <DialogDescription>
-            Gelernte Karten, die noch nicht 5× richtig beantwortet wurden — bis 5× richtig.
+            Gelernte Karten, die diesen Test noch nicht bestanden haben. Beide Richtungen, je 3×
+            hintereinander richtig.
           </DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4 py-4">
-          <div className="space-y-2">
-            <p className="text-sm font-medium">Richtung</p>
-            <div className="flex flex-wrap items-center gap-2">
-              <Button
-                type="button"
-                size="sm"
-                variant={direction === "TH_DE" ? "default" : "secondary"}
-                className={`min-h-[44px] transition-all ${
-                  direction === "TH_DE"
-                    ? "shadow-sm ring-2 ring-primary/30"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
-                onClick={() => onDirectionChange("TH_DE")}
-                aria-pressed={direction === "TH_DE"}
-                aria-label="Schnellstart-Richtung: Thai nach Deutsch"
-              >
-                Thai → Deutsch
-              </Button>
-              <Button
-                type="button"
-                size="sm"
-                variant={direction === "DE_TH" ? "default" : "secondary"}
-                className={`min-h-[44px] transition-all ${
-                  direction === "DE_TH"
-                    ? "shadow-sm ring-2 ring-primary/30"
-                    : "border-transparent text-muted-foreground hover:text-foreground"
-                }`}
-                onClick={() => onDirectionChange("DE_TH")}
-                aria-pressed={direction === "DE_TH"}
-                aria-label="Schnellstart-Richtung: Deutsch nach Thai"
-              >
-                Deutsch → Thai
-              </Button>
-            </div>
-          </div>
-
           <label className="inline-flex items-center gap-2 text-sm">
             <input
               type="checkbox"
@@ -109,7 +69,9 @@ export function QuickStartDialog({
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Für 1×-Wiederholung (auch alle gelernten) nutze „Zuletzt gelernt testen“.
+            Die Richtung wird zufällig gewählt, bis eine Richtung 3× richtig ist – danach nur noch
+            die offene Richtung. Eine falsche Antwort setzt beide Zähler auf 0. Einmal bestanden,
+            bleibt die Karte bestanden.
           </p>
         </div>
 

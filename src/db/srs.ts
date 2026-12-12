@@ -11,6 +11,7 @@ type SrsProgress = {
   lastGrade?: number;
   lastReviewed?: number;
   wrongCount?: number;
+  dueTestPassed?: boolean;
   updatedAt: number;
 };
 
@@ -169,10 +170,34 @@ export async function ensureProgressForSentenceEntries(entryIds: number[]) {
 export async function gradeCard(entryId: number, grade: Grade) {
   const table = db.table<SrsProgress, number>("progress");
   const prev = await table.get(entryId);
+  const stickyPassed = prev?.dueTestPassed === true || (prev?.repetitions ?? 0) >= 5;
   const next = nextProgress(prev, grade);
   next.entryId = entryId;
   next.lastReviewed = Date.now();
+  if (stickyPassed) next.dueTestPassed = true;
   await table.put(next);
+}
+
+/** „Fällige Karten“ bestanden. Einmal gesetzt, bleibt das Flag. */
+export async function markDueTestPassed(entryId: number) {
+  const table = db.table<SrsProgress, number>("progress");
+  const prev = await table.get(entryId);
+  const now = Date.now();
+  if (!prev) {
+    await table.put({
+      entryId,
+      ease: 2.5,
+      intervalDays: 0,
+      repetitions: 0,
+      dueAt: now,
+      wrongCount: 0,
+      dueTestPassed: true,
+      updatedAt: now,
+    });
+    return;
+  }
+  if (prev.dueTestPassed === true) return;
+  await table.put({ ...prev, dueTestPassed: true, updatedAt: now });
 }
 
 export async function gradeNumberCard(entryId: number, grade: Grade) {

@@ -1,9 +1,14 @@
 import { useCallback } from "react";
 import { db } from "../db/db";
-import { gradeCard, gradeNumberCard } from "../db/srs";
+import { gradeCard, gradeNumberCard, markDueTestPassed } from "../db/srs";
 import { recalculateLearningProgress } from "../lib/lessonProgress";
+import type { LearnDirection } from "../lib/sessionTypes";
 import type { VocabEntry } from "../db/db";
 import type { SessionDispatch } from "./useSessionState";
+import {
+  applyDueDirectionAnswer,
+  type DueDirectionCounts,
+} from "../features/test/dueDirection";
 
 type CardSourceType =
   | "vocab"
@@ -25,6 +30,12 @@ interface UseCardGradingProps {
   goNext: (treatedDoneId?: number) => void;
   /** Wie oft hintereinander richtig, bis die Karte in der Session erledigt ist (Standard 5). */
   requiredStreak?: number;
+  /** Nur „Fällige Karten“: 3× je Richtung, Fehler setzt beide Zähler zurück. */
+  bothDirections?: {
+    direction: LearnDirection;
+    progress: DueDirectionCounts;
+    commit: (next: DueDirectionCounts) => void;
+  };
 }
 
 /**
@@ -42,6 +53,7 @@ export function useCardGrading({
   requeueCurrentToEnd,
   goNext,
   requiredStreak = 5,
+  bothDirections,
 }: UseCardGradingProps) {
   const streakTarget = Math.max(1, Math.floor(requiredStreak));
   const gradeAnswer = useCallback(
@@ -65,6 +77,48 @@ export function useCardGrading({
             : "vocab";
       const isSentenceSource =
         sourceType === "sentences" || sourceType === "sentences_important";
+
+      if (sourceType === "vocab" && bothDirections) {
+        await gradeCard(currentId, isRight ? 2 : 0);
+        setLastAnswer(isRight ? "right" : "wrong");
+        setTimeout(() => setLastAnswer(null), 350);
+        playFeedbackTone(isRight ? "right" : "wrong");
+        if (typeof navigator !== "undefined" && "vibrate" in navigator) {
+          try {
+            navigator.vibrate(isRight ? 40 : 120);
+          } catch {
+            // ignore unsupported vibration failures
+          }
+        }
+        const applied = applyDueDirectionAnswer(
+          bothDirections.progress,
+          bothDirections.direction,
+          isRight
+        );
+        bothDirections.commit(applied.counts);
+        if (!applied.done) {
+          if (!isRight) {
+            dispatchSession({ type: "resetStreak", id: currentId });
+            requeueCurrentToEnd();
+            return;
+          }
+          goNext();
+          return;
+        }
+        await markDueTestPassed(currentId);
+        dispatchSession({ type: "addDone", id: currentId });
+        await db.vocab.update(currentId, { viewed: true });
+        if (current && current.lesson) {
+          const viewedCount = await db.vocab
+            .where("lesson")
+            .equals(current.lesson)
+            .and((v) => v.viewed === true)
+            .count();
+          await recalculateLearningProgress(current.lesson, viewedCount);
+        }
+        goNext(currentId);
+        return;
+      }
 
       if (sourceType === "numbers") {
         await gradeNumberCard(currentId, isRight ? 2 : 0);
@@ -139,6 +193,7 @@ export function useCardGrading({
       requeueCurrentToEnd,
       goNext,
       streakTarget,
+      bothDirections,
     ]
   );
 

@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { db } from "../db/db";
 import type { SentenceEntry, VocabEntry } from "../db/db";
 import { ensureProgressForEntries, ensureProgressForNumberEntries } from "../db/srs";
 import { useAudioFeedback } from "../hooks/useAudioFeedback";
+import { setNavLock } from "../lib/navLock";
 import { useKeyboardNavigation } from "../hooks/useKeyboardNavigation";
 import { useSessionState } from "../hooks/useSessionState";
 import { useCardGrading } from "../hooks/useCardGrading";
@@ -29,6 +30,12 @@ import PageShell from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { QuickStartDialog } from "../features/test/components/QuickStartDialog";
+import {
+  DUE_DIRECTION_TARGET,
+  emptyDueDirectionCounts,
+  pickDuePromptDirection,
+  type DueDirectionCounts,
+} from "../features/test/dueDirection";
 import {
   ALL_LEARNED_LIMIT,
   RecentLearnedQuickStartDialog,
@@ -138,6 +145,12 @@ export default function Test() {
   } | null>(null);
   /** Session: wie oft hintereinander richtig bis Karte erledigt (5 Standard, 1 bei „Zuletzt gelernt“). */
   const [sessionRequiredStreak, setSessionRequiredStreak] = useState<number>(5);
+  /** „Fällige Karten“: beide Richtungen, je 3× richtig. */
+  const [dueBothDirections, setDueBothDirections] = useState(false);
+  const [dueDirProgress, setDueDirProgress] = useState<Map<number, DueDirectionCounts>>(
+    () => new Map()
+  );
+  const [promptDirection, setPromptDirection] = useState<LearnDirection>("TH_DE");
   const [numberQuickStartDialogOpen, setNumberQuickStartDialogOpen] = useState<boolean>(false);
   const [sentenceDialogOpen, setSentenceDialogOpen] = useState<boolean>(false);
   const [sentenceIncludeViewed, setSentenceIncludeViewed] = useState<boolean>(false);
@@ -199,6 +212,7 @@ export default function Test() {
     doneIds,
     currentRound,
     roundIndex,
+    promptToken,
   } = session;
 
   const { isSpeaking, speakingKey, handleSpeak, playFeedbackTone } = useAudioFeedback();
@@ -296,32 +310,41 @@ export default function Test() {
     return null;
   }, [allVocab, allNumbers, allSentences, lessonCache, currentId, sessionMode]);
 
+  const cardDirection: LearnDirection =
+    dueBothDirections && sessionActive ? promptDirection : direction;
+
+  useLayoutEffect(() => {
+    if (!dueBothDirections || !sessionActive || currentId == null) return;
+    const counts = dueDirProgress.get(currentId) ?? emptyDueDirectionCounts();
+    setPromptDirection(pickDuePromptDirection(counts));
+  }, [dueBothDirections, sessionActive, currentId, promptToken, dueDirProgress]);
+
   // Front/Back abhängig von Richtung
   const frontText = useMemo(() => {
     if (!current) return "";
-    if (direction === "TH_DE") return current.thai;
+    if (cardDirection === "TH_DE") return current.thai;
     // DE_TH: bei Zahlen nur arabische Zahl (14), nicht „vierzehn (14)“
     if (current.sourceType === "numbers" || current.sourceType === "numbers_generated") {
       const arabicMatch = current.german.match(/\(([^)]*)\)\s*$/);
       return arabicMatch?.[1]?.trim() ?? current.german;
     }
     return current.german;
-  }, [current, direction]);
+  }, [current, cardDirection]);
 
   const backText = useMemo(() => {
     if (!current) return "";
     if (
-      direction === "TH_DE" &&
+      cardDirection === "TH_DE" &&
       (current.sourceType === "numbers" || current.sourceType === "numbers_generated")
     ) {
       const arabicMatch = current.german.match(/\(([^)]*)\)\s*$/);
       return arabicMatch?.[1]?.trim() || current.german;
     }
-    return direction === "TH_DE" ? current.german : current.thai;
-  }, [current, direction]);
+    return cardDirection === "TH_DE" ? current.german : current.thai;
+  }, [current, cardDirection]);
 
-  const frontLang = direction === "TH_DE" ? "th-TH" : "de-DE";
-  const backLang = direction === "TH_DE" ? "de-DE" : "th-TH";
+  const frontLang = cardDirection === "TH_DE" ? "th-TH" : "de-DE";
+  const backLang = cardDirection === "TH_DE" ? "de-DE" : "th-TH";
   const getSpeakableText = (text: string) => {
     if (current?.sourceType !== "numbers" && current?.sourceType !== "numbers_generated") return text;
     return text.replace(/\s*\([^)]*\)\s*$/, "").trim();
@@ -340,12 +363,12 @@ export default function Test() {
   /** Vokabel-, Zahlen- & Satztest: Thai + Audio wie Lernkarte (großes 🔊 zentriert, ohne „Vorlesen“-Text) */
   const testThaiFrontLikeLearn =
     (isVocabSessionCard || isNumberSessionCard || isSentenceSessionCard) &&
-    direction === "TH_DE" &&
+    cardDirection === "TH_DE" &&
     frontIsThai &&
     showFrontAudioButton;
   const testThaiBackLikeLearn =
     (isVocabSessionCard || isNumberSessionCard || isSentenceSessionCard) &&
-    direction === "DE_TH" &&
+    cardDirection === "DE_TH" &&
     backIsThai &&
     showBackAudioButton;
   const showCurrentCardTransliteration = isNumberSessionCard
@@ -610,6 +633,7 @@ export default function Test() {
           setSelectedLesson(lesson);
           setSessionMode("vocab");
           setSessionRequiredStreak(5);
+          setDueBothDirections(false);
           setTimeout(() => {
             startSessionWithFiltersHook(lesson, false);
           }, 0);
@@ -725,6 +749,20 @@ export default function Test() {
     requeueCurrentToEnd,
     goNext,
     requiredStreak: sessionRequiredStreak,
+    bothDirections:
+      dueBothDirections && sessionActive && currentId != null
+        ? {
+            direction: cardDirection,
+            progress: dueDirProgress.get(currentId) ?? emptyDueDirectionCounts(),
+            commit: (next) => {
+              setDueDirProgress((prev) => {
+                const map = new Map(prev);
+                map.set(currentId, next);
+                return map;
+              });
+            },
+          }
+        : undefined,
   });
 
   useKeyboardNavigation({
@@ -802,6 +840,8 @@ export default function Test() {
   function startQuickStartSession() {
     setSessionMode("vocab");
     setSessionRequiredStreak(5);
+    setDueBothDirections(true);
+    setDueDirProgress(new Map());
     const parsedLimit = quickStartLimit.trim() ? Number.parseInt(quickStartLimit, 10) : NaN;
     const quickLimit =
       Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : undefined;
@@ -814,6 +854,7 @@ export default function Test() {
   function startRecentLearnedSession() {
     setSessionMode("vocab");
     setSessionRequiredStreak(1);
+    setDueBothDirections(false);
     if (recentLearnedLimit === ALL_LEARNED_LIMIT) {
       void quickStartLearnedHook({
         includeAllLearned: true,
@@ -833,6 +874,7 @@ export default function Test() {
   function startOftenWrongSession() {
     setSessionMode("vocab");
     setSessionRequiredStreak(1);
+    setDueBothDirections(false);
     if (oftenWrongLimit === ALL_OFTEN_WRONG_LIMIT) {
       void quickStartLearnedHook({
         oftenWrong: true,
@@ -852,6 +894,7 @@ export default function Test() {
   function startVocabMixSession() {
     setSessionMode("vocab");
     setSessionRequiredStreak(1);
+    setDueBothDirections(false);
     if (vocabMixLimit === ALL_VOCAB_MIX_LIMIT) {
       void quickStartLearnedHook({
         randomLearned: true,
@@ -889,6 +932,7 @@ export default function Test() {
   async function startNumberQuickStartSession() {
     setSessionMode("numbers");
     setSessionRequiredStreak(5);
+    setDueBothDirections(false);
     const parsedLimit = numberQuickStartLimit.trim() ? Number.parseInt(numberQuickStartLimit, 10) : NaN;
     const numberLimit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : undefined;
     await startNumberQuickStart({
@@ -1035,6 +1079,7 @@ export default function Test() {
 
     setAllSentences(cards);
     setSessionMode(scope === "important" ? "sentences_important" : "sentences_regular");
+    setDueBothDirections(false);
     dispatchSession({
       type: "set",
       payload: {
@@ -1114,6 +1159,7 @@ export default function Test() {
       } else {
         setSessionMode("vocab");
         setSessionRequiredStreak(5);
+        setDueBothDirections(false);
         startSessionHook();
       }
       setStatus("Session neu gestartet");
@@ -1146,11 +1192,25 @@ export default function Test() {
   const cardStreak = current?.id
     ? Math.min(streaks.get(current.id) ?? 0, streakTarget)
     : 0;
+  const dueCardCounts =
+    dueBothDirections && current?.id != null
+      ? dueDirProgress.get(current.id) ?? emptyDueDirectionCounts()
+      : null;
+  const dueThDe = Math.min(DUE_DIRECTION_TARGET, dueCardCounts?.thDe ?? 0);
+  const dueDeTh = Math.min(DUE_DIRECTION_TARGET, dueCardCounts?.deTh ?? 0);
   const progressPct = isSentenceSession
     ? Math.round((queue.length > 0 ? (doneIds.size / queue.length) * 100 : 0))
-    : Math.round((cardStreak / streakTarget) * 100);
+    : dueCardCounts
+      ? Math.round(((dueThDe + dueDeTh) / (DUE_DIRECTION_TARGET * 2)) * 100)
+      : Math.round((cardStreak / streakTarget) * 100);
   const statusIsWarning = status.startsWith("Keine ");
   const showStatusMessage = !finished && Boolean(status);
+
+  const testNavLocked = (sessionActive && !finished) || potpourriSession != null;
+  useEffect(() => {
+    setNavLock("test", testNavLocked);
+    return () => setNavLock("test", false);
+  }, [testNavLocked]);
 
   // ===== Render =====
   // Potpourri läuft isoliert – bestehende Test-Session-UI bleibt unberührt.
@@ -1238,7 +1298,7 @@ export default function Test() {
               onClick={() => setQuickStartDialogOpen(true)}
               size="lg"
               className="w-full h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
-              title="Teste standardmäßig fällige gelernte Karten"
+              title="Gelernte Karten in beiden Richtungen, je 3× richtig"
               aria-label="Schnellstart: Teste fällige gelernte Karten"
             >
               📖 Fällige Karten testen
@@ -1508,6 +1568,7 @@ export default function Test() {
                 onClick={() => {
                   setSessionMode("vocab");
                   setSessionRequiredStreak(5);
+                  setDueBothDirections(false);
                   startSessionHook();
                 }}
                 size="lg"
@@ -1635,12 +1696,21 @@ export default function Test() {
               aria-label={
                 isSentenceSession
                   ? "Diese Karte wird einmal bewertet"
-                  : `Diese Karte: ${cardStreak} von ${streakTarget} richtig`
+                  : dueCardCounts
+                    ? `Diese Karte: Thai nach Deutsch ${dueThDe} von ${DUE_DIRECTION_TARGET}, Deutsch nach Thai ${dueDeTh} von ${DUE_DIRECTION_TARGET} richtig`
+                    : `Diese Karte: ${cardStreak} von ${streakTarget} richtig`
               }
               className="rounded-full bg-muted/70 px-2 py-1"
             >
               {isSentenceSession ? (
                 <>Diese Karte: <b className="text-foreground">1x bewerten</b></>
+              ) : dueCardCounts ? (
+                <>
+                  Diese Karte:{" "}
+                  <b className="text-foreground">
+                    {dueThDe + dueDeTh}/{DUE_DIRECTION_TARGET * 2}
+                  </b>
+                </>
               ) : (
                 <>
                   Diese Karte:{" "}
@@ -1672,14 +1742,16 @@ export default function Test() {
             }`}
           >
             <div className="w-full space-y-4">
-              <div className="text-xs sm:text-sm text-muted-foreground text-center leading-relaxed">
-                <span className="font-semibold text-foreground">Teste dein Wissen!</span> Karte umdrehen → bewerten.
-                {isSentenceSession
-                  ? " Jede Satzkarte wird in diesem Durchlauf genau einmal bewertet."
-                  : streakTarget <= 1
-                    ? " Richtig erledigt die Karte in diesem Durchlauf; Falsch legt sie wieder ans Ende. Ideal zum Üben in beiden Richtungen."
-                    : ` Richtig erhöht den Zähler, Falsch setzt ihn zurück. Bei ${streakTarget}× richtig in Folge ist die Karte erledigt.`}
-              </div>
+              {!dueBothDirections ? (
+                <div className="text-xs sm:text-sm text-muted-foreground text-center leading-relaxed">
+                  <span className="font-semibold text-foreground">Teste dein Wissen!</span> Karte umdrehen → bewerten.
+                  {isSentenceSession
+                    ? " Jede Satzkarte wird in diesem Durchlauf genau einmal bewertet."
+                    : streakTarget <= 1
+                      ? " Richtig erledigt die Karte in diesem Durchlauf; Falsch legt sie wieder ans Ende. Ideal zum Üben in beiden Richtungen."
+                      : ` Richtig erhöht den Zähler, Falsch setzt ihn zurück. Bei ${streakTarget}× richtig in Folge ist die Karte erledigt.`}
+                </div>
+              ) : null}
               {lastAnswer ? (
                 <div className="flex justify-center" aria-live="polite">
                   <span
@@ -1700,10 +1772,12 @@ export default function Test() {
                       Vorderseite
                     </span>
                     <span className="rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2 py-0.5">
-                      {direction === "TH_DE" ? "Thai → Deutsch" : "Deutsch → Thai"}
+                      {cardDirection === "TH_DE" ? "Thai → Deutsch" : "Deutsch → Thai"}
+                      {dueCardCounts
+                        ? ` · ${cardDirection === "TH_DE" ? dueThDe : dueDeTh}/${DUE_DIRECTION_TARGET}`
+                        : null}
                     </span>
                   </div>
-
                   {testThaiFrontLikeLearn ? (
                     <div className="flex flex-col items-center justify-center gap-2">
                       <div className="text-center text-4xl font-semibold leading-snug sm:text-5xl">
@@ -1746,7 +1820,7 @@ export default function Test() {
                     </div>
                   )}
 
-                  {showCurrentCardTransliteration && direction === "TH_DE" ? (
+                  {showCurrentCardTransliteration && cardDirection === "TH_DE" ? (
                     current.sourceType === "sentences" ||
                     current.sourceType === "sentences_important" ? (
                       current.sentenceSegments && current.sentenceSegments.length > 0 ? (
@@ -1829,7 +1903,10 @@ export default function Test() {
                       Rückseite
                     </span>
                     <span className="rounded-full bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300 px-2 py-0.5">
-                      {direction === "TH_DE" ? "Thai → Deutsch" : "Deutsch → Thai"}
+                      {cardDirection === "TH_DE" ? "Thai → Deutsch" : "Deutsch → Thai"}
+                      {dueCardCounts
+                        ? ` · ${cardDirection === "TH_DE" ? dueThDe : dueDeTh}/${DUE_DIRECTION_TARGET}`
+                        : null}
                     </span>
                   </div>
 
@@ -1875,7 +1952,7 @@ export default function Test() {
                     </div>
                   )}
 
-                  {showCurrentCardTransliteration && direction === "DE_TH" ? (
+                  {showCurrentCardTransliteration && cardDirection === "DE_TH" ? (
                     current.sourceType === "sentences" ||
                     current.sourceType === "sentences_important" ? (
                       current.sentenceSegments && current.sentenceSegments.length > 0 ? (
@@ -2079,8 +2156,6 @@ export default function Test() {
       <QuickStartDialog
         open={quickStartDialogOpen}
         onOpenChange={setQuickStartDialogOpen}
-        direction={direction}
-        onDirectionChange={handleTestDirectionChange}
         showTransliteration={showTransliteration}
         onShowTransliterationChange={setShowTransliteration}
         limit={quickStartLimit}
@@ -2171,6 +2246,7 @@ export default function Test() {
         onStart={() => {
           setSessionMode("vocab");
           setSessionRequiredStreak(5);
+          setDueBothDirections(false);
           startLessonFromDialogHook();
         }}
       />

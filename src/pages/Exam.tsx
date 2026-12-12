@@ -26,6 +26,7 @@ import {
   type ExamState,
 } from "../lib/sessionTypes";
 import { usePersistedSession } from "../hooks/usePersistedSession";
+import { setNavLock } from "../lib/navLock";
 import { applyCefrFirstFilter } from "../features/vocab/cefrFirst";
 
 export default function Exam() {
@@ -257,6 +258,12 @@ export default function Exam() {
     setScore(0);
     setAnswered({});
   }
+
+  const examNavLocked = state === "testing" && questions.length > 0;
+  useEffect(() => {
+    setNavLock("exam", examNavLocked);
+    return () => setNavLock("exam", false);
+  }, [examNavLocked]);
 
   // Selection State
   if (state === "selection") {

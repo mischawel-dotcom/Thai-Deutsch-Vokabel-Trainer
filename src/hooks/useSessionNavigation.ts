@@ -47,6 +47,7 @@ export function useSessionNavigation({
           roundIndex: 0,
           currentId: shuffled[0] ?? null,
           flipped: false,
+          promptToken: Date.now(),
         },
       });
     },
@@ -81,6 +82,7 @@ export function useSessionNavigation({
             roundIndex: searchIndex,
             currentId: currentRound[searchIndex] ?? null,
             flipped: false,
+            promptToken: Date.now(),
           },
         });
       }
@@ -115,6 +117,7 @@ export function useSessionNavigation({
           roundIndex: searchIndex,
           currentId: newRound[searchIndex] ?? null,
           flipped: false,
+          promptToken: Date.now(),
         },
       });
     }
