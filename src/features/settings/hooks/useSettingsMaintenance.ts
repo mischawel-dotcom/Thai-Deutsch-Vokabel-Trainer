@@ -1,17 +1,29 @@
 import { db } from "@/db/db";
 import { ensureProgressForEntries } from "@/db/srs";
-import { DEFAULT_VOCAB } from "@/data/defaultVocab";
+const RESET_LOCAL_STORAGE_KEYS = [
+  "vocabDataSource",
+  "learnedAtBackfilled_v1",
+  "numbersExamLastScore",
+  "numbersExamBestScore",
+  "numbersExamPassed",
+  "learningStreak",
+  "bestLearningStreak",
+  "masteredTodayDate",
+  "masteredTodayIds",
+  "learnSession",
+  "testSession",
+  "examSession",
+];
+const RESET_LOCAL_STORAGE_PREFIXES = ["lessonProgress_", "lessonExamScore_", "lessonCompleted_"];
 
 type UseSettingsMaintenanceArgs = {
   setMsg: (message: string) => void;
   setIsLoading: (loading: boolean) => void;
-  refreshVocabCount: () => Promise<void>;
 };
 
 export function useSettingsMaintenance({
   setMsg,
   setIsLoading,
-  refreshVocabCount,
 }: UseSettingsMaintenanceArgs) {
   async function getLessonEntryIds(lesson: number): Promise<number[]> {
     const entries = await db.vocab.where("lesson").equals(lesson).toArray();
@@ -23,7 +35,7 @@ export function useSettingsMaintenance({
   async function resetDatabase() {
     if (
       !window.confirm(
-        "⚠️ WARNUNG: Dies löscht ALLE Vokabeln und Lernfortschritt!\n\nNur die Standard-Vokabeln (38) bleiben erhalten.\n\nWirklich fortfahren?"
+        "⚠️ WARNUNG: Dies löscht ALLE Vokabeln und den gesamten Lernfortschritt (Vokabeln, Zahlen, Sätze, Lektionen, Examen, Lernserie)!\n\nDanach werden die Standard-Daten neu geladen. Einstellungen bleiben erhalten.\n\nWirklich fortfahren?"
       )
     ) {
       return;
@@ -31,21 +43,42 @@ export function useSettingsMaintenance({
 
     try {
       setIsLoading(true);
-      await db.vocab.clear();
-      await db.progress.clear();
+      await db.transaction(
+        "rw",
+        [
+          db.vocab,
+          db.progress,
+          db.numbersVocab,
+          db.numbersProgress,
+          db.sentencesVocab,
+          db.sentencesProgress,
+        ],
+        async () => {
+          await Promise.all([
+            db.vocab.clear(),
+            db.progress.clear(),
+            db.numbersVocab.clear(),
+            db.numbersProgress.clear(),
+            db.sentencesVocab.clear(),
+            db.sentencesProgress.clear(),
+          ]);
+        }
+      );
 
-      const now = Date.now();
-      const entries = DEFAULT_VOCAB.map((v) => ({
-        ...v,
-        createdAt: now,
-        updatedAt: now,
-      }));
-      await db.vocab.bulkAdd(entries);
-      localStorage.removeItem("vocabDataSource");
-      await refreshVocabCount();
+      for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+        const key = localStorage.key(i);
+        if (!key) continue;
+        if (
+          RESET_LOCAL_STORAGE_KEYS.includes(key) ||
+          RESET_LOCAL_STORAGE_PREFIXES.some((prefix) => key.startsWith(prefix))
+        ) {
+          localStorage.removeItem(key);
+        }
+      }
 
-      setMsg("✅ Datenbank zurückgesetzt. Nur Standard-Vokabeln enthalten.");
-      setTimeout(() => setMsg(""), 3000);
+      setMsg("✅ Datenbank zurückgesetzt. Standard-Daten werden neu geladen …");
+      // App-Start legt Standard-Vokabeln, Zahlen, Sätze und Fortschritts-Einträge neu an.
+      window.setTimeout(() => window.location.reload(), 800);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
       setMsg(`❌ Fehler beim Zurücksetzen: ${message}`);

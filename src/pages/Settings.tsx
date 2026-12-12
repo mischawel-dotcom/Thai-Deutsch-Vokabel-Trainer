@@ -116,7 +116,6 @@ export default function Settings({ darkMode, onThemeChange }: SettingsPageProps)
   } = useSettingsMaintenance({
     setMsg,
     setIsLoading,
-    refreshVocabCount,
   });
 
   function formatBackupTime(timestamp: number | null): string {
@@ -572,7 +571,7 @@ export default function Settings({ darkMode, onThemeChange }: SettingsPageProps)
                 <li><strong>Lernrichtung:</strong> Standard für neue Test-Abfragen (Thai→Deutsch oder Deutsch→Thai)</li>
                 <li><strong>Sound:</strong> Effekte aktivieren/deaktivieren</li>
                 <li><strong>Backup & Restore:</strong> Komplette App-Daten sichern und wiederherstellen</li>
-                <li><strong>Datenbank zurücksetzen:</strong> Löscht importierte Daten und Fortschritt (nur Standarddaten bleiben)</li>
+                <li><strong>Datenbank zurücksetzen:</strong> Löscht alle Vokabeln und den gesamten Lernfortschritt und lädt die Standarddaten neu; Einstellungen bleiben erhalten</li>
               </ul>
             </div>
           </div>

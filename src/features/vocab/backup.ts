@@ -27,11 +27,30 @@ const BACKUP_LOCAL_STORAGE_KEYS = [
   "numbersExamBestScore",
   "numbersExamPassed",
 ] as const;
-const BACKUP_LOCAL_STORAGE_PREFIXES = ["lessonExamScore_", "lessonProgress_"] as const;
+const BACKUP_LOCAL_STORAGE_PREFIXES = [
+  "lessonExamScore_",
+  "lessonProgress_",
+  "lessonCompleted_",
+] as const;
+/**
+ * Werden nur gesetzt, wenn das Backup sie enthält – ältere Backups kennen sie nicht
+ * und dürfen aktuelle Werte (Spiele-XP, Theme, Vokabelquelle) nicht löschen.
+ */
+const BACKUP_OPTIONAL_LOCAL_STORAGE_KEYS = [
+  "theme",
+  "vocabDataSource",
+  "gamesStats",
+  "bestLearningStreak",
+  "gamesQuizQuestionCount",
+  "gamesAudioQuestionCount",
+  "gamesNumberQuestionCount",
+  "gamesBlitzDurationSec",
+  "gamesNumberMaxValue",
+] as const;
 
 function collectBackupSettings(): Record<string, string> {
   const settings: Record<string, string> = {};
-  for (const key of BACKUP_LOCAL_STORAGE_KEYS) {
+  for (const key of [...BACKUP_LOCAL_STORAGE_KEYS, ...BACKUP_OPTIONAL_LOCAL_STORAGE_KEYS]) {
     const value = localStorage.getItem(key);
     if (value !== null) settings[key] = value;
   }
@@ -105,9 +124,23 @@ export async function importBackup(file: File): Promise<{
   sentencesProgressCount: number;
 }> {
   const text = await file.text();
-  const backup: BackupData = JSON.parse(text);
+  let backup: BackupData;
+  try {
+    backup = JSON.parse(text);
+  } catch {
+    throw new Error("Ungültiges Backup-Format");
+  }
 
-  if (!backup.version || !Array.isArray(backup.vocab) || !Array.isArray(backup.progress)) {
+  const isOptionalArray = (value: unknown) => value === undefined || Array.isArray(value);
+  if (
+    !backup?.version ||
+    !Array.isArray(backup.vocab) ||
+    !Array.isArray(backup.progress) ||
+    !isOptionalArray(backup.numbersVocab) ||
+    !isOptionalArray(backup.numbersProgress) ||
+    !isOptionalArray(backup.sentencesVocab) ||
+    !isOptionalArray(backup.sentencesProgress)
+  ) {
     throw new Error("Ungültiges Backup-Format");
   }
 
@@ -116,21 +149,35 @@ export async function importBackup(file: File): Promise<{
   const sentencesVocab = backup.sentencesVocab ?? [];
   const sentencesProgress = backup.sentencesProgress ?? [];
 
-  await Promise.all([
-    db.vocab.clear(),
-    db.progress.clear(),
-    db.numbersVocab.clear(),
-    db.numbersProgress.clear(),
-    db.sentencesVocab.clear(),
-    db.sentencesProgress.clear(),
-  ]);
+  // Eine Transaktion: schlägt ein bulkAdd fehl, bleiben die bisherigen Daten erhalten.
+  await db.transaction(
+    "rw",
+    [
+      db.vocab,
+      db.progress,
+      db.numbersVocab,
+      db.numbersProgress,
+      db.sentencesVocab,
+      db.sentencesProgress,
+    ],
+    async () => {
+      await Promise.all([
+        db.vocab.clear(),
+        db.progress.clear(),
+        db.numbersVocab.clear(),
+        db.numbersProgress.clear(),
+        db.sentencesVocab.clear(),
+        db.sentencesProgress.clear(),
+      ]);
 
-  if (backup.vocab.length > 0) await db.vocab.bulkAdd(backup.vocab);
-  if (backup.progress.length > 0) await db.progress.bulkAdd(backup.progress);
-  if (numbersVocab.length > 0) await db.numbersVocab.bulkAdd(numbersVocab);
-  if (numbersProgress.length > 0) await db.numbersProgress.bulkAdd(numbersProgress);
-  if (sentencesVocab.length > 0) await db.sentencesVocab.bulkAdd(sentencesVocab);
-  if (sentencesProgress.length > 0) await db.sentencesProgress.bulkAdd(sentencesProgress);
+      if (backup.vocab.length > 0) await db.vocab.bulkAdd(backup.vocab);
+      if (backup.progress.length > 0) await db.progress.bulkAdd(backup.progress);
+      if (numbersVocab.length > 0) await db.numbersVocab.bulkAdd(numbersVocab);
+      if (numbersProgress.length > 0) await db.numbersProgress.bulkAdd(numbersProgress);
+      if (sentencesVocab.length > 0) await db.sentencesVocab.bulkAdd(sentencesVocab);
+      if (sentencesProgress.length > 0) await db.sentencesProgress.bulkAdd(sentencesProgress);
+    }
+  );
   restoreBackupSettings(backup.settings);
 
   return {
