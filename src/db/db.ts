@@ -56,6 +56,11 @@ export type SrsProgress = {
   lastReviewed?: number;
   /** Lebenszeit: +1 bei falsch, sinkt nie (auch nach späteren richtigen Antworten). */
   wrongCount?: number;
+  /**
+   * „Fällige Karten“ dauerhaft bestanden (3× je Richtung).
+   * Wird nie wieder gelöscht, auch nicht bei späteren falschen Antworten.
+   */
+  dueTestPassed?: boolean;
   updatedAt: number;
 };
 
@@ -115,6 +120,16 @@ class AppDB extends Dexie {
 
     // Version 9: wrongCount on progress rows (unindexed; missing => 0)
     this.version(9).stores({
+      vocab: "++id, thai, german, lesson, viewed, createdAt, updatedAt",
+      progress: "entryId, dueAt, lastReviewed, updatedAt",
+      numbersVocab: "++id, arabic, thaiWord, thaiDigit, lesson, viewed, createdAt, updatedAt",
+      numbersProgress: "entryId, dueAt, lastReviewed, updatedAt",
+      sentencesVocab: "++id, thai, german, lesson, rangeStart, rangeEnd, viewed, createdAt, updatedAt",
+      sentencesProgress: "entryId, dueAt, lastReviewed, updatedAt",
+    });
+
+    // Version 10: dueTestPassed on vocab progress (unindexed; missing => false)
+    this.version(10).stores({
       vocab: "++id, thai, german, lesson, viewed, createdAt, updatedAt",
       progress: "entryId, dueAt, lastReviewed, updatedAt",
       numbersVocab: "++id, arabic, thaiWord, thaiDigit, lesson, viewed, createdAt, updatedAt",

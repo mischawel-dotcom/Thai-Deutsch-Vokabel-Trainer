@@ -24,6 +24,7 @@ import {
 import { DEFAULT_VOCAB } from "./data/defaultVocab";
 import { DEFAULT_NUMBERS } from "./data/defaultNumbers";
 import { DEFAULT_SENTENCE_BLOCKS } from "./data/defaultSentences";
+import { NAV_LOCK_EVENT, type NavLockDetail } from "./lib/navLock";
 
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
@@ -111,6 +112,12 @@ export default function App() {
   const [showVocabPage, setShowVocabPage] = useState<boolean>(true);
   const [showHelpDialog, setShowHelpDialog] = useState<boolean>(false);
   const [isLearnSessionActive, setIsLearnSessionActive] = useState(false);
+  const [navLocks, setNavLocks] = useState<ReadonlySet<string>>(() => new Set());
+  const isNavLocked = navLocks.size > 0;
+  const navigateByUser = (next: Route) => {
+    if (isNavLocked) return;
+    setRoute(next);
+  };
   // Initialize default vocab on app load
   useEffect(() => {
     // Guard to prevent double-execution in StrictMode
@@ -672,6 +679,22 @@ export default function App() {
       window.removeEventListener("learnSessionVisibilityChanged", handleLearnSessionVisibility);
   }, []);
 
+  useEffect(() => {
+    const handleNavLock = (event: Event) => {
+      const detail = (event as CustomEvent<NavLockDetail>).detail;
+      if (!detail?.source) return;
+      setNavLocks((prev) => {
+        if (prev.has(detail.source) === detail.active) return prev;
+        const next = new Set(prev);
+        if (detail.active) next.add(detail.source);
+        else next.delete(detail.source);
+        return next;
+      });
+    };
+    window.addEventListener(NAV_LOCK_EVENT, handleNavLock);
+    return () => window.removeEventListener(NAV_LOCK_EVENT, handleNavLock);
+  }, []);
+
   // Listen for app navigation events (e.g., from Home lesson cards)
   useEffect(() => {
     const handleAppNavigate = (event: any) => {
@@ -771,7 +794,8 @@ export default function App() {
               variant="ghost"
               size="icon"
               className="shrink-0"
-              onClick={() => setRoute("settings")}
+              onClick={() => navigateByUser("settings")}
+              disabled={isNavLocked}
               aria-label="Einstellungen"
               title="Einstellungen"
             >
@@ -781,7 +805,7 @@ export default function App() {
             </Button>
           </div>
 
-          <Tabs value={route} onValueChange={(v) => setRoute(v as Route)} className="hidden md:block">
+          <Tabs value={route} onValueChange={(v) => navigateByUser(v as Route)} className="hidden md:block">
             <TabsList className="w-full justify-start">
               <TabsTrigger value="home">Home</TabsTrigger>
               <TabsTrigger value="learn">Lernen</TabsTrigger>
@@ -893,7 +917,7 @@ export default function App() {
         </Dialog>
       </div>
 
-      {!isLearnSessionActive ? (
+      {!isLearnSessionActive && !isNavLocked ? (
         <nav
           className="fixed inset-x-0 bottom-0 z-50 border-t border-border bg-background md:hidden [padding-bottom:env(safe-area-inset-bottom)]"
           aria-label="Mobile Navigation"

@@ -9,6 +9,8 @@ export type SessionState = {
   doneIds: Set<number>;
   currentRound: number[];
   roundIndex: number;
+  /** Wechselt, wenn eine neue Kartenanzeige beginnt (für Zufallsrichtung). */
+  promptToken: number;
 };
 
 export type SessionAction =
@@ -28,6 +30,7 @@ const initialSessionState: SessionState = {
   doneIds: new Set(),
   currentRound: [],
   roundIndex: 0,
+  promptToken: 0,
 };
 
 function sessionReducer(state: SessionState, action: SessionAction): SessionState {

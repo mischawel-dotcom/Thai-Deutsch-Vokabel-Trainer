@@ -6,7 +6,7 @@ import { shuffle } from "../lib/shuffle";
 import type { SessionDispatch } from "./useSessionState";
 import {
   buildQuickStartSessionPayload,
-  filterDueOrUnfinishedLearnedIds,
+  filterVocabAwaitingDueTest,
   normalizeOptionalLimit,
   selectOftenWrongVocabIds,
   selectRandomLearnedVocabIds,
@@ -32,7 +32,7 @@ interface QuickStartLearnedOptions {
 
 /**
  * Hook fuer Quick-Start mit gelernten Karten.
- * Standard: gelernte Karten mit repetitions &lt; 5 (Aufholen auf 5×).
+ * Standard („Fällige Karten“): gelernte Karten ohne bestandenen Fällige-Test.
  */
 export function useQuickStartLearned({
   dispatchSession,
@@ -91,14 +91,14 @@ export function useQuickStartLearned({
         // Standard: nur faellige gelernte Karten (dueAt <= now)
         ids = learnedIds;
         if (!includeAllLearned) {
-          ids = await filterDueOrUnfinishedLearnedIds(learnedIds, "progress");
+          ids = await filterVocabAwaitingDueTest(learnedIds);
         }
 
         if (ids.length === 0) {
           setStatus(
             includeAllLearned
               ? "Keine gelernten Karten verfuegbar. Lerne zuerst Karten auf der Seite 'Lernen'."
-              : "Keine offenen gelernten Karten (<5x richtig). Lerne zuerst Karten auf der Seite 'Lernen'."
+              : "Keine offenen Karten für „Fällige Karten“. Bestandene Karten bleiben bestanden."
           );
           return;
         }
@@ -127,7 +127,7 @@ export function useQuickStartLearned({
             ? "zuletzt gelernte Karten"
             : includeAllLearned
               ? "gelernte Karten"
-              : "noch nicht 5x richtige Karten";
+              : "offene Fällige-Karten";
       setStatus(`Session gestartet: ${cardsToUse.length} ${modeLabel}`);
     },
     [dispatchSession, setAllVocab, setStatus]
