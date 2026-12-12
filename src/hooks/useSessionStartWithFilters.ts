@@ -6,7 +6,7 @@ import type { SessionDispatch } from "./useSessionState";
 interface UseSessionStartWithFiltersProps {
   dispatchSession: SessionDispatch;
   allVocab: VocabEntry[];
-  loadAllVocab: () => Promise<void>;
+  loadAllVocab: () => Promise<VocabEntry[]>;
   loadLesson: (lessonNumber: number) => Promise<VocabEntry[]>;
   setSelectedLesson: (lesson?: number) => void;
   setOnlyViewed: (val: boolean) => void;
@@ -37,10 +37,7 @@ export function useSessionStartWithFilters({
         vocab = await loadLesson(lesson);
       } else {
         // Lade alle (nur wenn "Alle" gewaehlt)
-        if (allVocab.length === 0) {
-          await loadAllVocab();
-        }
-        vocab = allVocab;
+        vocab = allVocab.length === 0 ? await loadAllVocab() : allVocab;
       }
 
       const ids: number[] = [];
