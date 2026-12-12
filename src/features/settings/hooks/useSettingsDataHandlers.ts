@@ -146,7 +146,9 @@ export function useSettingsDataHandlers({
         setTimeout(() => setMsg(""), 5000);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        setMsg(`❌ Backup-Import fehlgeschlagen: ${message}`);
+        setMsg(
+          `❌ Backup-Import fehlgeschlagen: ${message}. Deine bisherigen Daten sind unverändert.`
+        );
       } finally {
         setIsLoading(false);
         e.target.value = "";

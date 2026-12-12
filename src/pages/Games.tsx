@@ -80,6 +80,7 @@ export default function Games() {
     setNumberMaxValue,
   } = useGamesSetup();
   const [endGameDialogOpen, setEndGameDialogOpen] = useState(false);
+  const [numberMaxDraft, setNumberMaxDraft] = useState(() => String(numberMaxValue));
   const [lessons, setLessons] = useState<number[]>([]);
   const [status, setStatus] = useState<string>("");
   const [showFilterRelaxAction, setShowFilterRelaxAction] = useState(false);
@@ -208,57 +209,61 @@ export default function Games() {
 
   const finalizeGame = useCallback(
     (modeToSave: GameMode, finalScore: number, finalAnswered: number, finalCorrect: number, finalTotalQuestions: number) => {
+      if (feedbackTimeoutRef.current != null) {
+        window.clearTimeout(feedbackTimeoutRef.current);
+        feedbackTimeoutRef.current = null;
+      }
+      setAnswerFeedback(null);
+
       const xpGained = Math.max(10, finalCorrect * 5 + Math.max(0, finalScore));
       const today = getTodayKey();
       const challenge = getDailyChallenge(today);
-
-      let unlockedBadges: string[] = [];
-      let levelAfter = 1;
+      const dailyChallengeTitle = challenge.title;
+      const unlockedBadges: string[] = [];
       let bonusXp = 0;
       let dailyChallengeCompletedNow = false;
-      let dailyChallengeTitle = challenge.title;
 
-      setGameStats((prev) => {
-        const dailyBase = prev.daily.date === today
-          ? prev.daily
-          : { date: today, games: 0, correctAnswers: 0, bestScore: 0, challengeCompleted: false };
-        const nextDaily = {
-          date: today,
-          games: dailyBase.games + 1,
-          correctAnswers: dailyBase.correctAnswers + finalCorrect,
-          bestScore: Math.max(dailyBase.bestScore, finalScore),
-          challengeCompleted: dailyBase.challengeCompleted,
-        };
-        const challengeProgress = getDailyChallengeProgress(challenge, nextDaily);
-        if (!nextDaily.challengeCompleted && challengeProgress >= challenge.target) {
-          nextDaily.challengeCompleted = true;
-          dailyChallengeCompletedNow = true;
-          bonusXp = 50;
-        }
-        const next: GameStats = {
-          totalXp: prev.totalXp + xpGained + bonusXp,
-          totalGames: prev.totalGames + 1,
-          totalCorrect: prev.totalCorrect + finalCorrect,
-          bestScore: Math.max(prev.bestScore, finalScore),
-          badges: [...prev.badges],
-          daily: nextDaily,
-        };
+      // Bewusst kein setGameStats(prev => …): die Werte werden unten direkt für setResult gebraucht.
+      const prev = loadGameStats();
+      const dailyBase = prev.daily.date === today
+        ? prev.daily
+        : { date: today, games: 0, correctAnswers: 0, bestScore: 0, challengeCompleted: false };
+      const nextDaily = {
+        date: today,
+        games: dailyBase.games + 1,
+        correctAnswers: dailyBase.correctAnswers + finalCorrect,
+        bestScore: Math.max(dailyBase.bestScore, finalScore),
+        challengeCompleted: dailyBase.challengeCompleted,
+      };
+      const challengeProgress = getDailyChallengeProgress(challenge, nextDaily);
+      if (!nextDaily.challengeCompleted && challengeProgress >= challenge.target) {
+        nextDaily.challengeCompleted = true;
+        dailyChallengeCompletedNow = true;
+        bonusXp = 50;
+      }
+      const next: GameStats = {
+        totalXp: prev.totalXp + xpGained + bonusXp,
+        totalGames: prev.totalGames + 1,
+        totalCorrect: prev.totalCorrect + finalCorrect,
+        bestScore: Math.max(prev.bestScore, finalScore),
+        badges: [...prev.badges],
+        daily: nextDaily,
+      };
 
-        const maybeAddBadge = (id: string, condition: boolean) => {
-          if (!condition || next.badges.includes(id)) return;
-          next.badges.push(id);
-          unlockedBadges.push(id);
-        };
+      const maybeAddBadge = (id: string, condition: boolean) => {
+        if (!condition || next.badges.includes(id)) return;
+        next.badges.push(id);
+        unlockedBadges.push(id);
+      };
 
-        maybeAddBadge("first_game", next.totalGames >= 1);
-        maybeAddBadge("score_100", finalScore >= 100);
-        maybeAddBadge("audio_pro", modeToSave === "audio" && finalCorrect >= 8);
-        maybeAddBadge("daily_3", next.daily.games >= 3);
+      maybeAddBadge("first_game", next.totalGames >= 1);
+      maybeAddBadge("score_100", finalScore >= 100);
+      maybeAddBadge("audio_pro", modeToSave === "audio" && finalCorrect >= 8);
+      maybeAddBadge("daily_3", next.daily.games >= 3);
 
-        saveGameStats(next);
-        levelAfter = getLevel(next.totalXp);
-        return next;
-      });
+      saveGameStats(next);
+      setGameStats(next);
+      const levelAfter = getLevel(next.totalXp);
 
       setGameRunning(false);
       setResult({
@@ -282,18 +287,18 @@ export default function Games() {
     if (!gameRunning || mode !== "blitz") return;
 
     const timer = window.setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          window.clearInterval(timer);
-          finalizeGame("blitz", score, answered, correctAnswers, answered);
-          return 0;
-        }
-        return prev - 1;
-      });
+      setTimeLeft((prev) => Math.max(0, prev - 1));
     }, 1000);
 
     return () => window.clearInterval(timer);
-  }, [answered, correctAnswers, finalizeGame, gameRunning, mode, score]);
+  }, [gameRunning, mode]);
+
+  useEffect(() => {
+    if (!gameRunning || mode !== "blitz" || timeLeft > 0) return;
+    stopSpeak();
+    setIsSpeaking(false);
+    finalizeGame("blitz", score, answered, correctAnswers, answered);
+  }, [answered, correctAnswers, finalizeGame, gameRunning, mode, score, timeLeft]);
 
   useEffect(() => {
     return () => {
@@ -801,11 +806,22 @@ export default function Games() {
                   type="number"
                   min={100}
                   max={1_000_000}
-                  value={numberMaxValue}
+                  value={numberMaxDraft}
                   onChange={(e) => {
-                    const parsed = Number.parseInt(e.target.value, 10);
-                    if (!Number.isFinite(parsed)) return;
-                    setNumberMaxValue(Math.max(100, Math.min(1_000_000, parsed)));
+                    const raw = e.target.value;
+                    setNumberMaxDraft(raw);
+                    const parsed = Number.parseInt(raw, 10);
+                    if (Number.isFinite(parsed) && parsed >= 100 && parsed <= 1_000_000) {
+                      setNumberMaxValue(parsed);
+                    }
+                  }}
+                  onBlur={() => {
+                    const parsed = Number.parseInt(numberMaxDraft, 10);
+                    const clamped = Number.isFinite(parsed)
+                      ? Math.max(100, Math.min(1_000_000, parsed))
+                      : numberMaxValue;
+                    setNumberMaxValue(clamped);
+                    setNumberMaxDraft(String(clamped));
                   }}
                   className="w-full rounded-md border bg-background px-3 py-2 text-sm"
                 />

@@ -73,7 +73,7 @@ export function useKeyboardNavigation({
         case "p":
         case "P":
           e.preventDefault();
-          if (current) {
+          if (current && (flipped ? canSpeakBack : canSpeakFront)) {
             const text = flipped ? backText : frontText;
             const lang = flipped ? backLang : frontLang;
             void handleSpeak(text, lang, flipped ? "back" : "front");
