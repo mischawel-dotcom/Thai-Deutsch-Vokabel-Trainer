@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState, useReducer } from "react";
 import { db } from "../db/db";
 import type { VocabEntry } from "../db/db";
+import { isVocabTestPassed } from "../db/srs";
 import { speak } from "../features/tts";
 import { isLearnSessionData, type LearnSessionData } from "../lib/sessionTypes";
 import { usePersistedSession } from "../hooks/usePersistedSession";
@@ -248,9 +249,7 @@ export default function Learn({ onNavigate }: LearnProps) {
           continue;
         }
         const progressRows = await db.progress.bulkGet(ids);
-        testPassedByLesson[lesson] = progressRows.filter(
-          (row) => row && typeof row.repetitions === "number" && row.repetitions >= 5
-        ).length;
+        testPassedByLesson[lesson] = progressRows.filter(isVocabTestPassed).length;
       }
 
       await ensureDefaultSentencesSeeded();
@@ -539,9 +538,7 @@ export default function Learn({ onNavigate }: LearnProps) {
         continue;
       }
       const progressRows = await db.progress.bulkGet(ids);
-      testPassedByLesson[lesson] = progressRows.filter(
-        (row) => row && typeof row.repetitions === "number" && row.repetitions >= 5
-      ).length;
+      testPassedByLesson[lesson] = progressRows.filter(isVocabTestPassed).length;
     }
 
     return testPassedByLesson;

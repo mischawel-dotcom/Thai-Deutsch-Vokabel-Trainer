@@ -17,6 +17,14 @@ type SrsProgress = {
 
 const DAY = 24 * 60 * 60 * 1000;
 
+/** Im Test bestanden: „Fällige Karten“ einmal bestanden oder Altbestand mit 5× richtig in Folge. */
+export function isVocabTestPassed(
+  row: Pick<SrsProgress, "repetitions" | "dueTestPassed"> | undefined | null
+): boolean {
+  if (!row) return false;
+  return row.dueTestPassed === true || (typeof row.repetitions === "number" && row.repetitions >= 5);
+}
+
 function clamp(n: number, min: number, max: number) {
   return Math.max(min, Math.min(max, n));
 }
@@ -170,7 +178,7 @@ export async function ensureProgressForSentenceEntries(entryIds: number[]) {
 export async function gradeCard(entryId: number, grade: Grade) {
   const table = db.table<SrsProgress, number>("progress");
   const prev = await table.get(entryId);
-  const stickyPassed = prev?.dueTestPassed === true || (prev?.repetitions ?? 0) >= 5;
+  const stickyPassed = isVocabTestPassed(prev);
   const next = nextProgress(prev, grade);
   next.entryId = entryId;
   next.lastReviewed = Date.now();

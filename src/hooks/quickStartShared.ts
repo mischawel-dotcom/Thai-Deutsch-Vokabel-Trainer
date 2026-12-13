@@ -1,4 +1,5 @@
 import { db } from "../db/db";
+import { isVocabTestPassed } from "../db/srs";
 import type { VocabEntry } from "../db/db";
 import { shuffle } from "../lib/shuffle";
 
@@ -47,8 +48,7 @@ export async function filterVocabAwaitingDueTest(learnedIds: number[]): Promise<
 
   learnedIds.forEach((id, idx) => {
     const row = rows[idx];
-    const passed = row?.dueTestPassed === true || (row?.repetitions ?? 0) >= 5;
-    if (passed) {
+    if (isVocabTestPassed(row)) {
       if (row && row.dueTestPassed !== true) legacyPass.push(id);
       return;
     }

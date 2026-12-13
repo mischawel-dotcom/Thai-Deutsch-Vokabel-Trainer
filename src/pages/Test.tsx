@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { db } from "../db/db";
 import type { SentenceEntry, VocabEntry } from "../db/db";
-import { ensureProgressForEntries, ensureProgressForNumberEntries } from "../db/srs";
+import {
+  ensureProgressForEntries,
+  ensureProgressForNumberEntries,
+  isVocabTestPassed,
+} from "../db/srs";
 import { useAudioFeedback } from "../hooks/useAudioFeedback";
 import { setNavLock } from "../lib/navLock";
 import { useKeyboardNavigation } from "../hooks/useKeyboardNavigation";
@@ -498,9 +502,7 @@ export default function Test() {
         continue;
       }
       const progressRows = await db.progress.bulkGet(ids);
-      testPassedByLesson[lesson] = progressRows.filter(
-        (row) => row && typeof row.repetitions === "number" && row.repetitions >= 5
-      ).length;
+      testPassedByLesson[lesson] = progressRows.filter(isVocabTestPassed).length;
     }
     return testPassedByLesson;
   }
