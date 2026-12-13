@@ -5,6 +5,7 @@ import {
   ensureProgressForEntries,
   gradeCard,
   gradeNumberCard,
+  isVocabTestPassed,
   markDueTestPassed,
   nextProgress,
 } from "./srs";
@@ -116,6 +117,15 @@ describe("nextProgress", () => {
   });
 });
 
+describe("isVocabTestPassed", () => {
+  it("gilt nach bestandenem Fällige-Test oder ab 5 Wiederholungen", () => {
+    expect(isVocabTestPassed(progress({ dueTestPassed: true, repetitions: 0 }))).toBe(true);
+    expect(isVocabTestPassed(progress({ repetitions: 5 }))).toBe(true);
+    expect(isVocabTestPassed(progress({ repetitions: 4 }))).toBe(false);
+    expect(isVocabTestPassed(undefined)).toBe(false);
+  });
+});
+
 describe("Fortschritt in der Datenbank", () => {
   beforeEach(async () => {
     await db.progress.clear();
@@ -152,6 +162,7 @@ describe("Fortschritt in der Datenbank", () => {
     const stored = await db.progress.get(4);
     expect(stored?.repetitions).toBe(0);
     expect(stored?.dueTestPassed).toBe(true);
+    expect(isVocabTestPassed(stored)).toBe(true);
   });
 
   it("gradeCard setzt „Fällige bestanden“ nicht bei weniger als 5 Wiederholungen", async () => {

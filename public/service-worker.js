@@ -1,4 +1,4 @@
-const SW_VERSION = "2026-12-12-3";
+const SW_VERSION = "2026-12-13-1";
 
 self.addEventListener("install", (event) => {
   // Immediately activate new worker so stale caches can be cleared quickly.

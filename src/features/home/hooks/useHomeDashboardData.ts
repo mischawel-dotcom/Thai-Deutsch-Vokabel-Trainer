@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { db } from "@/db/db";
-import { ensureProgressForEntries } from "@/db/srs";
+import { ensureProgressForEntries, isVocabTestPassed } from "@/db/srs";
 import { getLessonProgress, migrateProgressFromDb } from "@/lib/lessonProgress";
 import { useLearningStreakStats } from "@/hooks/useLearningStreakStats";
 import { ensureDefaultSentencesSeeded } from "@/features/sentences/defaults";
@@ -42,12 +42,12 @@ export function useHomeDashboardData() {
     setDailyLimit(validLimit);
 
     const todayStart = new Date().setHours(0, 0, 0, 0);
-    // "Heutiges Lernziel" soll nur Karten zaehlen, die wirklich abgeschlossen sind (>=5 richtige Wiederholungen),
-    // nicht bereits nach dem ersten richtigen Treffer.
+    // "Heutiges Lernziel" zaehlt heute zuletzt richtig beantwortete Karten, die im Test bestanden sind,
+    // nicht bereits nach dem ersten richtigen Treffer einer neuen Karte.
     const masteredToday = await db.progress
       .where("lastReviewed")
       .above(todayStart)
-      .and((p) => p.dueAt > now && p.lastGrade === 2 && p.repetitions >= 5)
+      .and((p) => p.dueAt > now && p.lastGrade === 2 && isVocabTestPassed(p))
       .count();
     setLearnedToday(masteredToday);
 
@@ -116,9 +116,7 @@ export function useHomeDashboardData() {
         continue;
       }
       const progressRows = await db.progress.bulkGet(ids);
-      testPassedByLesson[lesson] = progressRows.filter(
-        (row) => row && typeof row.repetitions === "number" && row.repetitions >= 5
-      ).length;
+      testPassedByLesson[lesson] = progressRows.filter(isVocabTestPassed).length;
     }
     setLessonTotalCounts(totalCountsByLesson);
     setLessonTestPassedCounts(testPassedByLesson);
