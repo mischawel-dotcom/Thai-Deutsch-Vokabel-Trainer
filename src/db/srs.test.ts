@@ -118,10 +118,9 @@ describe("nextProgress", () => {
 });
 
 describe("isVocabTestPassed", () => {
-  it("gilt nach bestandenem Fällige-Test oder ab 5 Wiederholungen", () => {
+  it("gilt nur nach bestandenem Fällige-Test, nicht durch viele richtige Antworten", () => {
     expect(isVocabTestPassed(progress({ dueTestPassed: true, repetitions: 0 }))).toBe(true);
-    expect(isVocabTestPassed(progress({ repetitions: 5 }))).toBe(true);
-    expect(isVocabTestPassed(progress({ repetitions: 4 }))).toBe(false);
+    expect(isVocabTestPassed(progress({ repetitions: 12 }))).toBe(false);
     expect(isVocabTestPassed(undefined)).toBe(false);
   });
 });
@@ -156,19 +155,12 @@ describe("Fortschritt in der Datenbank", () => {
     expect((await db.progress.get(3))?.dueTestPassed).toBe(true);
   });
 
-  it("gradeCard setzt „Fällige bestanden“ ab 5 Wiederholungen dauerhaft", async () => {
-    await db.progress.put(progress({ entryId: 4, repetitions: 5, intervalDays: 30 }));
-    await gradeCard(4, 0);
+  it("gradeCard macht eine Karte auch nach vielen richtigen Antworten nicht „bestanden“", async () => {
+    for (let i = 0; i < 6; i += 1) await gradeCard(4, 2);
     const stored = await db.progress.get(4);
-    expect(stored?.repetitions).toBe(0);
-    expect(stored?.dueTestPassed).toBe(true);
-    expect(isVocabTestPassed(stored)).toBe(true);
-  });
-
-  it("gradeCard setzt „Fällige bestanden“ nicht bei weniger als 5 Wiederholungen", async () => {
-    await db.progress.put(progress({ entryId: 5, repetitions: 4, intervalDays: 10 }));
-    await gradeCard(5, 3);
-    expect((await db.progress.get(5))?.dueTestPassed).toBeUndefined();
+    expect(stored?.repetitions).toBe(6);
+    expect(stored?.dueTestPassed).toBeUndefined();
+    expect(isVocabTestPassed(stored)).toBe(false);
   });
 
   it("markDueTestPassed legt fehlenden Fortschritt an", async () => {

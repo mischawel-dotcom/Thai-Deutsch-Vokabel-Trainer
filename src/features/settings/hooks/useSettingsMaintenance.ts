@@ -144,6 +144,7 @@ export function useSettingsMaintenance({
               lastReviewed: now,
               lastGrade: 2 as const,
               dueAt: futureDue,
+              dueTestPassed: true,
               updatedAt: now,
             };
           });

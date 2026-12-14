@@ -64,6 +64,13 @@ export type SrsProgress = {
   updatedAt: number;
 };
 
+/** Schreibt „bestanden“ für Altbestand (vor DB-Version 11) mit repetitions >= 5 fest. */
+export function freezeLegacyDueTestPassed(row: SrsProgress): void {
+  if (row.dueTestPassed !== true && typeof row.repetitions === "number" && row.repetitions >= 5) {
+    row.dueTestPassed = true;
+  }
+}
+
 class AppDB extends Dexie {
   vocab!: Dexie.Table<VocabEntry, number>;
   progress!: Dexie.Table<SrsProgress, number>;
@@ -137,6 +144,24 @@ class AppDB extends Dexie {
       sentencesVocab: "++id, thai, german, lesson, rangeStart, rangeEnd, viewed, createdAt, updatedAt",
       sentencesProgress: "entryId, dueAt, lastReviewed, updatedAt",
     });
+
+    // Version 11: Ab jetzt markiert nur „Fällige Karten“ als bestanden.
+    // Altbestand mit repetitions >= 5 wird einmalig festgeschrieben.
+    this.version(11)
+      .stores({
+        vocab: "++id, thai, german, lesson, viewed, createdAt, updatedAt",
+        progress: "entryId, dueAt, lastReviewed, updatedAt",
+        numbersVocab: "++id, arabic, thaiWord, thaiDigit, lesson, viewed, createdAt, updatedAt",
+        numbersProgress: "entryId, dueAt, lastReviewed, updatedAt",
+        sentencesVocab: "++id, thai, german, lesson, rangeStart, rangeEnd, viewed, createdAt, updatedAt",
+        sentencesProgress: "entryId, dueAt, lastReviewed, updatedAt",
+      })
+      .upgrade((tx) =>
+        tx
+          .table<SrsProgress, number>("progress")
+          .toCollection()
+          .modify(freezeLegacyDueTestPassed)
+      );
 
     this.vocab = this.table("vocab");
     this.progress = this.table("progress");
