@@ -1,4 +1,4 @@
-import { db } from "../../db/db";
+import { db, freezeLegacyDueTestPassed } from "../../db/db";
 import type { NumberEntry, SentenceEntry, VocabEntry, SrsProgress } from "../../db/db";
 
 export type BackupData = {
@@ -13,7 +13,8 @@ export type BackupData = {
   settings?: Record<string, string>;
 };
 
-const BACKUP_VERSION = "2.0";
+/** 2.1: Fortschritt enthält „bestanden“ nur noch als dueTestPassed (DB-Version 11). */
+const BACKUP_VERSION = "2.1";
 const BACKUP_LOCAL_STORAGE_KEYS = [
   "dailyLimit",
   "learnDirection",
@@ -148,6 +149,10 @@ export async function importBackup(file: File): Promise<{
   const numbersProgress = backup.numbersProgress ?? [];
   const sentencesVocab = backup.sentencesVocab ?? [];
   const sentencesProgress = backup.sentencesProgress ?? [];
+  const progress = backup.progress.map((row) => ({ ...row }));
+  if (!(Number.parseFloat(backup.version) >= 2.1)) {
+    progress.forEach(freezeLegacyDueTestPassed);
+  }
 
   // Eine Transaktion: schlägt ein bulkAdd fehl, bleiben die bisherigen Daten erhalten.
   await db.transaction(
@@ -171,7 +176,7 @@ export async function importBackup(file: File): Promise<{
       ]);
 
       if (backup.vocab.length > 0) await db.vocab.bulkAdd(backup.vocab);
-      if (backup.progress.length > 0) await db.progress.bulkAdd(backup.progress);
+      if (progress.length > 0) await db.progress.bulkAdd(progress);
       if (numbersVocab.length > 0) await db.numbersVocab.bulkAdd(numbersVocab);
       if (numbersProgress.length > 0) await db.numbersProgress.bulkAdd(numbersProgress);
       if (sentencesVocab.length > 0) await db.sentencesVocab.bulkAdd(sentencesVocab);

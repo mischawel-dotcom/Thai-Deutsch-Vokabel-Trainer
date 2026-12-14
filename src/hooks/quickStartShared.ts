@@ -37,36 +37,11 @@ export async function filterDueOrUnfinishedLearnedIds(
 
 /**
  * Vocab für „Fällige Karten“: gelernte Karten, die diesen Test noch nicht bestanden haben.
- * Altbestand mit repetitions >= 5 gilt als bestanden und wird dauerhaft markiert.
  */
 export async function filterVocabAwaitingDueTest(learnedIds: number[]): Promise<number[]> {
   if (learnedIds.length === 0) return [];
-  const table = db.progress;
-  const rows = await table.bulkGet(learnedIds);
-  const awaiting: number[] = [];
-  const legacyPass: number[] = [];
-
-  learnedIds.forEach((id, idx) => {
-    const row = rows[idx];
-    if (isVocabTestPassed(row)) {
-      if (row && row.dueTestPassed !== true) legacyPass.push(id);
-      return;
-    }
-    awaiting.push(id);
-  });
-
-  if (legacyPass.length > 0) {
-    const now = Date.now();
-    await Promise.all(
-      legacyPass.map(async (id) => {
-        const row = await table.get(id);
-        if (!row || row.dueTestPassed === true) return;
-        await table.put({ ...row, dueTestPassed: true, updatedAt: now });
-      })
-    );
-  }
-
-  return awaiting;
+  const rows = await db.progress.bulkGet(learnedIds);
+  return learnedIds.filter((_, idx) => !isVocabTestPassed(rows[idx]));
 }
 
 /**
