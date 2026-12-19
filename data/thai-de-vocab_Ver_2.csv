@@ -17,7 +17,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 วันนี้,heute,wanii,Adverb,"Zeit,A1",1,วันนี้ร้อน,Heute ist es heiß.
 พรุ่งนี้,morgen,phrung-nii,Adverb,"Zeit,A1",1,พรุ่งนี้ทำงาน,Morgen arbeite ich.
 มะรืนนี้,übermorgen,ma ruen ni,Nomen,"Zeit,A1",1,มะรืนนี้ฉันทำงาน,Übermorgen arbeite ich.
-ทำ,machen,tam,Verb,"Grundlagen,A1",1,ฉันทำงาน,Ich arbeite.
+ทำ,machen,tham,Verb,"Grundlagen,A1",1,ฉันทำงาน,Ich arbeite.
 งาน,Arbeit,ngaan,Nomen,"Grundlagen,A1",1,งานเยอะ,Viel Arbeit.
 เรียน,lernen,rian,Verb,"Schule,A1",1,ฉันเรียนภาษาไทย,Ich lerne Thai.
 ภาษา,Sprache,phaa-saa,Nomen,"Schule,A1",1,ภาษาไทย,Die thailändische Sprache.
@@ -294,7 +294,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เตียง,Bett,tiang,Nomen,"Zuhause,A1",2,ฉันนอนในเตียง,Ich bin im Bett.
 ไฟ,Licht,fai,Nomen,"Zuhause,A1",2,โปรดเปิดไฟเหนือ,Bitte mach das Licht an.
 โทรศัพท์,Telefon,tho-ra-sap,Nomen,"Telefon,A1",2,โทรศัพท์ของฉันหาย,Mein Telefon ist verloren.
-ซูเปอร์มาร์เก็ต,Supermarkt,supermarket,Nomen,"Einkaufen,Orte,A1",2,ซูเปอร์มาร์เก็ตอยู่ใกล้บ้าน,Der Supermarkt ist in der Nähe des Hauses.
+ซูเปอร์มาร์เก็ต,Supermarkt,su-poe-ma-get,Nomen,"Einkaufen,Orte,A1",2,ซูเปอร์มาร์เก็ตอยู่ใกล้บ้าน,Der Supermarkt ist in der Nähe des Hauses.
 ไปรษณีย์,Post,praisani,Nomen,"Alltag,Orte,A1",2,ฉันไปไปรษณีย์,Ich gehe zur Post.
 ห้องนอน,Schlafzimmer,hong-non,Nomen,"Zuhause,A1",2,ฉันนอนเกือหี้องโเชุ,Ich schlafe im Schlafzimmer.
 สถานีรถไฟ,Bahnhof,sathani rot fai,Nomen,"Reisen,Orte,A1",2,สถานีรถไฟอยู่ในเมือง,Der Bahnhof ist in der Stadt.
@@ -373,7 +373,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เค้ก,Kuchen,khek,Nomen,"Essen,A1",2,นี่คือเค้ก,Zum Geburtstag gibt es einen großen Kuchen.
 ขนม,Süßigkeit,khanom,Nomen,"Essen,A1",2,เด็กชอบขนม,Kinder lieben Süßigkeiten.
 เนย,Butter,noei,Nomen,"Essen,A1",2,นี่คือเนย,Ich streiche etwas Butter auf das Brot.
-ชีส,Käse,chi,Nomen,"Essen,A1",2,นี่คือชีส,Im Sandwich sind Käse und Tomaten.
+ชีส,Käse,chis,Nomen,"Essen,A1",2,นี่คือชีส,Im Sandwich sind Käse und Tomaten.
 ไอศกรีม,Eis,aisakrim,Nomen,"Essen,A1",2,นี่คือไอศกรีม,Kinder essen im Sommer gern Eis.
 แตงโม,Wassermelone,taeng mo,Nomen,"Essen,A1",2,แตงโมเย็นมาก,Die Wassermelone ist sehr kühl.
 ส้ม,Orange,som,Nomen,"Essen,A1",2,ส้มนี้เปรี้ยว,Diese Orange ist sauer.
@@ -396,14 +396,14 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เมฆ,Wolke,mek,Nomen,"Natur,A1",2,ท้องฟ้ามีเมฆมาก,Der Himmel ist voll von Wolken.
 พายุ,Sturm,phayu,Nomen,"Natur,A1",2,นี่คือพายุ,Heute Nacht kommt wahrscheinlich ein Sturm.
 ฟ้า,Himmel,fa,Nomen,"Natur,A1",2,นี่คือฟ้า,Der Himmel ist heute sehr klar.
-แดด,Sonne,phra athit,Nomen,"Natur,A1",2,แดดวันนี้แรงมาก,Die Sonne scheint sehr hell.
+แดด,Sonne,daet,Nomen,"Natur,A1",2,แดดวันนี้แรงมาก,Die Sonne scheint sehr hell.
 หนาว,kalt,nao,Adjektiv,"Wetter,A1",2,ฤดูหนาวหนาวมาก,Im Winter ist es sehr kalt.
-อุ่น,warm,op un,Adjektiv,"Wetter,A1",2,ชาอุ่นๆ,Warmer Tee.
+อุ่น,warm,un,Adjektiv,"Wetter,A1",2,ชาอุ่นๆ,Warmer Tee.
 แห้ง,trocken,haeng,Adjektiv,"Wetter,A1",3,เสื้อนี้แห้งแล้ว,Dieses Shirt ist schon trocken.
 เกาะ,Insel,ko,Nomen,"Natur,A1",3,นี่คือเกาะ,Im Urlaub fahren wir auf eine Insel.
 ชายหาด,Strand,chai hat,Nomen,"Natur,A1",3,เราไปชายหาดกัน,Lass uns zum Strand gehen.
 น้ำตก,Wasserfall,nam tok,Nomen,"Natur,A1",3,นี่คือน้ำตก,Am Wasserfall machen wir viele Fotos.
-รถเมล์,Bus,rot bat,Nomen,"Transport,A1",3,ฉันนั่งรถเมล์ทุกวัน,Ich fahre jeden Tag mit dem Bus.
+รถเมล์,Bus,rot me,Nomen,"Transport,A1",3,ฉันนั่งรถเมล์ทุกวัน,Ich fahre jeden Tag mit dem Bus.
 แท็กซี่,Taxi,thaeksi,Nomen,"Transport,A1",3,ฉันเรียกแท็กซี่,Ich rufe ein Taxi.
 รถตู้,Minivan,rot tu,Nomen,"Transport,A1",3,นี่คือรถตู้,Wir fahren mit dem Minivan zum Markt.
 จักรยาน,Fahrrad,jakrayan,Nomen,"Transport,A1",3,ฉันขี่จักรยาน,Ich fahre Fahrrad.
@@ -651,7 +651,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 โยเกิร์ต,Joghurt,yokoet,Nomen,"Essen,A2",4,นี่คือโยเกิร์ต,Nachmittags esse ich oft Joghurt mit Obst.
 ใบกำกับภาษี,Rechnung,bai kamkap phasi,Nomen,"Arbeit,A2",4,นี่คือใบกำกับภาษี,Die Rechnung wird heute noch geschickt.
 ใบเสร็จ,Quittung,baiset,Nomen,"Arbeit,A2",4,นี่คือใบเสร็จ,Kann ich bitte die Quittung bekommen?
-ไกด์,Reiseführer,kai,Nomen,"Reisen,A2",4,นี่คือไกด์,Unser Reisefuehrer spricht sehr gut Deutsch.
+ไกด์,Reiseführer,gai,Nomen,"Reisen,A2",4,นี่คือไกด์,Unser Reisefuehrer spricht sehr gut Deutsch.
 ไข้,Fieber,khai,Nomen,"Gesundheit,A2",4,นี่คือไข้,In der Apotheke frage ich nach Fieber.
 ไฟจราจร,Ampel,fai jarajon,Nomen,"Verkehr,A2",4,นี่คือไฟจราจร,Warte bitte an der Ampel.
 ไมโครเวฟ,Mikrowelle,maikhrowef,Nomen,"Haushalt,A2",4,นี่คือไมโครเวฟ,Ich waerme das Essen in der Mikrowelle auf.
