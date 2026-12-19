@@ -1,5 +1,6 @@
 import { useCallback, useState } from "react";
 import type { VocabEntry } from "../db/db";
+import { compareCefrLearnOrder } from "../features/vocab/cefrFirst";
 
 type UseLearnLessonFlowArgs = {
   loadLesson: (lessonNum: number) => Promise<VocabEntry[]>;
@@ -44,7 +45,7 @@ export function useLearnLessonFlow({
         if (!shouldIncludeViewed) {
           cards = cards.filter((v) => !v.viewed);
         }
-        cards.sort((a, b) => (a.id ?? 0) - (b.id ?? 0));
+        cards.sort(compareCefrLearnOrder);
 
         const limit = parseInt(cardLimit, 10);
         if (!isNaN(limit) && limit > 0) {

@@ -13,7 +13,7 @@ import { LessonConfigDialog } from "../features/learn/components/LessonConfigDia
 import { EndSessionConfirmDialog } from "../features/learn/components/EndSessionConfirmDialog";
 import { ensureDefaultSentencesSeeded } from "../features/sentences/defaults";
 import { buildSentenceSegments } from "../features/sentences/transliteration";
-import { applyCefrFirstFilter } from "../features/vocab/cefrFirst";
+import { applyCefrFirstFilter, compareCefrLearnOrder } from "../features/vocab/cefrFirst";
 import { isVocabExcludedFromPractice } from "../features/vocab/practiceExclusions";
 import {
   Dialog,
@@ -487,7 +487,7 @@ export default function Learn({ onNavigate }: LearnProps) {
         let cards = await loadLesson(lessonNum);
         cards = cards
           .filter((v) => !v.viewed)
-          .sort((a, b) => (a.id ?? 0) - (b.id ?? 0));
+          .sort(compareCefrLearnOrder);
 
         if (cards.length > 0) {
           dispatchSession({
