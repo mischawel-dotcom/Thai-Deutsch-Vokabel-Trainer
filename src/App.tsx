@@ -22,6 +22,7 @@ import {
   ensureProgressForSentenceEntries,
 } from "./db/srs";
 import { DEFAULT_VOCAB } from "./data/defaultVocab";
+import { reconcileDefaultVocab } from "./features/vocab/reconcileDefaultVocab";
 import { DEFAULT_NUMBERS } from "./data/defaultNumbers";
 import { DEFAULT_SENTENCE_BLOCKS } from "./data/defaultSentences";
 import { NAV_LOCK_EVENT, type NavLockDetail } from "./lib/navLock";
@@ -215,6 +216,13 @@ export default function App() {
             });
           if (corrected > 0) {
             console.log(`[App Init] Corrected ${corrected} vocab entry/entries: no/nicht -> nein/nicht`);
+          }
+
+          // Lautschrift-Änderungen: bestehende Karte über das Thai-Wort wiederfinden,
+          // sonst entstehen Dubletten und die Lektionszahlen stimmen nicht mehr.
+          const reconciled = await reconcileDefaultVocab(DEFAULT_VOCAB);
+          if (reconciled > 0) {
+            console.log(`[App Init] Reconciled ${reconciled} default vocab card(s) by Thai`);
           }
 
           // Data migration: keep DB in sync when new default vocab entries are added.
