@@ -25,10 +25,10 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ใหญ่,groß,yai,Adjektiv,"Grundlagen,A1",1,บ้านใหญ่,Ein großes Haus.
 เล็ก,klein,lek,Adjektiv,"Grundlagen,A1",1,ห้องเล็ก,Ein kleines Zimmer.
 ยาว,lang,yao,Adjektiv,"Adjektive,A1",1,ถนนนี้ยาว,Die Straße ist lang.
-สั้น,kurz,san,Adjektiv,"Adjektive,A1",1,ประโยคนี้สั้น,Das ist kurz.
+สั้น,kurz,san,Adjektiv,"Adjektive,A1",1,ประโยคนี้สั้น,Dieser Satz ist kurz.
 ดู,sehen,duu,Verb,"Grundlagen,A1",1,ฉันดูทีวี,Ich sehe fern.
 ฟัง,hören,fang,Verb,"Grundlagen,A1",1,ฉันฟังเพลง,Ich höre Musik.
-ซื้อ,kaufen,sue,Verb,"Einkaufen,A1",1,ฉันซื้อของ,Ich kaufe Reis.
+ซื้อ,kaufen,sue,Verb,"Einkaufen,A1",1,ฉันซื้อของ,Ich kaufe etwas.
 ทำงาน,arbeiten,tham-ngaan,Verb,"Arbeit,A1",1,ฉันทำงานที่นี่,Ich arbeite hier.
 พัก,ausruhen,phak,Verb,"Grundlagen,A1",1,ฉันพักผ่อน,Ich ruhe mich aus.
 เดิน,zu Fuß gehen,dern,Verb,"Grundlagen,A1",1,ฉันเดินเร็ว,Ich gehe schnell.
@@ -76,7 +76,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เลย,überhaupt / sofort,loei,Partikel,"Grundlagen,A1",1,ทำเลย,Mach es sofort!
 สิ,doch / mach mal,si,Partikel,"Grundwortschatz,A1",1,ลองอีกทีสิ,Versuch es doch noch mal.
 และ,und,lae,Konjunktion,"Grundlagen,A1",1,ฉันชอบกาแฟและชา,Ich mag Kaffee und Tee.
-หรือ,oder,rue,Konjunktion,"Grundlagen,A1",1,คุณต้องการกาแฟหรือน้ำชา,Möchtest du Kaffee oder Wasser?
+หรือ,oder,rue,Konjunktion,"Grundlagen,A1",1,คุณต้องการกาแฟหรือน้ำชา,Möchtest du Kaffee oder Tee?
 แต่,aber,tae,Konjunktion,"Grundlagen,A1",1,เขาอยากไปแต่เขาไม่มีเวลา,"Er möchte gehen, aber er hat keine Zeit."
 เพราะ,weil,phro,Konjunktion,"Grundlagen,A1",1,เธอยิ้มเพราะมีความสุข,"Sie lächelt, weil sie glücklich ist."
 ถ้า,wenn/falls,thaa,Konjunktion,"Grundlagen,A1",1,ถ้าฝนตกเราจะอยู่บ้าน,"Wenn es regnet, bleiben wir zu Hause."
@@ -91,7 +91,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ที่,Ort / Relativmarker,thi,Präposition,"Grundwortschatz,A1",1,เขาอยู่ที่โรงเรียน,Er ist in der Schule.
 โดย,durch/mit (Mittel),doi,Präposition,"Grundlagen,A1",1,เราเดินทางโดยรถไฟ,Wir reisen mit dem Zug.
 ก่อน,vorher,gon,Adverb,"Grundlagen,A1",1,โปรดเช็คเอกสารก่อนส่ง,"Bitte prüfe die Unterlagen, bevor du sie abschickst."
-หลัง,nachher,lang,Adverb,"Grundlagen,A1",1,หลังประชุมเราจะไปซื้อของ,Nachher gehen wir einkaufen.
+หลัง,nachher,lang,Adverb,"Grundlagen,A1",1,หลังประชุมเราจะไปซื้อของ,Nach dem Meeting gehen wir einkaufen.
 เป็น,sein,pen,Verb,"Grundlagen,A1",1,ฉันเป็นครู,Ich bin Lehrerin/Lehrer.
 พูด,sprechen,phuut,Verb,"Grundlagen,A1",1,เขาพูดภาษาไทยและเยอรมัน,Er spricht Thai und Deutsch.
 สอน,unterrichten,son,Verb,"Verben,Schule,A1",1,ครูสอนภาษาไทย,Der Lehrer unterrichtet Thai.
@@ -105,7 +105,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ชอบ,mögen,chop,Verb,"Verben,Gefühle,A1",1,ฉันชอบกาแฟ,Ich mag Kaffee.
 รัก,lieben,rak,Verb,"Verben,Gefühle,A1",1,ฉันรักครอบครัว,Ich liebe meine Familie.
 รู้จัก,kennen,ru jak,Verb,"Verben,Denken,A1",1,ฉันรู้จักคุณ,Ich kenne dich.
-คิด,denken,khit,Verb,"Grundlagen,A1",1,ฉันคิดถึงบ้าน,Ich denke an Zuhause.
+คิด,denken,khit,Verb,"Grundlagen,A1",1,ฉันคิดถึงบ้าน,Ich vermisse mein Zuhause.
 ช่วย,helfen,chuay,Verb,"Grundlagen,A1",1,ช่วยฉันหน่อยได้ไหม,Kannst du mir bitte helfen?
 รอ,warten,raw,Verb,"Grundlagen,A1",1,ฉันรอคุณอยู่ที่หน้าประตู,Ich warte auf dich vor der Tür.
 เริ่ม,beginnen,roem,Verb,"Grundlagen,A1",1,ฉันเริ่มงานใหม่วันนี้,Ich habe heute mit dem neuen Job angefangen.
@@ -135,7 +135,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 สวย,schön,suai,Adjektiv,"Adjektive,A1",1,ดอกไม้นี้สวย,Diese Blume ist schön.
 หล่อ,hübsch (männlich),lo,Adjektiv,"Adjektive,A1",1,เขาหล่อ,Er ist hübsch.
 น่ารัก,süß / lieb,na rak,Adjektiv,"Adjektive,A1",1,เด็กคนนี้น่ารัก,Dieses Kind ist süß.
-ใหม่,neu,mai,Adjektiv,"Adjektive,A1",1,นี่คือรถใหม่,Ich habe heute ein neues Auto gesehen.
+ใหม่,neu,mai,Adjektiv,"Adjektive,A1",1,วันนี้ฉันเห็นรถคันใหม่,Ich habe heute ein neues Auto gesehen.
 เก่า,alt,gao,Adjektiv,"Adjektive,A1",1,บ้านนี้เก่า,Dieses Haus ist alt.
 ถูก,billig / richtig,thuk,Adjektiv,"Einkaufen,Adjektive,A1",1,เสื้อตัวนี้ถูก,Dieses T-Shirt ist billig.
 ง่าย,einfach,ngai,Adjektiv,"Adjektive,A1",1,แบบฝึกนี้ง่าย,Diese Übung ist einfach.
@@ -162,7 +162,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ขม,bitter,khom,Adjektiv,"Essen,A1",1,กาแฟนี้ขม,Dieser Kaffee ist bitter.
 อร่อย,lecker,aroi,Adjektiv,"Essen,A1",1,อาหารนี้อร่อย,Dieses Essen ist lecker.
 หมอ,Arzt/Ärztin,mo,Nomen,"Personen,Gesundheit,A1",1,หมอช่วยคน,Der Arzt/Die Ärztin hilft Menschen.
-ครอบครัว,Familie,khrop khrua,Nomen,"Familie,A1",1,ฉันมีครอบครัวใหญ่,Ich habe eine grosse Familie.
+ครอบครัว,Familie,khrop khrua,Nomen,"Familie,A1",1,ฉันมีครอบครัวใหญ่,Ich habe eine große Familie.
 พ่อ,Vater,pho,Nomen,"Familie,A1",1,พ่อของฉันชื่อสมชาย,Mein Vater heißt Somchai.
 แม่,Mutter,mae,Nomen,"Familie,A1",1,แม่ของฉันใจดี,Meine Mutter ist nett.
 พ่อแม่,Eltern,pho mae,Nomen,"Familie,A1",1,พ่อแม่ของฉันอยู่ที่นี่,Meine Eltern sind hier.
@@ -195,7 +195,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 โกรธ,wütend,grot,Adjektiv,"Gefühle,A1",1,เขาโกรธ,Er ist wütend.
 กลัว,ängstlich,klua,Adjektiv,"Gefühle,A1",1,ฉันกลัว,Ich habe Angst.
 สวัสดี,Hallo,sawasdee,Interjektion,"Höflichkeit,A1",1,สวัสดีครับ,Hallo.
-ขวด,Flasche,khuat,Nomen,"Essen,Trinken,A1",1,นี่คือขวดน้ำ,Stell die Flasche bitte auf den Tisch.
+ขวด,Flasche,khuat,Nomen,"Essen,Trinken,A1",1,ช่วยวางขวดไว้บนโต๊ะหน่อย,Stell die Flasche bitte auf den Tisch.
 แก้ว,Glas / Becher,kaeo,Nomen,"Essen,Trinken,A1",1,ฉันขอแก้วน้ำ,Ich möchte ein Glas Wasser.
 ขา,Bein,kha,Nomen,"Körper,A1",1,ขาของฉันเจ็บ,Mein Bein tut weh.
 ผัด,gebraten / pfannenrühren,phat,Verb,"Essen,Verben,A1",1,ฉันผัดผัก,Ich brate Gemüse an.
@@ -272,7 +272,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ผลไม้,Obst,phon-la-mai,Nomen,"Essen,A1",2,ฉันชอบกินผลไม้,Ich esse gern Obst.
 ผัก,Gemüse,phak,Nomen,"Essen,A1",2,ผักดีต่อสุขภาพ,Gemüse ist gesund.
 ปลา,Fisch,plaa,Nomen,"Essen,A1",2,ปลาสดมาก,Der Fisch ist sehr frisch.
-ไก่,Huhn,gai,Nomen,"Essen,A1",2,ฉันสั่งไก่ทอด,Ich bestelle gebratenes Hähnchen.
+ไก่,Huhn,gai,Nomen,"Essen,A1",2,ฉันสั่งไก่ทอด,Ich bestelle frittiertes Hähnchen.
 หมู,Schwein,muu,Nomen,"Essen,A1",2,ฉันไม่กินหมู,Ich esse kein Schweinefleisch.
 กุ้ง,Garnele,kung,Nomen,"Essen,Trinken,A1",2,ฉันชอบกุ้ง,Ich mag Garnelen.
 ไข่,Ei,khai,Nomen,"Essen,Trinken,A1",2,ฉันกินไข่ตอนเช้า,Ich esse morgens ein Ei.
@@ -291,17 +291,17 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เท้า,Fuß,thao,Nomen,"Körper,A1",2,เท้าของฉันเจ็บ,Mein Fuß tut weh.
 ปวด,Schmerzen haben (dumpf/innerlich),puat,Verb,"Gesundheit,A1",2,ฉันปวดหัว,Ich habe Kopfschmerzen.
 ประตู,Tür,pra-tuu,Nomen,"Zuhause,A1",2,ประตูเปิด,Die Tür ist offen.
-เตียง,Bett,tiang,Nomen,"Zuhause,A1",2,ฉันนอนในเตียง,Ich bin im Bett.
-ไฟ,Licht,fai,Nomen,"Zuhause,A1",2,โปรดเปิดไฟเหนือ,Bitte mach das Licht an.
-โทรศัพท์,Telefon,tho-ra-sap,Nomen,"Telefon,A1",2,โทรศัพท์ของฉันหาย,Mein Telefon ist verloren.
+เตียง,Bett,tiang,Nomen,"Zuhause,A1",2,ฉันนอนในเตียง,Ich schlafe im Bett.
+ไฟ,Licht,fai,Nomen,"Zuhause,A1",2,กรุณาเปิดไฟ,Bitte mach das Licht an.
+โทรศัพท์,Telefon,tho-ra-sap,Nomen,"Telefon,A1",2,โทรศัพท์ของฉันหาย,Mein Telefon ist weg.
 ซูเปอร์มาร์เก็ต,Supermarkt,su-poe-ma-get,Nomen,"Einkaufen,Orte,A1",2,ซูเปอร์มาร์เก็ตอยู่ใกล้บ้าน,Der Supermarkt ist in der Nähe des Hauses.
 ไปรษณีย์,Post,praisani,Nomen,"Alltag,Orte,A1",2,ฉันไปไปรษณีย์,Ich gehe zur Post.
-ห้องนอน,Schlafzimmer,hong-non,Nomen,"Zuhause,A1",2,ฉันนอนเกือหี้องโเชุ,Ich schlafe im Schlafzimmer.
+ห้องนอน,Schlafzimmer,hong-non,Nomen,"Zuhause,A1",2,ฉันนอนในห้องนอน,Ich schlafe im Schlafzimmer.
 สถานีรถไฟ,Bahnhof,sathani rot fai,Nomen,"Reisen,Orte,A1",2,สถานีรถไฟอยู่ในเมือง,Der Bahnhof ist in der Stadt.
 ป้ายรถเมล์,Bushaltestelle,pai rot me,Nomen,"Reisen,Orte,A1",2,ฉันรอที่ป้ายรถเมล์,Ich warte an der Bushaltestelle.
-รูป,Foto/Bild,ruup,Nomen,"Grundlagen,A1",2,ขอบจ่อต่องถีหรืองไหม,Kann ich ein Foto machen?
-ฝน,Regen,fon,Nomen,"Wetter,A1",2,มีหรืดจตนวันเคา,Es regnet heute.
-ลม,Wind,lom,Nomen,"Wetter,A1",2,มีลมผุ่งมูลวันนี้,Es ist windig heute.
+รูป,Foto/Bild,ruup,Nomen,"Grundlagen,A1",2,ขอถ่ายรูปได้ไหม,Kann ich ein Foto machen?
+ฝน,Regen,fon,Nomen,"Wetter,A1",2,วันนี้ฝนตก,Heute regnet es.
+ลม,Wind,lom,Nomen,"Wetter,A1",2,วันนี้ลมแรง,Heute ist es windig.
 ภาษาไทย,Thailändisch (Sprache),phaa-saa-thai,Nomen,"Bildung,A1",2,ฉันเรียนภาษาไทย,Ich lerne Thai.
 ภาษาอังกฤษ,Englisch (Sprache),phaa-saa-ang-grit,Nomen,"Bildung,A1",2,เขาพูดภาษาอังกฤษ,Er spricht Englisch.
 เสื้อ,Shirt / Oberteil,suea,Nomen,"Kleidung,A1",2,ฉันใส่เสื้อสีแดง,Ich trage ein rotes Shirt.
@@ -357,24 +357,24 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 หย่า,sich scheiden,ya,Verb,"Familie,A1",2,ทั้งคู่ตัดสินใจหย่า,"Das Paar entscheidet sich, sich scheiden zu lassen."
 อนุญาต,erlauben,anuyat,Verb,"Verben,A1",2,ครูอนุญาตให้เราออกก่อน,"Der Lehrer erlaubt uns, früher zu gehen."
 ห้าม,verbieten,ham,Verb,"Verben,A1",2,ที่นี่ห้ามสูบบุหรี่,Hier ist Rauchen verboten.
-บทเรียน,Lektion,bot rian,Nomen,"Bildung,A1",2,นี่คือบทเรียน,Die heutige Lektion war nicht schwer.
-การบ้าน,Hausaufgabe,kan ban,Nomen,"Bildung,A1",2,ทำการบ้านดิ,Mach die Hausaufgabe.
+บทเรียน,Lektion,bot rian,Nomen,"Bildung,A1",2,บทเรียนวันนี้ไม่ยาก,Die heutige Lektion ist nicht schwer.
+การบ้าน,Hausaufgabe,kan ban,Nomen,"Bildung,A1",2,ทำการบ้านสิ,Mach die Hausaufgabe.
 ข้อสอบ,Prüfung,kho sop,Nomen,"Bildung,A1",2,ข้อสอบยาก,Die Prüfung ist schwierig.
-คะแนน,Punktzahl,khanaen,Nomen,"Bildung,A1",2,นี่คือคะแนน,Ich habe im Test eine gute Punktzahl erreicht.
+คะแนน,Punktzahl,khanaen,Nomen,"Bildung,A1",2,ฉันได้คะแนนดีในการสอบ,Ich habe im Test eine gute Punktzahl erreicht.
 บริษัท,Firma,borisat,Nomen,"Arbeit,A1",2,ฉันทำงานในบริษัท,Ich arbeite in einer Firma.
-เงินเดือน,Gehalt,ngen duean,Nomen,"Arbeit,A1",2,เงินเดือนเพียงพอหรือไม่,Das Gehalt ist ausreichend.
+เงินเดือน,Gehalt,ngen duean,Nomen,"Arbeit,A1",2,เงินเดือนเพียงพอหรือไม่,Reicht das Gehalt?
 วันหยุด,Feiertag,wan yut,Nomen,"Zeit,A1",2,ฉันมีวันหยุดพรุ่งนี้,Ich habe morgen frei.
-วันเกิด,Geburtstag,wan koet,Nomen,"Zeit,A1",2,นี่คือวันเกิด,Morgen feiern wir ihren Geburtstag.
+วันเกิด,Geburtstag,wan koet,Nomen,"Zeit,A1",2,พรุ่งนี้เราฉลองวันเกิดของเธอ,Morgen feiern wir ihren Geburtstag.
 วัด,Tempel,wat,Nomen,"Orte,A1",2,เราไปวัด,Wir gehen zum Tempel.
-พระ,Mönch,phra,Nomen,"Kultur,A1",2,นี่คือพระ,Am Morgen geben wir dem Mönch Essen.
-ร้านกาแฟ,Café,ran kafe,Nomen,"Orte,A1",2,เราไปร้านกาแฟสักภาวินบรีหลิซิ่,Lass uns zu einem Café gehen und einen Kaffee trinken.
+พระ,Mönch,phra,Nomen,"Kultur,A1",2,ตอนเช้าเราใส่บาตรพระ,Am Morgen geben wir dem Mönch Essen.
+ร้านกาแฟ,Café,ran kafe,Nomen,"Orte,A1",2,ไปร้านกาแฟดื่มกาแฟกันไหม,Lass uns in ein Café gehen und einen Kaffee trinken.
 ร้านขายยา,Apotheke,ran khai ya,Nomen,"Orte,A1",2,ฉันซื้อยาที่ร้านขายยา,Ich kaufe Medikamente in der Apotheke.
 ร้านเสื้อผ้า,Kleidungsgeschäft,ran suea pha,Nomen,"Orte,A1",2,ร้านเสื้อผ้ามีเสื้อสวย,Der Kleidungsladen hat schöne Hemden.
-เค้ก,Kuchen,khek,Nomen,"Essen,A1",2,นี่คือเค้ก,Zum Geburtstag gibt es einen großen Kuchen.
+เค้ก,Kuchen,khek,Nomen,"Essen,A1",2,วันเกิดมีเค้กก้อนใหญ่,Zum Geburtstag gibt es einen großen Kuchen.
 ขนม,Süßigkeit,khanom,Nomen,"Essen,A1",2,เด็กชอบขนม,Kinder lieben Süßigkeiten.
-เนย,Butter,noei,Nomen,"Essen,A1",2,นี่คือเนย,Ich streiche etwas Butter auf das Brot.
-ชีส,Käse,chis,Nomen,"Essen,A1",2,นี่คือชีส,Im Sandwich sind Käse und Tomaten.
-ไอศกรีม,Eis,aisakrim,Nomen,"Essen,A1",2,นี่คือไอศกรีม,Kinder essen im Sommer gern Eis.
+เนย,Butter,noei,Nomen,"Essen,A1",2,ฉันทาเนยนิดหน่อยบนขนมปัง,Ich streiche etwas Butter auf das Brot.
+ชีส,Käse,chis,Nomen,"Essen,A1",2,ในแซนด์วิชมีชีสกับมะเขือเทศ,Im Sandwich sind Käse und Tomaten.
+ไอศกรีม,Eis,aisakrim,Nomen,"Essen,A1",2,เด็ก ๆ ชอบกินไอศกรีมในฤดูร้อน,Kinder essen im Sommer gern Eis.
 แตงโม,Wassermelone,taeng mo,Nomen,"Essen,A1",2,แตงโมเย็นมาก,Die Wassermelone ist sehr kühl.
 ส้ม,Orange,som,Nomen,"Essen,A1",2,ส้มนี้เปรี้ยว,Diese Orange ist sauer.
 กล้วย,Banane,kluai,Nomen,"Essen,A1",2,กล้วยสุกแล้ว,Die Banane ist reif.
@@ -382,36 +382,36 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 มืด,dunkel,muet,Adjektiv,"Eigenschaften,A1",2,ห้องนี้มืดเกินไป,Dieses Zimmer ist zu dunkel.
 บางครั้ง,manchmal,baang-khrang,Adverb,"Grundlagen,A1",2,บางครั้งฉันทำอาหาร,Manchmal koche ich.
 เสมอ,immer,sa-moe,Adverb,"Grundlagen,A1",2,ฉันตื่นเช้าเสมอ,Ich wache immer früh auf.
-สับปะรด,Ananas,sapparot,Nomen,"Essen,A1",2,สับปะรดเขียว,Ananas ist grün.
+สับปะรด,Ananas,sapparot,Nomen,"Essen,A1",2,สับปะรดเขียว,Die Ananas ist grün.
 มะเขือเทศ,Tomate,makhuea thet,Nomen,"Essen,A1",2,มะเขือเทศแดง,Die Tomate ist rot.
 แตงกวา,Gurke,taeng kwa,Nomen,"Essen,A1",2,แตงกวาสด,Die Gurke ist frisch.
 มันฝรั่ง,Kartoffel,man farang,Nomen,"Essen,A1",2,มันฝรั่งขาว,Die Kartoffel ist weiß.
 ข้าวผัด,Gebratener Reis,khao phat,Nomen,"Essen,A1",2,ข้าวผัดอร่อย,Gebratener Reis ist lecker.
-ผัดไทย,Pad Thai,phat thai,Nomen,"Essen,A1",2,นี่คือผัดไทย,Heute essen wir zum Mittag Pad Thai.
-ต้มยำ,Tom Yum Suppe,tom yam,Nomen,"Essen,A1",2,นี่คือต้มยำ,Tom Yum ist für mich zu scharf.
-แกง,Curry,kaeng,Nomen,"Essen,A1",2,นี่คือแกง,Zum Abendessen gibt es heute Curry.
+ผัดไทย,Pad Thai,phat thai,Nomen,"Essen,A1",2,วันนี้ตอนเที่ยงเรากินผัดไทย,Heute essen wir zum Mittag Pad Thai.
+ต้มยำ,Tom Yum Suppe,tom yam,Nomen,"Essen,A1",2,ต้มยำเผ็ดเกินไปสำหรับฉัน,Tom Yum ist für mich zu scharf.
+แกง,Curry,kaeng,Nomen,"Essen,A1",2,เย็นนี้มีแกง,Zum Abendessen gibt es heute Curry.
 สด,frisch,sot,Adjektiv,"Essen,A1",2,มันสด,Es ist frisch.
-เสียง,Geräusch,siang,Nomen,"Sinne,A1",2,นี่คือเสียง,Dieses Geräusch kommt aus der Küche.
-อากาศ,Wetter,akat,Nomen,"Natur,A1",2,แดดวันนี้สวยโดดไม่,Das Wetter heute ist schön.
+เสียง,Geräusch,siang,Nomen,"Sinne,A1",2,ฉันได้ยินเสียงดัง,Ich höre ein lautes Geräusch.
+อากาศ,Wetter,akat,Nomen,"Natur,A1",2,วันนี้อากาศดี,Das Wetter ist heute schön.
 เมฆ,Wolke,mek,Nomen,"Natur,A1",2,ท้องฟ้ามีเมฆมาก,Der Himmel ist voll von Wolken.
-พายุ,Sturm,phayu,Nomen,"Natur,A1",2,นี่คือพายุ,Heute Nacht kommt wahrscheinlich ein Sturm.
-ฟ้า,Himmel,fa,Nomen,"Natur,A1",2,นี่คือฟ้า,Der Himmel ist heute sehr klar.
-แดด,Sonne,daet,Nomen,"Natur,A1",2,แดดวันนี้แรงมาก,Die Sonne scheint sehr hell.
+พายุ,Sturm,phayu,Nomen,"Natur,A1",2,คืนนี้น่าจะมีพายุ,Heute Nacht kommt wahrscheinlich ein Sturm.
+ฟ้า,Himmel,fa,Nomen,"Natur,A1",2,วันนี้ฟ้าใส่มาก,Der Himmel ist heute sehr klar.
+แดด,Sonne,daet,Nomen,"Natur,A1",2,แดดวันนี้แรงมาก,Die Sonne scheint heute sehr stark.
 หนาว,kalt,nao,Adjektiv,"Wetter,A1",2,ฤดูหนาวหนาวมาก,Im Winter ist es sehr kalt.
 อุ่น,warm,un,Adjektiv,"Wetter,A1",2,ชาอุ่นๆ,Warmer Tee.
 แห้ง,trocken,haeng,Adjektiv,"Wetter,A1",3,เสื้อนี้แห้งแล้ว,Dieses Shirt ist schon trocken.
-เกาะ,Insel,ko,Nomen,"Natur,A1",3,นี่คือเกาะ,Im Urlaub fahren wir auf eine Insel.
+เกาะ,Insel,ko,Nomen,"Natur,A1",3,วันหยุดเราไปเที่ยวเกาะ,Im Urlaub fahren wir auf eine Insel.
 ชายหาด,Strand,chai hat,Nomen,"Natur,A1",3,เราไปชายหาดกัน,Lass uns zum Strand gehen.
-น้ำตก,Wasserfall,nam tok,Nomen,"Natur,A1",3,นี่คือน้ำตก,Am Wasserfall machen wir viele Fotos.
+น้ำตก,Wasserfall,nam tok,Nomen,"Natur,A1",3,ที่น้ำตกเราถ่ายรูปเยอะ,Am Wasserfall machen wir viele Fotos.
 รถเมล์,Bus,rot me,Nomen,"Transport,A1",3,ฉันนั่งรถเมล์ทุกวัน,Ich fahre jeden Tag mit dem Bus.
 แท็กซี่,Taxi,thaeksi,Nomen,"Transport,A1",3,ฉันเรียกแท็กซี่,Ich rufe ein Taxi.
-รถตู้,Minivan,rot tu,Nomen,"Transport,A1",3,นี่คือรถตู้,Wir fahren mit dem Minivan zum Markt.
+รถตู้,Minivan,rot tu,Nomen,"Transport,A1",3,เราไปตลาดด้วยรถตู้,Wir fahren mit dem Minivan zum Markt.
 จักรยาน,Fahrrad,jakrayan,Nomen,"Transport,A1",3,ฉันขี่จักรยาน,Ich fahre Fahrrad.
 มอเตอร์ไซค์,Motorrad,motor sai,Nomen,"Transport,A1",3,เขาขี่มอเตอร์ไซค์,Er fährt Motorrad.
 เรือ,Boot,ruea,Nomen,"Transport,A1",3,เราไปทางเกาะด้วยเรือ,Wir fahren mit dem Boot zur Insel.
 ตั๋ว,Ticket,tua,Nomen,"Transport,A1",3,ฉันซื้อตั๋วรถไฟ,Ich kaufe ein Zugticket.
-การเดินทาง,Reise,kan doen thang,Nomen,"Transport,A1",3,นี่คือการเดินทาง,"Die Reise war lang, aber schön."
-สัมภาระ,Gepäck,samphara,Nomen,"Transport,A1",3,นี่คือสัมภาระ,Dein Gepäck steht schon im Bus.
+การเดินทาง,Reise,kan doen thang,Nomen,"Transport,A1",3,การเดินทางนานแต่สวย,"Die Reise war lang, aber schön."
+สัมภาระ,Gepäck,samphara,Nomen,"Transport,A1",3,สัมภาระของคุณอยู่บนรถเมล์แล้ว,Dein Gepäck steht schon im Bus.
 นักศึกษา,Student,nak sueksa,Nomen,"Bildung,A1",3,นักศึกษาคนนี้เรียนภาษาไทย,Dieser Student lernt Thai.
 ลง,aussteigen / hinunter,long,Verb,"Transport,Verben,A1",3,ฉันลงรถเมล์,Ich steige aus dem Bus aus.
 ขับ,fahren / lenken,khap,Verb,"Transport,Verben,A1",3,เขาขับรถ,Er fährt Auto.
@@ -448,7 +448,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ไวน์,Wein,wai,Nomen,"Essen,Trinken,A1",3,เธอดื่มไวน์,Sie trinkt Wein.
 อันนี้,dieses hier,an ni,Pronomen,"Fragen,Grundwortschatz,A1",3,ฉันเอาอันนี้,Ich nehme dieses hier.
 อันนั้น,jenes dort,an nan,Pronomen,"Fragen,Grundwortschatz,A1",3,ฉันไม่เอาอันนั้น,Ich nehme jenes dort nicht.
-ใช่ไหม,nicht wahr?,chai mai,Partikel,"Fragen,A1",3,อันนี้ดีใช่ไหม,"Du kommst morgen, nicht wahr?"
+ใช่ไหม,nicht wahr?,chai mai,Partikel,"Fragen,A1",3,อันนี้ดีใช่ไหม,"Das hier ist gut, nicht wahr?"
 ได้ไหม,geht das? / darf ich?,dai mai,Partikel,"Fragen,A1",3,ฉันลองได้ไหม,Darf ich probieren?
 มีไหม,gibt es?,mi mai,Partikel,"Fragen,A1",3,มีน้ำไหม,Gibt es Wasser?
 เอาไหม,willst du?,ao mai,Partikel,"Fragen,A1",3,เอากาแฟไหม,Willst du Kaffee?
@@ -467,11 +467,11 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เกือบ,fast,kueap,Adverb,"Grammatik,A1",3,ฉันเกือบลืมกระเป๋า,Ich hätte fast die Tasche vergessen.
 เหมือนกัน,gleich sein,muean kan,Verb,"Grammatik,A1",3,สองประโยคนี้เหมือนกัน,Die zwei Sätze sind gleich.
 ทั้งหมด,alles/gesamt,thangmot,Pronomen,"Grammatik,A1",3,ฉันอ่านทั้งหมดแล้ว,Ich habe alles gelesen.
-บางส่วน,ein Teil,bang suan,Pronomen,"Grammatik,A1",3,คำนี้คือบางส่วน,Ich verstehe nur einen Teil des Textes.
-แต่ละ,jeder einzelne,tae la,Pronomen,"Grammatik,A1",3,คำนี้คือแต่ละ,Jeder einzelne Schritt ist wichtig.
-ควร,sollte,khuan,Modalverb,"Grammatik,A1",3,ฉันใช้คำว่าควรบ่อย,Du solltest heute früher schlafen.
-อาจจะ,vielleicht/könnte,at ja,Modalverb,"Grammatik,A1",3,ฉันใช้คำว่าอาจจะบ่อย,Vielleicht komme ich etwas später.
-แน่นอน,sicher/definitiv,nae non,Adverb,"Grammatik,A1",3,คำนี้คือแน่นอน,Morgen komme ich ganz sicher.
+บางส่วน,ein Teil,bang suan,Pronomen,"Grammatik,A1",3,ฉันเข้าใจข้อความแค่บางส่วน,Ich verstehe nur einen Teil des Textes.
+แต่ละ,jeder einzelne,tae la,Pronomen,"Grammatik,A1",3,แต่ละขั้นตอนสำคัญ,Jeder einzelne Schritt ist wichtig.
+ควร,sollte,khuan,Modalverb,"Grammatik,A1",3,คุณควรนอนเร็วขึ้นวันนี้,Du solltest heute früher schlafen.
+อาจจะ,vielleicht/könnte,at ja,Modalverb,"Grammatik,A1",3,ฉันอาจจะมาช้าหน่อย,Vielleicht komme ich etwas später.
+แน่นอน,sicher/definitiv,nae non,Adverb,"Grammatik,A1",3,พรุ่งนี้ฉันมาแน่นอน,Morgen komme ich ganz sicher.
 ดูทีวี,fernsehen,du thiiwii,Verb,"Medien,A1",3,ตอนเย็นฉันดูทีวี,Am Abend sehe ich fern.
 อยู่ต่อ,bleiben,yu to,Verb,"Verben,Alltag,A1",3,วันนี้ฉันอยู่ต่อที่บ้าน,Ich bleibe heute zu Hause.
 คุ้ม,günstig,khum,Adjektiv,"Einkaufen,A1",3,ร้านนี้คุ้มมาก,Dieser Laden ist sehr günstig.
@@ -486,7 +486,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เพื่อ,für / damit,phuea,Präposition,"Grundwortschatz,A1",3,ฉันเรียนภาษาไทยเพื่อทำงาน,Ich lerne Thai für die Arbeit.
 ว่า,dass,waa,Konjunktion,"Grundwortschatz,A1",3,ฉันรู้ว่าเขาอยู่บ้าน,"Ich weiß, dass er zu Hause ist."
 จะ,werden / (Futurpartikel),ja,Partikel,"Grundwortschatz,A1",3,พรุ่งนี้ฉันจะไปตลาด,Morgen werde ich auf den Markt gehen.
-เก็บ,aufbewahren / wegräumen,kep,Verb,"Grundwortschatz,A1",3,ฉันเก็บหนังสือบนโต๊ะ,Ich lege das Buch auf den Tisch.
+เก็บ,aufbewahren / wegräumen,kep,Verb,"Grundwortschatz,A1",3,ฉันเก็บหนังสือไว้บนโต๊ะ,Ich bewahre das Buch auf dem Tisch auf.
 รวม,inklusive / insgesamt,ruam,Adjektiv,"Grundwortschatz,A1",3,รวมอาหารเช้าหรือไม่,Ist Frühstück inklusive?
 ทอน,Wechselgeld geben,thon,Verb,"Grundwortschatz,A1",3,ช่วยทอนเงินหน่อย,Bitte geben Sie mir Wechselgeld.
 นิดหน่อย,ein bisschen,nit noi,Adverb,"Grundwortschatz,A1",3,ฉันพูดภาษาไทยได้นิดหน่อย,Ich spreche ein bisschen Thai.
@@ -511,160 +511,160 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ร้อย,hundert,roi,Zahl,"Grundlagen,A2",3,ร้อย,hundert
 พัน,tausend,phan,Zahl,"Grundlagen,A2",3,พัน,tausend
 ห้องครัว,Küche,hong-khrua,Nomen,"Zuhause,A2",3,แม่ทำอาหารในห้องครัว,Mama kocht in der Küche.
-โรงพยาบาล,Krankenhaus,rong-pha-yaa-baan,Nomen,"Gesundheit,A2",3,เขาไปโรงพยาบาล,Er ist im Krankenhaus.
+โรงพยาบาล,Krankenhaus,rong-pha-yaa-baan,Nomen,"Gesundheit,A2",3,เขาไปโรงพยาบาล,Er geht ins Krankenhaus.
 ธนาคาร,Bank,tha-na-khaan,Nomen,"Einkaufen,A2",3,ฉันต้องไปธนาคาร,Ich muss zur Bank.
 สนามบิน,Flughafen,sa-naam-bin,Nomen,"Reisen,A2",3,ฉันไปสนามบิน,Ich fahre zum Flughafen.
-สถานี,Station,sa-thaa-nii,Nomen,"Reisen,A2",3,สถานีอยู่ไกลไหม,Wo ist der Bahnhof?
+สถานี,Station,sa-thaa-nii,Nomen,"Reisen,A2",3,สถานีอยู่ไกลไหม,Ist die Station weit?
 สวน,Park/Garten,suan,Nomen,"Zuhause,A2",3,เราไปเดินเล่นในสวน,Wir spazieren im Park.
 ภูเขา,Berg,phuu-khao,Nomen,"Reisen,A2",3,ภูเขาสูงมาก,Der Berg ist sehr hoch.
 เครื่องบิน,Flugzeug,khrueang-bin,Nomen,"Reisen,A2",3,เครื่องบินขึ้นแล้ว,Das Flugzeug ist schon gestartet.
 เนื้อ,Fleisch,nuea,Nomen,"Essen,A2",3,ฉันไม่กินเนื้อ,Ich esse kein Fleisch.
 สัปดาห์,Woche,sapda,Nomen,"Zeit,A2",3,ฉันทำงานห้าวันต่อสัปดาห์,Ich arbeite fünf Tage pro Woche.
-กระจก,Spiegel,krajok,Nomen,"Haushalt,A2",3,นี่คือกระจก,Zu Hause brauche ich oft Spiegel.
-กางเกงยีนส์,Jeans,kangkeng yin,Nomen,"Kleidung,A2",3,นี่คือกางเกงยีนส์,Diese Jeans passt mir sehr gut.
-การท่องเที่ยว,Tourismus,kan thongthiao,Nomen,"Reisen,A2",3,นี่คือการท่องเที่ยว,Der Tourismus ist wichtig fuer die Region.
-กำแพง,Wand,kamphaeng,Nomen,"Haushalt,A2",3,นี่คือกำแพง,An der Wand haengt ein Kalender.
-กำไร,Gewinn,kamrai,Nomen,"Arbeit,A2",3,นี่คือกำไร,Dieses Jahr macht die Firma mehr Gewinn.
-ก๋วยเตี๋ยว,Nudelsuppe,kuai tiao,Nomen,"Essen,A2",3,นี่คือก๋วยเตี๋ยว,Die Nudelsuppe ist sehr heiss.
-ขาดทุน,Verlust,khatthun,Nomen,"Arbeit,A2",3,นี่คือขาดทุน,Letzten Monat gab es leider Verlust.
-ข้าวเหนียว,Klebreis,khao niao,Nomen,"Essen,A2",3,นี่คือข้าวเหนียว,Zu Mango passt Klebreis sehr gut.
-คลินิก,Klinik,khlinik,Nomen,"Gesundheit,A2",3,นี่คือคลินิก,Die Klinik ist nur fuenf Minuten entfernt.
-คอ,Hals,kho,Nomen,"Körper,A2",3,นี่คือคอ,Beim Sport achte ich auf Hals.
-คุกกี้,Keks,khukki,Nomen,"Essen,A2",3,นี่คือคุกกี้,Zum Kaffee nehme ich einen Keks.
-จองล่วงหน้า,im Voraus buchen,jong luang na,Verb,"Reisen,A2",3,ฉันจองล่วงหน้า,In der Hauptsaison solltest du im Voraus buchen.
-จัดการ,organisieren/verwalten,jatkan,Verb,"Arbeit,A2",3,ฉันจัดการ,Sie organisiert das Team sehr gut.
-จาน,Teller,jan,Nomen,"Haushalt,A2",3,นี่คือจาน,Zu Hause brauche ich oft Teller.
-จาม,niesen,jam,Verb,"Gesundheit,A2",3,ฉันจาม,Wegen des Staubs muss ich staendig niesen.
-ชานเมือง,Vorstadt,chan mueang,Nomen,"Orte,A2",3,นี่คือชานเมือง,In der Vorstadt sind die Mieten guenstiger.
-ชาม,Schüssel,cham,Nomen,"Haushalt,A2",3,นี่คือชาม,Die Suppe ist in einer grossen Schuessel.
-ชุดว่ายน้ำ,Badeanzug,chut wai nam,Nomen,"Kleidung,A2",3,นี่คือชุดว่ายน้ำ,Vergiss deinen Badeanzug fuer den Strand nicht.
-ช็อกโกแลต,Schokolade,chokkolat,Nomen,"Essen,A2",3,นี่คือช็อกโกแลต,Ich esse nur ein kleines Stueck Schokolade.
-ช้อน,Löffel,chon,Nomen,"Haushalt,A2",3,นี่คือช้อน,Zu Hause brauche ich oft Löffel.
-ช้อนชา,Teelöffel,chon cha,Nomen,"Essen,A2",3,นี่คือช้อนชา,Ich nehme einen Teeloeffel Zucker.
-ช้อนโต๊ะ,Esslöffel,chon to,Nomen,"Essen,A2",3,นี่คือช้อนโต๊ะ,Fuer das Rezept brauchst du einen Essloeffel Oel.
-ซอย,Gasse,soi,Nomen,"Orte,A2",3,นี่คือซอย,Das Cafe ist in einer kleinen Gasse.
-ซีอิ๊ว,Sojasauce,si iu,Nomen,"Essen,A2",3,นี่คือซีอิ๊ว,Gib nicht zu viel Sojasauce in die Pfanne.
-ดาวน์โหลด,herunterladen,dao lot,Verb,"Technik,A2",3,ฉันดาวน์โหลด,Bei der Arbeit muss ich oft herunterladen.
-ด่านตรวจ,Kontrollstelle,dan truat,Nomen,"Reisen,A2",3,นี่คือด่านตรวจ,An der Kontrollstelle wurden alle Fahrzeuge geprueft.
-ติดต่อ,kontaktieren,tit to,Verb,"Arbeit,A2",3,ฉันติดต่อ,Bei Fragen koennen Sie uns jederzeit kontaktieren.
-ตู้,Schrank,tu,Nomen,"Haushalt,A2",3,นี่คือตู้,Die Glaeser stehen im oberen Schrank.
-ตู้เย็น,Kühlschrank,tu yen,Nomen,"Haushalt,A2",3,นี่คือตู้เย็น,Zu Hause brauche ich oft Kühlschrank.
-ตู้เสื้อผ้า,Kleiderschrank,tu suea pha,Nomen,"Haushalt,A2",3,นี่คือตู้เสื้อผ้า,Die Jacke haengt im Kleiderschrank.
-ต่างหู,Ohrring,tang hu,Nomen,"Kleidung,A2",3,นี่คือต่างหู,Sie traegt heute goldene Ohrringe.
-ต้ม,kochen/sieden,tom,Verb,"Essen,A2",3,ฉันต้ม,Heute koche ich Reis und Suppe.
-ถังขยะ,Mülleimer,thang khaya,Nomen,"Haushalt,A2",3,นี่คือถังขยะ,Wirf das bitte in den Muelleimer.
-ถั่ว,Bohne/Nuss,thua,Nomen,"Essen,A2",3,นี่คือถั่ว,Im Salat sind Bohnen und Nuesse.
-ถุงมือ,Handschuh,thung mue,Nomen,"Kleidung,A2",3,นี่คือถุงมือ,Ohne Handschuhe sind meine Haende sofort kalt.
-ทอด,braten/frittieren,thot,Verb,"Essen,A2",3,ฉันทอด,Ich brate den Fisch in der Pfanne.
-ที่นอน,Matratze,thi non,Nomen,"Haushalt,A2",3,นี่คือที่นอน,Die Matratze ist fuer mich zu weich.
-ท้อง,Bauch,thong,Nomen,"Körper,A2",3,นี่คือท้อง,Beim Sport achte ich auf Bauch.
-นม,Milch,nom,Nomen,"Essen,A2",3,นี่คือนม,Im Supermarkt kaufe ich oft Milch.
-นิ้ว,Finger,nio,Nomen,"Körper,A2",3,นี่คือนิ้ว,Beim Sport achte ich auf Finger.
-น้ำปลา,Fischsauce,nam pla,Nomen,"Essen,A2",3,นี่คือน้ำปลา,Fuer den typischen Geschmack kommt etwas Fischsauce dazu.
-น้ำผึ้ง,Honig,nam phueng,Nomen,"Essen,A2",3,นี่คือน้ำผึ้ง,Ich trinke Tee mit etwas Honig.
-น้ำมัน,Öl,nam man,Nomen,"Essen,A2",3,นี่คือน้ำมัน,Zum Braten nehme ich nur wenig Oel.
-น้ำส้ม,Orangensaft,nam som,Nomen,"Essen,A2",3,นี่คือน้ำส้ม,Morgens trinke ich ein Glas Orangensaft.
-น้ำแข็ง,Eiswürfel,nam khaeng,Nomen,"Essen,A2",3,นี่คือน้ำแข็ง,Bitte gib drei Eiswuerfel ins Glas.
-บะหมี่,Nudeln,ba mi,Nomen,"Essen,A2",3,นี่คือบะหมี่,Abends koche ich oft Nudeln.
-บัญชี,Konto,banchi,Nomen,"Arbeit,A2",3,นี่คือบัญชี,Im Buero brauche ich Konto.
-ประชุม,Besprechung,prachum,Nomen,"Arbeit,A2",3,นี่คือประชุม,Um neun Uhr haben wir eine Besprechung.
-ประสบการณ์,Erfahrung,prasopkan,Nomen,"Arbeit,A2",3,นี่คือประสบการณ์,Fuer diese Stelle braucht man Erfahrung.
-ปวดท้อง,Bauchschmerzen,puat thong,Nomen,"Gesundheit,A2",3,นี่คือปวดท้อง,Nach dem Essen bekam ich Bauchschmerzen.
-ปวดหัว,Kopfschmerzen,puat hua,Nomen,"Gesundheit,A2",3,นี่คือปวดหัว,Ich habe nach der Arbeit oft Kopfschmerzen.
-ผสม,mischen,phasom,Verb,"Essen,A2",3,ฉันผสม,Mische zuerst Mehl und Wasser gut.
-ผ้า,Stoff,pha,Nomen,"Kleidung,A2",3,นี่คือผ้า,Dieser Stoff fuehlt sich sehr weich an.
-ผ้าห่ม,Decke,pha hom,Nomen,"Haushalt,A2",3,นี่คือผ้าห่ม,Zu Hause brauche ich oft Decke.
-ผ้าเช็ดตัว,Handtuch,pha chet tua,Nomen,"Haushalt,A2",3,นี่คือผ้าเช็ดตัว,Zu Hause brauche ich oft Handtuch.
-พัดลม,Ventilator,phat lom,Nomen,"Haushalt,A2",3,นี่คือพัดลม,Bei Hitze laeuft der Ventilator den ganzen Tag.
-พิมพ์,tippen/drucken,phim,Verb,"Arbeit,A2",3,ฉันพิมพ์,Bei der Arbeit muss ich oft tippen/drucken.
-พื้น,Boden,phuen,Nomen,"Haushalt,A2",3,นี่คือพื้น,Der Boden ist nach dem Wischen noch nass.
-ฟักทอง,Kürbis,fak thong,Nomen,"Essen,A2",3,นี่คือฟักทอง,Im Herbst machen wir oft Kuerbissuppe.
-มะนาว,Limette,manao,Nomen,"Essen,A2",3,นี่คือมะนาว,Ein wenig Limette macht den Geschmack frischer.
-มีด,Messer,mit,Nomen,"Haushalt,A2",3,นี่คือมีด,Zu Hause brauche ich oft Messer.
-ยา,Medizin,ya,Nomen,"Gesundheit,A2",3,นี่คือยา,In der Apotheke frage ich nach Medizin.
-ยาสีฟัน,Zahnpasta,ya si fan,Nomen,"Haushalt,A2",3,นี่คือยาสีฟัน,Zu Hause brauche ich oft Zahnpasta.
-รถติด,Stau,rot tit,Nomen,"Verkehr,A2",3,นี่คือรถติด,Wegen des Staus komme ich zu spaet.
-รหัสผ่าน,Passwort,rahat phan,Nomen,"Technik,A2",3,นี่คือรหัสผ่าน,Am Computer nutze ich Passwort.
-รองเท้าบูท,Stiefel,rong thao but,Nomen,"Kleidung,A2",3,นี่คือรองเท้าบูท,Bei Regen ziehe ich Stiefel an.
-รองเท้าแตะ,Sandalen,rong thao tae,Nomen,"Kleidung,A2",3,นี่คือรองเท้าแตะ,Am Strand trage ich nur Sandalen.
-รายงาน,Bericht,raingan,Nomen,"Arbeit,A2",3,นี่คือรายงาน,Den Bericht gebe ich bis morgen ab.
-ร่ม,Regenschirm,rom,Nomen,"Kleidung,A2",3,นี่คือร่ม,"Nimm einen Regenschirm mit, es wird gleich regnen."
-ลายเซ็น,Unterschrift,laisen,Nomen,"Arbeit,A2",3,นี่คือลายเซ็น,Hier fehlt noch deine Unterschrift.
-ลาออก,kündigen,la ok,Verb,"Arbeit,A2",3,ฉันลาออก,Er kuendigt zum Monatsende.
-วีซ่า,Visum,wisa,Nomen,"Reisen,A2",3,นี่คือวีซ่า,Fuer diese Reise brauche ich ein Visum.
-สถานีตำรวจ,Polizeistation,sathani tamruat,Nomen,"Stadt,A2",3,นี่คือสถานีตำรวจ,Die Polizeistation ist gleich neben dem Markt.
-สบู่,Seife,sabu,Nomen,"Haushalt,A2",3,นี่คือสบู่,Zu Hause brauche ich oft Seife.
-สมัคร,bewerben/anmelden,samak,Verb,"Arbeit,A2",3,ฉันสมัคร,Bei der Arbeit muss ich oft bewerben/anmelden.
-สร้อยคอ,Halskette,soi kho,Nomen,"Kleidung,A2",3,นี่คือสร้อยคอ,Die Halskette war ein Geschenk von meiner Mutter.
-สัมภาษณ์,Interview,samphat,Nomen,"Arbeit,A2",3,นี่คือสัมภาษณ์,Morgen habe ich ein Interview.
-สำนักงาน,Büro,samnakngan,Nomen,"Arbeit,A2",3,นี่คือสำนักงาน,Mein Buero ist im dritten Stock.
-สี่แยก,Kreuzung,si yaek,Nomen,"Orte,A2",3,นี่คือสี่แยก,An der Kreuzung biegen wir links ab.
-สุขภาพ,Gesundheit,sukkhaphap,Nomen,"Gesundheit,A2",4,นี่คือสุขภาพ,Fuer meine Gesundheit gehe ich regelmaessig spazieren.
-สแกน,scannen,saekaen,Verb,"Technik,A2",4,ฉันสแกน,Kannst du dieses Dokument bitte scannen?
-ส้อม,Gabel,som,Nomen,"Haushalt,A2",4,นี่คือส้อม,Zu Hause brauche ich oft Gabel.
-หนังสือเดินทาง,Reisepass,nangsue doenthang,Nomen,"Reisen,A2",4,นี่คือหนังสือเดินทาง,Bitte zeigen Sie Ihren Reisepass.
-หน้าต่าง,Fenster,nataang,Nomen,"Haushalt,A2",4,นี่คือหน้าต่าง,Zu Hause brauche ich oft Fenster.
-หมอน,Kissen,mon,Nomen,"Haushalt,A2",4,นี่คือหมอน,Zu Hause brauche ich oft Kissen.
-หมู่บ้าน,Dorf,mu ban,Nomen,"Orte,A2",4,นี่คือหมู่บ้าน,Das Dorf liegt in den Bergen.
-หวี,Kamm,wi,Nomen,"Haushalt,A2",4,นี่คือหวี,Ich suche morgens oft meinen Kamm.
-หัวหน้า,Chef/Vorgesetzter,huana,Nomen,"Arbeit,A2",4,นี่คือหัวหน้า,Mein Chef hat heute viele Termine.
-หัวใจ,Herz,huachai,Nomen,"Körper,A2",4,นี่คือหัวใจ,Beim Sport achte ich auf Herz.
-หั่น,schneiden,han,Verb,"Essen,A2",4,ฉันหั่น,Kannst du bitte die Tomaten klein schneiden?
-ห้องพัก,Hotelzimmer,hong phak,Nomen,"Reisen,A2",4,นี่คือห้องพัก,Das Hotelzimmer ist sauber und ruhig.
-อก,Brust,ok,Nomen,"Körper,A2",4,นี่คืออก,Seit gestern habe ich Schmerzen in der Brust.
-อบ,backen,op,Verb,"Essen,A2",4,ฉันอบ,Am Wochenende backe ich einen Kuchen.
-อัปโหลด,hochladen,ap lot,Verb,"Technik,A2",4,ฉันอัปโหลด,Bitte lade das Foto in die Cloud hoch.
-อีเมล,E-Mail,i-meo,Nomen,"Arbeit,A2",4,นี่คืออีเมล,Im Buero brauche ich E-Mail.
-อุบัติเหตุ,Unfall,ubathet,Nomen,"Gesundheit,A2",4,นี่คืออุบัติเหตุ,Auf der Kreuzung gab es einen Unfall.
-เก้าอี้,Stuhl,kao i,Nomen,"Haushalt,A2",4,นี่คือเก้าอี้,Zu Hause brauche ich oft Stuhl.
-เขต,Bezirk,khet,Nomen,"Orte,A2",4,นี่คือเขต,Ich wohne in einem ruhigen Bezirk.
-เครื่องซักผ้า,Waschmaschine,khrueang sak pha,Nomen,"Haushalt,A2",4,นี่คือเครื่องซักผ้า,Die Waschmaschine ist schon wieder kaputt.
-เงินสด,Bargeld,ngen sot,Nomen,"Arbeit,A2",4,นี่คือเงินสด,Ich habe heute kein Bargeld dabei.
-เจ็บ,"wehtun/schmerzen (allgemein, auch verletzen)",jep,Verb,"Gesundheit,A2",4,ฉันเจ็บ,Mein Bein tut heute noch weh.
-เช็กอิน,einchecken,chek in,Verb,"Reisen,A2",4,ฉันเช็กอิน,Wir checken um 14 Uhr im Hotel ein.
-เช็กเอาต์,auschecken,chek aut,Verb,"Reisen,A2",4,ฉันเช็กเอาต์,Morgen checken wir frueh aus.
-เพดาน,Zimmerdecke,phedan,Nomen,"Haushalt,A2",4,นี่คือเพดาน,An der Zimmerdecke haengt eine Lampe.
-เพื่อนร่วมงาน,Kollege,phuean ruam ngan,Nomen,"Arbeit,A2",4,นี่คือเพื่อนร่วมงาน,Ich bespreche das mit meinem Kollegen.
-เลือด,Blut,lueat,Nomen,"Körper,A2",4,นี่คือเลือด,Nach dem Unfall war Blut auf dem Hemd.
-เล็บ,Nagel,lep,Nomen,"Körper,A2",4,นี่คือเล็บ,Ich schneide mir heute die Naegel.
-เว็บไซต์,Webseite,websai,Nomen,"Technik,A2",4,นี่คือเว็บไซต์,Am Computer nutze ich Webseite.
-เสิร์ฟ,servieren,soef,Verb,"Essen,A2",4,ฉันเสิร์ฟ,Das Restaurant serviert das Essen sehr schnell.
-เสื้อกันหนาว,Pullover,suea kan nao,Nomen,"Kleidung,A2",4,นี่คือเสื้อกันหนาว,"Abends wird es kalt, deshalb ziehe ich einen Pullover an."
-เสื้อยืด,T-Shirt,suea yuet,Nomen,"Kleidung,A2",4,นี่คือเสื้อยืด,Im Laden suche ich neue T-Shirt.
-เสื้อเชิ้ต,Hemd,suea choet,Nomen,"Kleidung,A2",4,นี่คือเสื้อเชิ้ต,Fuer das Meeting trage ich ein weisses Hemd.
-เสื้อโค้ท,Mantel,suea khot,Nomen,"Kleidung,A2",4,นี่คือเสื้อโค้ท,Im Winter brauche ich einen warmen Mantel.
-เห็ด,Pilz,het,Nomen,"Essen,A2",4,นี่คือเห็ด,In der Suppe sind frische Pilze.
-เอกสาร,Dokument,eksan,Nomen,"Arbeit,A2",4,นี่คือเอกสาร,Bitte schick mir das Dokument per E-Mail.
-แชมพู,Shampoo,chaemphu,Nomen,"Haushalt,A2",4,นี่คือแชมพู,Zu Hause brauche ich oft Shampoo.
-แปรงสีฟัน,Zahnbürste,praeng si fan,Nomen,"Haushalt,A2",4,นี่คือแปรงสีฟัน,Zu Hause brauche ich oft Zahnbürste.
-แป้ง,Mehl,paeng,Nomen,"Essen,A2",4,นี่คือแป้ง,Fuer den Kuchen brauchen wir Mehl.
+กระจก,Spiegel,krajok,Nomen,"Haushalt,A2",3,ฉันส่องกระจกทุกเช้า,Ich schaue jeden Morgen in den Spiegel.
+กางเกงยีนส์,Jeans,kangkeng yin,Nomen,"Kleidung,A2",3,กางเกงยีนส์ตัวนี้ใส่พอดี,Diese Jeans passt mir sehr gut.
+การท่องเที่ยว,Tourismus,kan thongthiao,Nomen,"Reisen,A2",3,การท่องเที่ยวสำคัญต่อภูมิภาค,Der Tourismus ist wichtig für die Region.
+กำแพง,Wand,kamphaeng,Nomen,"Haushalt,A2",3,บนกำแพงมีปฏิทินแขวนอยู่,An der Wand hängt ein Kalender.
+กำไร,Gewinn,kamrai,Nomen,"Arbeit,A2",3,ปีนี้บริษัทได้กำไรมากขึ้น,Dieses Jahr macht die Firma mehr Gewinn.
+ก๋วยเตี๋ยว,Nudelsuppe,kuai tiao,Nomen,"Essen,A2",3,ก๋วยเตี๋ยวร้อนมาก,Die Nudelsuppe ist sehr heiß.
+ขาดทุน,Verlust,khatthun,Nomen,"Arbeit,A2",3,เดือนที่แล้วมีขาดทุน,Letzten Monat gab es einen Verlust.
+ข้าวเหนียว,Klebreis,khao niao,Nomen,"Essen,A2",3,ข้าวเหนียวเข้ากับมะม่วงมาก,Zu Mango passt Klebreis sehr gut.
+คลินิก,Klinik,khlinik,Nomen,"Gesundheit,A2",3,คลินิกอยู่ห่างแค่ห้านาที,Die Klinik ist nur fünf Minuten entfernt.
+คอ,Hals,kho,Nomen,"Körper,A2",3,เมื่อวานคอของฉันเจ็บ,Gestern tat mir der Hals weh.
+คุกกี้,Keks,khukki,Nomen,"Essen,A2",3,ฉันกินคุกกี้กับกาแฟ,Zum Kaffee nehme ich einen Keks.
+จองล่วงหน้า,im Voraus buchen,jong luang na,Verb,"Reisen,A2",3,ช่วงคนเยอะคุณควรจองล่วงหน้า,In der Hauptsaison solltest du im Voraus buchen.
+จัดการ,organisieren/verwalten,jatkan,Verb,"Arbeit,A2",3,เธอจัดการทีมได้ดีมาก,Sie organisiert das Team sehr gut.
+จาน,Teller,jan,Nomen,"Haushalt,A2",3,ช่วยวางจานบนโต๊ะหน่อย,Stell bitte den Teller auf den Tisch.
+จาม,niesen,jam,Verb,"Gesundheit,A2",3,เพราะฝุ่นฉันจามตลอด,Wegen des Staubs muss ich ständig niesen.
+ชานเมือง,Vorstadt,chan mueang,Nomen,"Orte,A2",3,ในชานเมืองค่าเช่าถูกกว่า,In der Vorstadt sind die Mieten günstiger.
+ชาม,Schüssel,cham,Nomen,"Haushalt,A2",3,ซุปอยู่ในชามใบใหญ่,Die Suppe ist in einer großen Schüssel.
+ชุดว่ายน้ำ,Badeanzug,chut wai nam,Nomen,"Kleidung,A2",3,อย่าลืมชุดว่ายน้ำไปทะเล,Vergiss deinen Badeanzug für den Strand nicht.
+ช็อกโกแลต,Schokolade,chokkolat,Nomen,"Essen,A2",3,ฉันกินช็อกโกแลตแค่ชิ้นเล็ก ๆ,Ich esse nur ein kleines Stück Schokolade.
+ช้อน,Löffel,chon,Nomen,"Haushalt,A2",3,ฉันกินซุปด้วยช้อน,Ich esse die Suppe mit dem Löffel.
+ช้อนชา,Teelöffel,chon cha,Nomen,"Essen,A2",3,ฉันใส่น้ำตาลหนึ่งช้อนชา,Ich nehme einen Teelöffel Zucker.
+ช้อนโต๊ะ,Esslöffel,chon to,Nomen,"Essen,A2",3,สูตรนี้ต้องใช้น้ำมันหนึ่งช้อนโต๊ะ,Für das Rezept brauchst du einen Esslöffel Öl.
+ซอย,Gasse,soi,Nomen,"Orte,A2",3,ร้านกาแฟอยู่ในซอยเล็ก ๆ,Das Café ist in einer kleinen Gasse.
+ซีอิ๊ว,Sojasauce,si iu,Nomen,"Essen,A2",3,อย่าใส่ซีอิ๊วในกระทะมากเกินไป,Gib nicht zu viel Sojasauce in die Pfanne.
+ดาวน์โหลด,herunterladen,dao lot,Verb,"Technik,A2",3,ที่ทำงานฉันต้องดาวน์โหลดไฟล์บ่อย,Bei der Arbeit muss ich oft Dateien herunterladen.
+ด่านตรวจ,Kontrollstelle,dan truat,Nomen,"Reisen,A2",3,ที่ด่านตรวจมีการตรวจรถทุกคัน,An der Kontrollstelle wurden alle Fahrzeuge geprüft.
+ติดต่อ,kontaktieren,tit to,Verb,"Arbeit,A2",3,ถ้ามีคำถามติดต่อเราได้ตลอด,Bei Fragen können Sie uns jederzeit kontaktieren.
+ตู้,Schrank,tu,Nomen,"Haushalt,A2",3,แก้วอยู่ในตู้ชั้นบน,Die Gläser stehen im oberen Schrank.
+ตู้เย็น,Kühlschrank,tu yen,Nomen,"Haushalt,A2",3,นมอยู่ในตู้เย็น,Die Milch steht im Kühlschrank.
+ตู้เสื้อผ้า,Kleiderschrank,tu suea pha,Nomen,"Haushalt,A2",3,เสื้อแจ็กเก็ตแขวนอยู่ในตู้เสื้อผ้า,Die Jacke hängt im Kleiderschrank.
+ต่างหู,Ohrring,tang hu,Nomen,"Kleidung,A2",3,วันนี้เธอใส่ต่างหูทอง,Sie trägt heute goldene Ohrringe.
+ต้ม,kochen/sieden,tom,Verb,"Essen,A2",3,วันนี้ฉันต้มซุป,Heute koche ich die Suppe.
+ถังขยะ,Mülleimer,thang khaya,Nomen,"Haushalt,A2",3,ช่วยทิ้งลงถังขยะหน่อย,Wirf das bitte in den Mülleimer.
+ถั่ว,Bohne/Nuss,thua,Nomen,"Essen,A2",3,ในสลัดมีถั่ว,Im Salat sind Bohnen.
+ถุงมือ,Handschuh,thung mue,Nomen,"Kleidung,A2",3,ถ้าไม่ใส่ถุงมือ มือฉันจะเย็นทันที,Ohne Handschuhe sind meine Hände sofort kalt.
+ทอด,braten/frittieren,thot,Verb,"Essen,A2",3,ฉันทอดปลาในกระทะ,Ich brate den Fisch in der Pfanne.
+ที่นอน,Matratze,thi non,Nomen,"Haushalt,A2",3,ที่นอนนุ่มเกินไปสำหรับฉัน,Die Matratze ist für mich zu weich.
+ท้อง,Bauch,thong,Nomen,"Körper,A2",3,หลังกินข้าวท้องฉันอิ่ม,Nach dem Essen ist mein Bauch voll.
+นม,Milch,nom,Nomen,"Essen,A2",3,ในซูเปอร์มาร์เก็ตฉันซื้อนมบ่อย,Im Supermarkt kaufe ich oft Milch.
+นิ้ว,Finger,nio,Nomen,"Körper,A2",3,นิ้วของฉันเจ็บ,Mein Finger tut weh.
+น้ำปลา,Fischsauce,nam pla,Nomen,"Essen,A2",3,ใส่น้ำปลานิดหน่อยเพื่อรสชาติ,Für den typischen Geschmack kommt etwas Fischsauce dazu.
+น้ำผึ้ง,Honig,nam phueng,Nomen,"Essen,A2",3,ฉันดื่มชากับน้ำผึ้งนิดหน่อย,Ich trinke Tee mit etwas Honig.
+น้ำมัน,Öl,nam man,Nomen,"Essen,A2",3,ตอนทอดฉันใช้น้ำมันน้อย,Zum Braten nehme ich nur wenig Öl.
+น้ำส้ม,Orangensaft,nam som,Nomen,"Essen,A2",3,ตอนเช้าฉันดื่มน้ำส้มหนึ่งแก้ว,Morgens trinke ich ein Glas Orangensaft.
+น้ำแข็ง,Eiswürfel,nam khaeng,Nomen,"Essen,A2",3,ช่วยใส่น้ำแข็งสามก้อนในแก้ว,Bitte gib drei Eiswürfel ins Glas.
+บะหมี่,Nudeln,ba mi,Nomen,"Essen,A2",3,ตอนเย็นฉันทำบะหมี่บ่อย,Abends koche ich oft Nudeln.
+บัญชี,Konto,banchi,Nomen,"Arbeit,A2",3,ฉันมีบัญชีที่ธนาคารนี้,Ich habe ein Konto bei dieser Bank.
+ประชุม,Besprechung,prachum,Nomen,"Arbeit,A2",3,เก้าโมงเรามีประชุม,Um neun Uhr haben wir eine Besprechung.
+ประสบการณ์,Erfahrung,prasopkan,Nomen,"Arbeit,A2",3,ตำแหน่งนี้ต้องมีประสบการณ์,Für diese Stelle braucht man Erfahrung.
+ปวดท้อง,Bauchschmerzen,puat thong,Nomen,"Gesundheit,A2",3,หลังกินข้าวฉันปวดท้อง,Nach dem Essen bekam ich Bauchschmerzen.
+ปวดหัว,Kopfschmerzen,puat hua,Nomen,"Gesundheit,A2",3,หลังเลิกงานฉันปวดหัวบ่อย,Ich habe nach der Arbeit oft Kopfschmerzen.
+ผสม,mischen,phasom,Verb,"Essen,A2",3,ผสมแป้งกับน้ำให้เข้ากันก่อน,Mische zuerst Mehl und Wasser gut.
+ผ้า,Stoff,pha,Nomen,"Kleidung,A2",3,ผ้าผืนนี้นุ่มมาก,Dieser Stoff fühlt sich sehr weich an.
+ผ้าห่ม,Decke,pha hom,Nomen,"Haushalt,A2",3,คืนนี้ฉันใช้ผ้าห่มหนา,Heute Nacht nehme ich eine dicke Decke.
+ผ้าเช็ดตัว,Handtuch,pha chet tua,Nomen,"Haushalt,A2",3,หลังอาบน้ำฉันใช้ผ้าเช็ดตัว,Nach dem Duschen nehme ich ein Handtuch.
+พัดลม,Ventilator,phat lom,Nomen,"Haushalt,A2",3,ตอนร้อนพัดลมเปิดทั้งวัน,Bei Hitze läuft der Ventilator den ganzen Tag.
+พิมพ์,tippen/drucken,phim,Verb,"Arbeit,A2",3,ที่ทำงานฉันต้องพิมพ์เอกสารบ่อย,Bei der Arbeit muss ich oft Dokumente tippen.
+พื้น,Boden,phuen,Nomen,"Haushalt,A2",3,พื้นยังเปียกหลังถู,Der Boden ist nach dem Wischen noch nass.
+ฟักทอง,Kürbis,fak thong,Nomen,"Essen,A2",3,หน้าหนาวเราทำซุปฟักทองบ่อย,Im Winter machen wir oft Kürbissuppe.
+มะนาว,Limette,manao,Nomen,"Essen,A2",3,มะนาวนิดหน่อยทำให้รสสดขึ้น,Ein wenig Limette macht den Geschmack frischer.
+มีด,Messer,mit,Nomen,"Haushalt,A2",3,ช่วยส่งมีดให้หน่อย,Gib mir bitte das Messer.
+ยา,Medizin,ya,Nomen,"Gesundheit,A2",3,ที่ร้านขายยาฉันถามหายา,In der Apotheke frage ich nach Medizin.
+ยาสีฟัน,Zahnpasta,ya si fan,Nomen,"Haushalt,A2",3,ฉันแปรงฟันด้วยยาสีฟัน,Ich putze die Zähne mit Zahnpasta.
+รถติด,Stau,rot tit,Nomen,"Verkehr,A2",3,เพราะรถติดฉันมาสาย,Wegen des Staus komme ich zu spät.
+รหัสผ่าน,Passwort,rahat phan,Nomen,"Technik,A2",3,อย่าบอกรหัสผ่านให้คนอื่น,Sag das Passwort niemandem.
+รองเท้าบูท,Stiefel,rong thao but,Nomen,"Kleidung,A2",3,ตอนฝนตกฉันใส่รองเท้าบูท,Bei Regen ziehe ich Stiefel an.
+รองเท้าแตะ,Sandalen,rong thao tae,Nomen,"Kleidung,A2",3,ที่ชายหาดฉันใส่แค่รองเท้าแตะ,Am Strand trage ich nur Sandalen.
+รายงาน,Bericht,raingan,Nomen,"Arbeit,A2",3,ฉันส่งรายงานภายในพรุ่งนี้,Den Bericht gebe ich bis morgen ab.
+ร่ม,Regenschirm,rom,Nomen,"Kleidung,A2",3,เอาร่มไปด้วย เดี๋ยวฝนจะตก,"Nimm einen Regenschirm mit, es wird gleich regnen."
+ลายเซ็น,Unterschrift,laisen,Nomen,"Arbeit,A2",3,ที่นี่ยังขาดลายเซ็นของคุณ,Hier fehlt noch deine Unterschrift.
+ลาออก,kündigen,la ok,Verb,"Arbeit,A2",3,เขาลาออกตอนสิ้นเดือน,Er kündigt zum Monatsende.
+วีซ่า,Visum,wisa,Nomen,"Reisen,A2",3,ทริปนี้ฉันต้องมีวีซ่า,Für diese Reise brauche ich ein Visum.
+สถานีตำรวจ,Polizeistation,sathani tamruat,Nomen,"Stadt,A2",3,สถานีตำรวจอยู่ข้างตลาด,Die Polizeistation ist gleich neben dem Markt.
+สบู่,Seife,sabu,Nomen,"Haushalt,A2",3,ฉันล้างมือด้วยสบู่,Ich wasche die Hände mit Seife.
+สมัคร,bewerben/anmelden,samak,Verb,"Arbeit,A2",3,ฉันสมัครงานใหม่,Ich bewerbe mich um eine neue Stelle.
+สร้อยคอ,Halskette,soi kho,Nomen,"Kleidung,A2",3,สร้อยคอเส้นนี้เป็นของขวัญจากแม่,Die Halskette war ein Geschenk von meiner Mutter.
+สัมภาษณ์,Interview,samphat,Nomen,"Arbeit,A2",3,พรุ่งนี้ฉันมีสัมภาษณ์,Morgen habe ich ein Interview.
+สำนักงาน,Büro,samnakngan,Nomen,"Arbeit,A2",3,สำนักงานของฉันอยู่ชั้นสาม,Mein Büro ist im dritten Stock.
+สี่แยก,Kreuzung,si yaek,Nomen,"Orte,A2",3,ที่สี่แยกเราเลี้ยวซ้าย,An der Kreuzung biegen wir links ab.
+สุขภาพ,Gesundheit,sukkhaphap,Nomen,"Gesundheit,A2",4,เพื่อสุขภาพฉันเดินเล่นเป็นประจำ,Für meine Gesundheit gehe ich regelmäßig spazieren.
+สแกน,scannen,saekaen,Verb,"Technik,A2",4,ช่วยสแกนเอกสารนี้หน่อย,Kannst du dieses Dokument bitte scannen?
+ส้อม,Gabel,som,Nomen,"Haushalt,A2",4,ฉันกินข้าวด้วยส้อม,Ich esse mit der Gabel.
+หนังสือเดินทาง,Reisepass,nangsue doenthang,Nomen,"Reisen,A2",4,กรุณาแสดงหนังสือเดินทาง,Bitte zeigen Sie Ihren Reisepass.
+หน้าต่าง,Fenster,nataang,Nomen,"Haushalt,A2",4,กรุณาเปิดหน้าต่าง,Bitte öffne das Fenster.
+หมอน,Kissen,mon,Nomen,"Haushalt,A2",4,หมอนใบนี้นุ่มมาก,Dieses Kissen ist sehr weich.
+หมู่บ้าน,Dorf,mu ban,Nomen,"Orte,A2",4,หมู่บ้านอยู่บนภูเขา,Das Dorf liegt in den Bergen.
+หวี,Kamm,wi,Nomen,"Haushalt,A2",4,ตอนเช้าฉันหาหวีบ่อย,Ich suche morgens oft meinen Kamm.
+หัวหน้า,Chef/Vorgesetzter,huana,Nomen,"Arbeit,A2",4,วันนี้หัวหน้ามีนัดเยอะ,Mein Chef hat heute viele Termine.
+หัวใจ,Herz,huachai,Nomen,"Körper,A2",4,เมื่อวานหัวใจฉันเต้นเร็ว,Gestern hat mein Herz schnell geschlagen.
+หั่น,schneiden,han,Verb,"Essen,A2",4,ช่วยหั่นมะเขือเทศให้เล็กหน่อย,Kannst du bitte die Tomaten klein schneiden?
+ห้องพัก,Hotelzimmer,hong phak,Nomen,"Reisen,A2",4,ห้องพักสะอาดและเงียบ,Das Hotelzimmer ist sauber und ruhig.
+อก,Brust,ok,Nomen,"Körper,A2",4,ตั้งแต่เมื่อวานอกฉันเจ็บ,Seit gestern habe ich Schmerzen in der Brust.
+อบ,backen,op,Verb,"Essen,A2",4,สุดสัปดาห์ฉันอบเค้ก,Am Wochenende backe ich einen Kuchen.
+อัปโหลด,hochladen,ap lot,Verb,"Technik,A2",4,ช่วยอัปโหลดรูปขึ้นคลาวด์,Bitte lade das Foto in die Cloud hoch.
+อีเมล,E-Mail,i-meo,Nomen,"Arbeit,A2",4,ช่วยส่งอีเมลหาฉันหน่อย,Schick mir bitte eine E-Mail.
+อุบัติเหตุ,Unfall,ubathet,Nomen,"Gesundheit,A2",4,ที่สี่แยกเกิดอุบัติเหตุ,Auf der Kreuzung gab es einen Unfall.
+เก้าอี้,Stuhl,kao i,Nomen,"Haushalt,A2",4,นั่งเก้าอี้ตัวนี้ได้,Du kannst auf diesem Stuhl sitzen.
+เขต,Bezirk,khet,Nomen,"Orte,A2",4,ฉันอยู่เขตที่เงียบ,Ich wohne in einem ruhigen Bezirk.
+เครื่องซักผ้า,Waschmaschine,khrueang sak pha,Nomen,"Haushalt,A2",4,เครื่องซักผ้าเสียอีกแล้ว,Die Waschmaschine ist schon wieder kaputt.
+เงินสด,Bargeld,ngen sot,Nomen,"Arbeit,A2",4,วันนี้ฉันไม่มีเงินสดติดตัว,Ich habe heute kein Bargeld dabei.
+เจ็บ,"wehtun/schmerzen (allgemein, auch verletzen)",jep,Verb,"Gesundheit,A2",4,วันนี้ขาฉันยังเจ็บ,Mein Bein tut heute noch weh.
+เช็กอิน,einchecken,chek in,Verb,"Reisen,A2",4,บ่ายสองโมงเราเช็กอินที่โรงแรม,Wir checken um 14 Uhr im Hotel ein.
+เช็กเอาต์,auschecken,chek aut,Verb,"Reisen,A2",4,พรุ่งนี้เช้าเราเช็กเอาต์,Morgen checken wir früh aus.
+เพดาน,Zimmerdecke,phedan,Nomen,"Haushalt,A2",4,ที่เพดานมีโคมไฟแขวนอยู่,An der Zimmerdecke hängt eine Lampe.
+เพื่อนร่วมงาน,Kollege,phuean ruam ngan,Nomen,"Arbeit,A2",4,ฉันคุยเรื่องนี้กับเพื่อนร่วมงาน,Ich bespreche das mit meinem Kollegen.
+เลือด,Blut,lueat,Nomen,"Körper,A2",4,หลังอุบัติเหตุมีเลือดบนเสื้อ,Nach dem Unfall war Blut auf dem Hemd.
+เล็บ,Nagel,lep,Nomen,"Körper,A2",4,วันนี้ฉันตัดเล็บ,Ich schneide mir heute die Nägel.
+เว็บไซต์,Webseite,websai,Nomen,"Technik,A2",4,ฉันหาข้อมูลในเว็บไซต์นี้,Ich suche die Information auf dieser Webseite.
+เสิร์ฟ,servieren,soef,Verb,"Essen,A2",4,ร้านนี้เสิร์ฟอาหารเร็วมาก,Das Restaurant serviert das Essen sehr schnell.
+เสื้อกันหนาว,Pullover,suea kan nao,Nomen,"Kleidung,A2",4,ตอนเย็นหนาวฉันจึงใส่เสื้อกันหนาว,"Abends wird es kalt, deshalb ziehe ich einen Pullover an."
+เสื้อยืด,T-Shirt,suea yuet,Nomen,"Kleidung,A2",4,ในร้านฉันหาเสื้อยืดตัวใหม่,Im Laden suche ich ein neues T-Shirt.
+เสื้อเชิ้ต,Hemd,suea choet,Nomen,"Kleidung,A2",4,สำหรับประชุมฉันใส่เสื้อเชิ้ตสีขาว,Für das Meeting trage ich ein weißes Hemd.
+เสื้อโค้ท,Mantel,suea khot,Nomen,"Kleidung,A2",4,หน้าหนาวฉันต้องมีเสื้อโค้ทอุ่น,Im Winter brauche ich einen warmen Mantel.
+เห็ด,Pilz,het,Nomen,"Essen,A2",4,ในซุปมีเห็ดสด,In der Suppe sind frische Pilze.
+เอกสาร,Dokument,eksan,Nomen,"Arbeit,A2",4,ช่วยส่งเอกสารทางอีเมล,Bitte schick mir das Dokument per E-Mail.
+แชมพู,Shampoo,chaemphu,Nomen,"Haushalt,A2",4,ฉันสระผมด้วยแชมพู,Ich wasche die Haare mit Shampoo.
+แปรงสีฟัน,Zahnbürste,praeng si fan,Nomen,"Haushalt,A2",4,ฉันลืมแปรงสีฟัน,Ich habe die Zahnbürste vergessen.
+แป้ง,Mehl,paeng,Nomen,"Essen,A2",4,สำหรับเค้กเราต้องใช้แป้ง,Für den Kuchen brauchen wir Mehl.
 การ์ด,Karte,kat,Nomen,"Soziales,A2",4,ฉันเขียนการ์ดให้เพื่อน,Ich schreibe eine Karte für einen Freund.
-แผล,Wunde,phlae,Nomen,"Gesundheit,A2",4,นี่คือแผล,Die Wunde heilt langsam.
-แฟชั่น,Mode,faechan,Nomen,"Kleidung,A2",4,นี่คือแฟชั่น,Sie interessiert sich sehr fuer Mode.
-แยม,Marmelade,yaem,Nomen,"Essen,A2",4,นี่คือแยม,Zum Fruehstueck esse ich Brot mit Marmelade.
-แหวน,Ring,waen,Nomen,"Kleidung,A2",4,นี่คือแหวน,Er traegt den Ring an der linken Hand.
-แอร์,Klimaanlage,ae,Nomen,"Reisen,A2",4,นี่คือแอร์,Die Klimaanlage laeuft die ganze Nacht.
-แฮม,Schinken,haem,Nomen,"Essen,A2",4,นี่คือแฮม,Auf dem Sandwich ist Schinken und Kaese.
-โครงการ,Projekt,khrongkan,Nomen,"Arbeit,A2",4,นี่คือโครงการ,Das Projekt endet Ende des Monats.
-โซฟา,Sofa,sofa,Nomen,"Haushalt,A2",4,นี่คือโซฟา,Im Wohnzimmer steht ein bequemes Sofa.
-โต๊ะ,Tisch,to,Nomen,"Haushalt,A2",4,นี่คือโต๊ะ,Zu Hause brauche ich oft Tisch.
-โยเกิร์ต,Joghurt,yokoet,Nomen,"Essen,A2",4,นี่คือโยเกิร์ต,Nachmittags esse ich oft Joghurt mit Obst.
-ใบกำกับภาษี,Rechnung,bai kamkap phasi,Nomen,"Arbeit,A2",4,นี่คือใบกำกับภาษี,Die Rechnung wird heute noch geschickt.
-ใบเสร็จ,Quittung,baiset,Nomen,"Arbeit,A2",4,นี่คือใบเสร็จ,Kann ich bitte die Quittung bekommen?
-ไกด์,Reiseführer,gai,Nomen,"Reisen,A2",4,นี่คือไกด์,Unser Reisefuehrer spricht sehr gut Deutsch.
-ไข้,Fieber,khai,Nomen,"Gesundheit,A2",4,นี่คือไข้,In der Apotheke frage ich nach Fieber.
-ไฟจราจร,Ampel,fai jarajon,Nomen,"Verkehr,A2",4,นี่คือไฟจราจร,Warte bitte an der Ampel.
-ไมโครเวฟ,Mikrowelle,maikhrowef,Nomen,"Haushalt,A2",4,นี่คือไมโครเวฟ,Ich waerme das Essen in der Mikrowelle auf.
-ไม้กวาด,Besen,mai kwat,Nomen,"Haushalt,A2",4,นี่คือไม้กวาด,Mit dem Besen fege ich den Boden.
-ไส้กรอก,Wurst,saikrok,Nomen,"Essen,A2",4,นี่คือไส้กรอก,Heute gibt es Wurst mit Reis.
-ไหล่,Schulter,lai,Nomen,"Körper,A2",4,นี่คือไหล่,Beim Sport achte ich auf Schulter.
-ไอ,husten,ai,Verb,"Gesundheit,A2",4,ฉันไอ,Im Alltag muss ich häufig husten.
-อาจารย์,Dozent,ajan,Nomen,"Bildung,A2",4,นี่คืออาจารย์,Heute benutze ich das Wort Dozent in einem Satz.
+แผล,Wunde,phlae,Nomen,"Gesundheit,A2",4,แผลหายช้า,Die Wunde heilt langsam.
+แฟชั่น,Mode,faechan,Nomen,"Kleidung,A2",4,เธอสนใจแฟชั่นมาก,Sie interessiert sich sehr für Mode.
+แยม,Marmelade,yaem,Nomen,"Essen,A2",4,ตอนเช้าฉันกินขนมปังกับแยม,Zum Frühstück esse ich Brot mit Marmelade.
+แหวน,Ring,waen,Nomen,"Kleidung,A2",4,เขาใส่แหวนที่มือซ้าย,Er trägt den Ring an der linken Hand.
+แอร์,Klimaanlage,ae,Nomen,"Reisen,A2",4,แอร์เปิดทั้งคืน,Die Klimaanlage läuft die ganze Nacht.
+แฮม,Schinken,haem,Nomen,"Essen,A2",4,บนแซนด์วิชมีแฮมกับชีส,Auf dem Sandwich sind Schinken und Käse.
+โครงการ,Projekt,khrongkan,Nomen,"Arbeit,A2",4,โครงการจบตอนสิ้นเดือน,Das Projekt endet Ende des Monats.
+โซฟา,Sofa,sofa,Nomen,"Haushalt,A2",4,ในห้องนั่งเล่นมีโซฟานุ่ม,Im Wohnzimmer steht ein bequemes Sofa.
+โต๊ะ,Tisch,to,Nomen,"Haushalt,A2",4,หนังสืออยู่บนโต๊ะ,Das Buch liegt auf dem Tisch.
+โยเกิร์ต,Joghurt,yokoet,Nomen,"Essen,A2",4,ตอนบ่ายฉันกินโยเกิร์ตกับผลไม้บ่อย,Nachmittags esse ich oft Joghurt mit Obst.
+ใบกำกับภาษี,Rechnung,bai kamkap phasi,Nomen,"Arbeit,A2",4,ใบกำกับภาษีจะส่งวันนี้,Die Rechnung wird heute noch geschickt.
+ใบเสร็จ,Quittung,baiset,Nomen,"Arbeit,A2",4,ขอใบเสร็จได้ไหม,Kann ich bitte die Quittung bekommen?
+ไกด์,Reiseführer,gai,Nomen,"Reisen,A2",4,ไกด์ของเราพูดเยอรมันเก่งมาก,Unser Reiseführer spricht sehr gut Deutsch.
+ไข้,Fieber,khai,Nomen,"Gesundheit,A2",4,ฉันมีไข้,Ich habe Fieber.
+ไฟจราจร,Ampel,fai jarajon,Nomen,"Verkehr,A2",4,รอที่ไฟจราจรหน่อย,Warte bitte an der Ampel.
+ไมโครเวฟ,Mikrowelle,maikhrowef,Nomen,"Haushalt,A2",4,ฉันอุ่นอาหารในไมโครเวฟ,Ich wärme das Essen in der Mikrowelle auf.
+ไม้กวาด,Besen,mai kwat,Nomen,"Haushalt,A2",4,ฉันกวาดพื้นด้วยไม้กวาด,Mit dem Besen fege ich den Boden.
+ไส้กรอก,Wurst,saikrok,Nomen,"Essen,A2",4,วันนี้มีไส้กรอกกับข้าว,Heute gibt es Wurst mit Reis.
+ไหล่,Schulter,lai,Nomen,"Körper,A2",4,ไหล่ของฉันเจ็บ,Meine Schulter tut weh.
+ไอ,husten,ai,Verb,"Gesundheit,A2",4,ช่วงนี้ฉันไอบ่อย,In letzter Zeit muss ich oft husten.
+อาจารย์,Dozent,ajan,Nomen,"Bildung,A2",4,อาจารย์อธิบายบทเรียนชัดเจน,Der Dozent erklärt die Lektion klar.
 โรงงาน,Fabrik,rong ngan,Nomen,"Arbeit,A2",4,เขาทำงานในโรงงาน,Er arbeitet in einer Fabrik.
-ตำแหน่ง,Position,tamnaeng,Nomen,"Arbeit,A2",4,นี่คือตำแหน่ง,Heute benutze ich das Wort Position in einem Satz.
-เทศกาล,Festival,thetsakan,Nomen,"Kultur,A2",4,นี่คือเทศกาล,Heute benutze ich das Wort Festival in einem Satz.
-ประเพณี,Tradition,prapheni,Nomen,"Kultur,A2",4,นี่คือประเพณี,Heute benutze ich das Wort Tradition in einem Satz.
-ศาสนา,Religion,satsana,Nomen,"Kultur,A2",4,นี่คือศาสนา,Heute benutze ich das Wort Religion in einem Satz.
+ตำแหน่ง,Position,tamnaeng,Nomen,"Arbeit,A2",4,เขาสมัครตำแหน่งใหม่,Er bewirbt sich um eine neue Stelle.
+เทศกาล,Festival,thetsakan,Nomen,"Kultur,A2",4,เดือนนี้มีเทศกาลใหญ่,Diesen Monat gibt es ein großes Festival.
+ประเพณี,Tradition,prapheni,Nomen,"Kultur,A2",4,ประเพณีนี้สำคัญในประเทศไทย,Diese Tradition ist wichtig in Thailand.
+ศาสนา,Religion,satsana,Nomen,"Kultur,A2",4,หลายคนให้ความสำคัญกับศาสนา,Für viele Menschen ist Religion wichtig.
 ตลาดนัด,Flohmarkt,talat nat,Nomen,"Orte,A2",4,ตลาดนัดเปิดเฉพาะวันเสาร์อาทิตย์,Der Flohmarkt ist nur am Wochenende offen.
 ห้างสรรพสินค้า,Einkaufszentrum,hang sap sin kha,Nomen,"Orte,A2",4,ห้างสรรพสินค้าใหญ่,Das Einkaufszentrum ist groß.
 ทันที,sofort,thanthi,Adverb,"Zeit,A2",4,ถ้าถึงแล้วโทรหาฉันทันที,"Ruf mich sofort an, wenn du ankommst."
@@ -678,56 +678,56 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ตุลาคม,Oktober,tulakhom,Nomen,"Zeit,A2",4,ฉันมีสอบใหญ่ในเดือนตุลาคม,Ich habe im Oktober eine große Prüfung.
 พฤศจิกายน,November,phruetsachikayon,Nomen,"Zeit,A2",4,อากาศเย็นขึ้นในเดือนพฤศจิกายน,Im November wird es kühler.
 ธันวาคม,Dezember,thanwakhom,Nomen,"Zeit,A2",4,เดือนธันวาคมมีบรรยากาศเทศกาล,Im Dezember ist Feststimmung.
-บัตรเครดิต,Kreditkarte,bat khredit,Nomen,"Einkaufen,A2",4,คำนี้คือบัตรเครดิต,Ich zahle heute mit Kreditkarte.
-ธนบัตร,Banknote,thanabat,Nomen,"Finanzen,A2",4,คำนี้คือธนบัตร,Ich habe nur noch einen Geldschein dabei.
-เหรียญ,Münze,rian,Nomen,"Finanzen,A2",4,คำนี้คือเหรียญ,Für den Automaten brauche ich eine Münze.
-เพลง,Lied,phleng,Nomen,"Medien,A2",4,คำนี้คือเพลง,Dieses Lied kenne ich schon.
-ตรงไป,geradeaus gehen,trong pai,Verb,"Verkehr,A2",4,ฉันใช้คำว่าตรงไปบ่อย,Geh geradeaus bis zur Ampel.
-เช่า,mieten,chao,Verb,"Finanzen,A2",4,ฉันใช้คำว่าเช่าบ่อย,Wir wollen nächstes Jahr eine Wohnung mieten.
-มหาวิทยาลัย,Universität,mahawitthayalai,Nomen,"Bildung,A2",4,คำนี้คือมหาวิทยาลัย,Meine Schwester studiert an der Universität.
-จน,arm,chon,Adjektiv,"Finanzen,A2",4,คำนี้คือจน,"Er ist nicht reich, aber auch nicht arm."
-ส่วนลด,Rabatt,suan lot,Nomen,"Einkaufen,A2",4,คำนี้คือส่วนลด,Mit diesem Rabatt ist es viel günstiger.
+บัตรเครดิต,Kreditkarte,bat khredit,Nomen,"Einkaufen,A2",4,วันนี้ฉันจ่ายด้วยบัตรเครดิต,Ich zahle heute mit Kreditkarte.
+ธนบัตร,Banknote,thanabat,Nomen,"Finanzen,A2",4,ฉันมีธนบัตรเหลือแค่ใบเดียว,Ich habe nur noch einen Geldschein dabei.
+เหรียญ,Münze,rian,Nomen,"Finanzen,A2",4,สำหรับตู้หยอดเหรียญฉันต้องมีเหรียญ,Für den Automaten brauche ich eine Münze.
+เพลง,Lied,phleng,Nomen,"Medien,A2",4,ฉันรู้จักเพลงนี้แล้ว,Dieses Lied kenne ich schon.
+ตรงไป,geradeaus gehen,trong pai,Verb,"Verkehr,A2",4,ตรงไปจนถึงไฟจราจร,Geh geradeaus bis zur Ampel.
+เช่า,mieten,chao,Verb,"Finanzen,A2",4,ปีหน้าเราอยากเช่าห้อง,Wir wollen nächstes Jahr ein Zimmer mieten.
+มหาวิทยาลัย,Universität,mahawitthayalai,Nomen,"Bildung,A2",4,น้องสาวฉันเรียนที่มหาวิทยาลัย,Meine Schwester studiert an der Universität.
+จน,arm,chon,Adjektiv,"Finanzen,A2",4,เขาไม่รวย แต่ก็ไม่จน,"Er ist nicht reich, aber auch nicht arm."
+ส่วนลด,Rabatt,suan lot,Nomen,"Einkaufen,A2",4,ได้ส่วนลดแล้วถูกกว่ามาก,Mit diesem Rabatt ist es viel günstiger.
 หลงทาง,sich verirren,long thang,Verb,"Reisen,A2",4,เราอาจหลงทางในเมืองใหม่,Wir können uns in einer neuen Stadt verirren.
 เปียก,nass,piak,Adjektiv,"Eigenschaften,A2",4,เสื้อผ้ายังเปียกอยู่,Die Kleidung ist noch nass.
 เสีย,verdorben,sia,Adjektiv,"Essen,A2",4,มันเสีย,Es ist verdorben.
-กลิ่น,Geruch,klin,Nomen,"Sinne,A2",4,นี่คือกลิ่น,Dieser Geruch erinnert mich an Kindheit.
-รสชาติ,Geschmack,rotchat,Nomen,"Essen,A2",4,นี่คือรสชาติ,Der Geschmack ist heute besonders gut.
-หมอก,Nebel,mok,Nomen,"Natur,A2",4,นี่คือหมอก,Am Morgen liegt dichter Nebel über der Straße.
-อุณหภูมิ,Temperatur,unhaphum,Nomen,"Natur,A2",4,นี่คืออุณหภูมิ,Die Temperatur fällt heute Nacht stark.
+กลิ่น,Geruch,klin,Nomen,"Sinne,A2",4,กลิ่นนี้ทำให้ฉันนึกถึงวัยเด็ก,Dieser Geruch erinnert mich an die Kindheit.
+รสชาติ,Geschmack,rotchat,Nomen,"Essen,A2",4,วันนี้รสชาติดีเป็นพิเศษ,Der Geschmack ist heute besonders gut.
+หมอก,Nebel,mok,Nomen,"Natur,A2",4,ตอนเช้ามีหมอกหนาบนถนน,Am Morgen liegt dichter Nebel über der Straße.
+อุณหภูมิ,Temperatur,unhaphum,Nomen,"Natur,A2",4,คืนนี้อุณหภูมิลดลงมาก,Die Temperatur fällt heute Nacht stark.
 ชื้น,feucht,chuen,Adjektiv,"Wetter,A2",4,มันชื้น,Es ist feucht.
-ทะเลสาบ,See,thale sap,Nomen,"Natur,A2",4,นี่คือทะเลสาบ,Am See ist es am Abend sehr ruhig.
-ถ้ำ,Höhle,tham,Nomen,"Natur,A2",4,นี่คือถ้ำ,In der Höhle ist es kühl und dunkel.
-ทางด่วน,Autobahn,thang duan,Nomen,"Transport,A2",4,นี่คือทางด่วน,Über die Autobahn sind wir schneller angekommen.
-ท่าเรือ,Hafen,tha ruea,Nomen,"Transport,A2",4,นี่คือท่าเรือ,Wir treffen uns am Hafen um acht.
-ผู้โดยสาร,Passagier,phu doisan,Nomen,"Transport,A2",4,นี่คือผู้โดยสาร,Alle Passagiere müssen jetzt einsteigen.
+ทะเลสาบ,See,thale sap,Nomen,"Natur,A2",4,ตอนเย็นที่ทะเลสาบเงียบมาก,Am See ist es am Abend sehr ruhig.
+ถ้ำ,Höhle,tham,Nomen,"Natur,A2",4,ในถ้ำเย็นและมืด,In der Höhle ist es kühl und dunkel.
+ทางด่วน,Autobahn,thang duan,Nomen,"Transport,A2",4,ไปทางด่วนแล้วเราถึงเร็วขึ้น,Über die Autobahn sind wir schneller angekommen.
+ท่าเรือ,Hafen,tha ruea,Nomen,"Transport,A2",4,เราเจอกันที่ท่าเรือตอนแปดโมง,Wir treffen uns am Hafen um acht.
+ผู้โดยสาร,Passagier,phu doisan,Nomen,"Transport,A2",4,ผู้โดยสารทุกคนต้องขึ้นรถตอนนี้,Alle Passagiere müssen jetzt einsteigen.
 อาหารเช้า,Frühstück,ahan chao,Nomen,"Essen,A2",4,ฉันกินอาหารเช้า,Ich esse Frühstück.
 อาหารกลางวัน,Mittagessen,ahan klang wan,Nomen,"Essen,A2",4,ตอนเที่ยงฉันกินอาหารกลางวัน,Mittags esse ich Mittagessen.
 อาหารเย็น,Abendessen,ahan yen,Nomen,"Essen,A2",4,เย็นนี้เรากินอาหารเย็นด้วยกัน,Heute Abend essen wir Abendessen zusammen.
 ตรงเวลา,pünktlich,trong wela,Adjektiv,"Zeit,A2",4,เขามาถึงตรงเวลา,Er kommt pünktlich an.
 กุญแจ,Schlüssel,gun-jae,Nomen,"Zuhause,A2",4,ฉันลืมกุญแจ,Ich habe den Schlüssel vergessen.
 อินเทอร์เณ็ต,Internet,in-thoe-noet,Nomen,"Arbeit,A2",4,อินเทอร์เณ็ตเร็วมาก,Das Internet ist schnell.
-ที่อยู่,Adresse,thii-yuu,Nomen,"Grundlagen,A2",4,ที่อยู่ของฉันสงครมหลายคุงเทพ,Meine Adresse ist in Bangkok.
-โรงหนัง,Kino,rong-nang,Nomen,"Freizeit,A2",4,เราไปโรงหนังนั่ว,Lass uns heute ins Kino gehen.
-สวนสาธารณะ,Park,suan-saa-thaa-ra-na,Nomen,"Reisen,A2",4,ป่สวนสาธารณะข่างหน้อยกี่คน,Der Park hat viele Bäume.
-ห้องนั่งเล่น,Wohnzimmer,hong-nang-len,Nomen,"Zuhause,A2",4,เราดูทีวีหอในห้องนั่งเล่น,Wollen wir fernschauen im Wohnzimmer?
-ห้องเรียน,Klassenzimmer,hong-rian,Nomen,"Bildung,A2",4,วัอะเมื่อจากห้องเรียน,Wann verlasse ich das Klassenzimmer?
-สนามกีฬา,Sportplatz,sa-naam-gii-laa,Nomen,"Freizeit,A2",4,เราสำกลิกคนในสนามกีฬา,Lass uns auf dem Sportplatz Sport machen.
+ที่อยู่,Adresse,thii-yuu,Nomen,"Grundlagen,A2",4,ที่อยู่ของฉันอยู่ที่กรุงเทพฯ,Meine Adresse ist in Bangkok.
+โรงหนัง,Kino,rong-nang,Nomen,"Freizeit,A2",4,วันนี้ไปโรงหนังกันไหม,Lass uns heute ins Kino gehen.
+สวนสาธารณะ,Park,suan-saa-thaa-ra-na,Nomen,"Reisen,A2",4,สวนสาธารณะมีต้นไม้เยอะ,Der Park hat viele Bäume.
+ห้องนั่งเล่น,Wohnzimmer,hong-nang-len,Nomen,"Zuhause,A2",4,เราดูทีวีในห้องนั่งเล่นกันไหม,Wollen wir im Wohnzimmer fernsehen?
+ห้องเรียน,Klassenzimmer,hong-rian,Nomen,"Bildung,A2",4,หลังเลิกเรียนฉันออกจากห้องเรียน,Nach dem Unterricht verlasse ich das Klassenzimmer.
+สนามกีฬา,Sportplatz,sa-naam-gii-laa,Nomen,"Freizeit,A2",4,ไปเล่นกีฬาที่สนามกีฬากันไหม,Lass uns auf dem Sportplatz Sport machen.
 ของขวัญ,Geschenk,khong khwan,Nomen,"Soziales,A2",4,เขาให้ของขวัญวันเกิดฉัน,Er gibt mir ein Geburtstagsgeschenk.
-กล้อง,Kamera,klong,Nomen,"Technik,A2",4,คำนี้คือกล้อง,Nimm die Kamera für den Ausflug mit.
-ดนตรี,Musik,dontri,Nomen,"Medien,A2",4,คำนี้คือดนตรี,Musik hilft mir beim Lernen.
-กีฬา,Sport,kila,Nomen,"Freizeit,A2",4,คำนี้คือกีฬา,Sport ist gut für die Gesundheit.
+กล้อง,Kamera,klong,Nomen,"Technik,A2",4,เอากล้องไปเที่ยวด้วย,Nimm die Kamera für den Ausflug mit.
+ดนตรี,Musik,dontri,Nomen,"Medien,A2",4,ดนตรีช่วยฉันตอนเรียน,Musik hilft mir beim Lernen.
+กีฬา,Sport,kila,Nomen,"Freizeit,A2",4,กีฬาดีต่อสุขภาพ,Sport ist gut für die Gesundheit.
 บัตรประชาชน,Ausweis,bat-pra-chaa-chon,Nomen,"Grundlagen,A2",4,ฉันต้องมีบัตรประชาชน,Ich brauche einen Ausweis.
-ปัญหา,Problem,panha,Nomen,"Abstrakt,A2",4,คำนี้คือปัญหา,Das Problem lösen wir zusammen.
-คำถาม,Frage,khamtham,Nomen,"Abstrakt,A2",4,คำนี้คือคำถาม,Hast du noch eine Frage?
-คำตอบ,Antwort,khamtop,Nomen,"Abstrakt,A2",4,คำนี้คือคำตอบ,Die Antwort ist einfacher als gedacht.
+ปัญหา,Problem,panha,Nomen,"Abstrakt,A2",4,เราแก้ปัญหานี้ด้วยกัน,Das Problem lösen wir zusammen.
+คำถาม,Frage,khamtham,Nomen,"Abstrakt,A2",4,คุณยังมีคำถามไหม,Hast du noch eine Frage?
+คำตอบ,Antwort,khamtop,Nomen,"Abstrakt,A2",4,คำตอบง่ายกว่าที่คิด,Die Antwort ist einfacher als gedacht.
 นัดหมาย,Termin,nat-maai,Nomen,"Grundlagen,A2",4,ฉันมีนัดหมายวันพรุ่งนี้,Ich habe morgen einen Termin.
-ข่าว,Nachrichten,khao,Nomen,"Medien,A2",4,คำนี้คือข่าว,Ich schaue jeden Abend die Nachrichten.
+ข่าว,Nachrichten,khao,Nomen,"Medien,A2",4,ทุกเย็นฉันดูข่าว,Ich schaue jeden Abend die Nachrichten.
 ภาษาเยอรมัน,Deutsch (Sprache),phaa-saa-yoe-ra-man,Nomen,"Bildung,A2",4,ฉันรักภาษาเยอรมัน,Ich liebe Deutsch.
 น้ำตาล,braun,naam-taan,Adjektiv,"Grundlagen,A2",4,มันน้ำตาล,Es ist braun.
 ชมพู,rosa,chom-phuu,Adjektiv,"Grundlagen,A2",4,มันชมพู,Es ist rosa.
 เทา,grau,thao,Adjektiv,"Grundlagen,A2",4,มันเทา,Es ist grau.
-เลี้ยวซ้าย,links abbiegen,liao sai,Verb,"Verkehr,A2",4,ฉันใช้คำว่าเลี้ยวซ้ายบ่อย,An der nächsten Kreuzung bieg links ab.
-เลี้ยวขวา,rechts abbiegen,liao khwa,Verb,"Verkehr,A2",4,ฉันใช้คำว่าเลี้ยวขวาบ่อย,Nach dem Markt bieg rechts ab.
+เลี้ยวซ้าย,links abbiegen,liao sai,Verb,"Verkehr,A2",4,ที่สี่แยกหน้าเลี้ยวซ้าย,An der nächsten Kreuzung bieg links ab.
+เลี้ยวขวา,rechts abbiegen,liao khwa,Verb,"Verkehr,A2",4,หลังตลาดเลี้ยวขวา,Nach dem Markt bieg rechts ab.
 เริ่มต้น,anfangen,roem-ton,Verb,"Grundlagen,A2",4,ฉันเริ่มต้น,Ich fange an.
 สำคัญ,wichtig,samkhan,Adjektiv,"Eigenschaften,A2",4,เรื่องนี้สำคัญมาก,Diese Sache ist sehr wichtig.
 จำเป็น,notwendig,jampen,Adjektiv,"Eigenschaften,A2",4,การพักผ่อนเป็นสิ่งจำเป็น,Erholung ist notwendig.
@@ -736,7 +736,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ลืม,vergessen,luem,Verb,"Verben,A2",4,ฉันลืมกุญแจที่บ้าน,Ich habe den Schlüssel zu Hause vergessen.
 จำ,sich erinnern,jam,Verb,"Verben,A2",4,ฉันจำชื่อเขาได้,Ich erinnere mich an seinen Namen.
 พบ,treffen,phop,Verb,"Grundlagen,A2",4,ฉันพบ,Ich treffe.
-จำต้อง,müssen,jam tong,Modalverb,"Grammatik,A2",4,ฉันใช้คำว่าจำต้องบ่อย,Ich muss heute leider länger arbeiten.
+จำต้อง,müssen,jam tong,Modalverb,"Grammatik,A2",4,วันนี้ฉันจำต้องทำงานนานขึ้น,Ich muss heute länger arbeiten.
 อธิบาย,erklären,athibai,Verb,"Verben,A2",4,ครูอธิบายบทเรียนชัดเจน,Der Lehrer erklärt die Lektion klar.
 แนะนำ,empfehlen/vorstellen,nae-nam,Verb,"Grundlagen,A2",4,ฉันแนะนำ,Ich empfehle/stelle vor.
 เตรียม,vorbereiten,triam,Verb,"Grundlagen,A2",4,ฉันเตรียม,Ich bereite vor.
@@ -744,7 +744,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 โทรกลับ,zurückrufen,tho-klap,Verb,"Telefon,A2",4,ฉันโทรกลับ,Ich rufe zurück.
 ส่งข้อความ,Nachricht senden,song-kho-khwaam,Verb,"Telefon,A2",4,ฉันส่งข้อความ,Ich sende eine Nachricht.
 ถ่ายเอกสาร,kopieren,thaai-eek-ka-saan,Verb,"Arbeit,A2",4,ฉันถ่ายเอกสาร,Ich kopiere.
-ซ่อมแซม,reparieren,somsaem,Verb,"Haus,A2",4,ฉันใช้คำว่าซ่อมแซมบ่อย,Er repariert heute den kaputten Stuhl.
+ซ่อมแซม,reparieren,somsaem,Verb,"Haus,A2",4,วันนี้เขาซ่อมแซมเก้าอี้ที่เสีย,Er repariert heute den kaputten Stuhl.
 ชำระเงิน,eine Zahlung leisten / begleichen,cham-ra-ngoen,Verb,"Einkaufen,A2",4,ฉันชำระเงิน,Ich bezahle.
 ขึ้นรถ,einsteigen,khuen-rot,Verb,"Reisen,A2",4,ฉันขึ้นรถ,Ich steige ein.
 ลงรถ,aussteigen,long-rot,Verb,"Reisen,A2",4,ฉันลงรถ,Ich steige aus.
@@ -759,25 +759,25 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 โต๊ะทำงาน,Schreibtisch,to-tham-ngaan,Nomen,"Arbeit,A2",4,โต๊ะทำงานของฉันสะอาด,Mein Schreibtisch ist sauber.
 คีย์บอร์ด,Tastatur,khii-bot,Nomen,"Arbeit,A2",4,ฉันพิมพ์ด้วยคีย์บอร์ด,Ich tippe mit der Tastatur.
 เมาส์,Maus (PC),mao,Nomen,"Arbeit,A2",4,เมาส์ไม่ทำงาน,Die Maus funktioniert nicht.
-หน้าจอ,Bildschirm,na jo,Nomen,"Technik,A2",4,คำนี้คือหน้าจอ,Der Bildschirm ist zu dunkel eingestellt.
+หน้าจอ,Bildschirm,na jo,Nomen,"Technik,A2",4,หน้าจอมืดเกินไป,Der Bildschirm ist zu dunkel eingestellt.
 เครื่องพิมพ์,Drucker,khrueang-phim,Nomen,"Arbeit,A2",4,เครื่องพิมพ์เสีย,Der Drucker ist kaputt.
-ปลั๊กไฟ,Steckdose,plak fai,Nomen,"Haus,A2",4,คำนี้คือปลั๊กไฟ,Die Steckdose ist hinter dem Schrank.
-สายชาร์จ,Ladekabel,sai chat,Nomen,"Technik,A2",4,คำนี้คือสายชาร์จ,Wo ist mein Ladekabel geblieben?
-แบตเตอรี่,Batterie,baettoeri,Nomen,"Technik,A2",4,คำนี้คือแบตเตอรี่,Die Batterie ist fast leer.
-หม้อ,Topf,mo,Nomen,"Haushalt,A2",4,คำนี้คือหม้อ,Die Suppe kocht im Topf seit zehn Minuten.
-กระทะ,Pfanne,kratha,Nomen,"Haushalt,A2",4,คำนี้คือกระทะ,Brate das Gemüse in der Pfanne kurz an.
+ปลั๊กไฟ,Steckdose,plak fai,Nomen,"Haus,A2",4,ปลั๊กไฟอยู่หลังตู้,Die Steckdose ist hinter dem Schrank.
+สายชาร์จ,Ladekabel,sai chat,Nomen,"Technik,A2",4,สายชาร์จของฉันหายไปไหน,Wo ist mein Ladekabel geblieben?
+แบตเตอรี่,Batterie,baettoeri,Nomen,"Technik,A2",4,แบตเตอรี่ใกล้หมดแล้ว,Die Batterie ist fast leer.
+หม้อ,Topf,mo,Nomen,"Haushalt,A2",4,ซุปเดือดในหม้อมาสิบนาทีแล้ว,Die Suppe kocht im Topf seit zehn Minuten.
+กระทะ,Pfanne,kratha,Nomen,"Haushalt,A2",4,ผัดผักในกระทะสั้น ๆ,Brate das Gemüse in der Pfanne kurz an.
 ร้านสะดวกซื้อ,Minimarkt,raan-sa-duak-sue,Nomen,"Einkaufen,A2",4,ร้านสะดวกซื้ออยู่ตรงนี้,Der Minimarkt ist gleich hier.
 โรงพัก,Polizeiwache,rong-phak,Nomen,"Grundlagen,A2",4,โรงพักอยู่ไกล,Die Polizeiwache ist weit weg.
-พิพิธภัณฑ์,Museum,phiphitthaphan,Nomen,"Kultur,A2",4,คำนี้คือพิพิธภัณฑ์,Am Sonntag besuchen wir ein Museum.
-ห้องสมุด,Bibliothek,hong samut,Nomen,"Bildung,A2",4,คำนี้คือห้องสมุด,In der Bibliothek ist es ruhig.
+พิพิธภัณฑ์,Museum,phiphitthaphan,Nomen,"Kultur,A2",4,วันอาทิตย์เราไปพิพิธภัณฑ์,Am Sonntag besuchen wir ein Museum.
+ห้องสมุด,Bibliothek,hong samut,Nomen,"Bildung,A2",4,ในห้องสมุดเงียบ,In der Bibliothek ist es ruhig.
 สระว่ายน้ำ,Schwimmbad/Pool,sa-waai-nam,Nomen,"Freizeit,A2",4,สระว่ายน้ำเปิดวันจันทร์,Das Schwimmbad ist montags geöffnet.
 ส้มตำ,Papayasalat,som-tam,Nomen,"Essen,A2",4,ส้มตำเผ็ด,Der Papayasalat ist scharf.
 พริก,Chili,phrik,Nomen,"Essen,A2",4,พริกแดง,Die Chili ist rot.
-กระเทียม,Knoblauch,kra-thiam,Nomen,"Essen,A2",4,กระเทียมร้อน,Knoblauch ist warm.
+กระเทียม,Knoblauch,kra-thiam,Nomen,"Essen,A2",4,ฉันใส่กระเทียมในซุป,Ich gebe Knoblauch in die Suppe.
 หัวหอม,Zwiebel,hua-hom,Nomen,"Essen,A2",4,หัวหอมอ่อน,Die Zwiebel ist zart.
 ข้าวโพด,Mais,khao-phot,Nomen,"Essen,A2",4,ข้าวโพดนุ่ม,Mais ist zart.
 เสื้อกันฝน,Regenjacke,suea-kan-fon,Nomen,"Kleidung,A2",4,เสื้อกันฝนสีเขียว,Die Regenjacke ist grün.
-กาต้มน้ำ,Wasserkocher,ka tom nam,Nomen,"Haushalt,A2",4,คำนี้คือกาต้มน้ำ,Der Wasserkocher ist schon heiß.
+กาต้มน้ำ,Wasserkocher,ka tom nam,Nomen,"Haushalt,A2",4,กาต้มน้ำร้อนแล้ว,Der Wasserkocher ist schon heiß.
 ผ้าปูที่นอน,Bettlaken,pha pu thi non,Nomen,"Haushalt,A2",4,ฉันซักผ้าปูที่นอนทุกสัปดาห์,Ich wasche das Bettlaken jede Woche.
 สำรอง,reservieren/Reserve,samrong,Verb,"Reisen,A2",4,ฉันสำรองห้องพักล่วงหน้า,Ich reserviere das Zimmer im Voraus.
 เลื่อน,verschieben,luean,Verb,"Zeit,A2",4,เราต้องเลื่อนการประชุม,Wir müssen das Treffen verschieben.
@@ -810,7 +810,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 โยน,werfen,yon,Verb,"Verben,A2",5,อย่าโยนขวดลงพื้น,Wirf die Flasche nicht auf den Boden.
 จับ,fangen/greifen,chap,Verb,"Verben,A2",5,เด็กพยายามจับลูกบอล,"Das Kind versucht, den Ball zu fangen."
 ปล่อย,loslassen,ploi,Verb,"Verben,A2",5,ค่อย ๆ ปล่อยมือ,Lass langsam los.
-ช่วยเหลือ,helfen/unterstützen,chuai luea,Verb,"Verben,A2",5,เพื่อนช่วยเหลือฉันมาก,Ein Freund unterstützt mir sehr.
+ช่วยเหลือ,helfen/unterstützen,chuai luea,Verb,"Verben,A2",5,เพื่อนช่วยเหลือฉันมาก,Ein Freund unterstützt mich sehr.
 เชื่อ,glauben,chuea,Verb,"Verben,A2",5,ฉันเชื่อคำพูดของเขา,Ich glaube seinen Worten.
 สงสัย,sich wundern/zweifeln,songsai,Verb,"Verben,A2",5,ฉันสงสัยว่าทำไมเขามาช้า,"Ich frage mich, warum er spät kommt."
 ป้องกัน,schützen,pongkan,Verb,"Verben,A2",5,หน้ากากช่วยป้องกันฝุ่น,Eine Maske schützt vor Staub.
@@ -819,7 +819,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ดัง,laut,dang,Adjektiv,"Eigenschaften,A2",5,เพลงนี้ดังเกินไป,Dieses Lied ist zu laut.
 พิเศษ,besonders,phiset,Adjektiv,"Eigenschaften,A2",5,วันนี้มีเมนูพิเศษ,Heute gibt es ein besonderes Menü.
 ธรรมดา,gewöhnlich,thammada,Adjektiv,"Eigenschaften,A2",5,วันนี้เป็นวันธรรมดา,Heute ist ein gewöhnlicher Tag.
-สะดวก,bequem,saduak,Adjektiv,"Eigenschaften,A2",5,รถไฟฟ้าสะดวกมาก,Die U-Bahn ist sehr praktisch.
+สะดวก,bequem,saduak,Adjektiv,"Eigenschaften,A2",5,รถไฟฟ้าสะดวกมาก,Der Skytrain ist sehr praktisch.
 อันตราย,gefährlich,antarai,Adjektiv,"Eigenschaften,A2",5,ถนนนี้อันตรายตอนกลางคืน,Diese Straße ist nachts gefährlich.
 เรียบร้อย,ordentlich/fertig,riaproi,Adjektiv,"Eigenschaften,A2",5,งานเสร็จเรียบร้อยแล้ว,Die Arbeit ist ordentlich fertig.
 คนรัก,Partner/in,khon rak,Nomen,"Soziales,A2",5,เขาไปเที่ยวกับคนรักของเขา,Er reist mit seiner Partnerin.
@@ -865,7 +865,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เก้าสิบ,neunzig,gao-sip,Zahl,"Grundlagen,A2",5,เก้าสิบ,neunzig
 หนึ่งร้อย,hundert,nueng-roi,Zahl,"Grundlagen,A2",5,หนึ่งร้อย,hundert
 สองร้อย,zweihundert,song-roi,Zahl,"Grundlagen,A2",5,สองร้อย,zweihundert
-พันหนึ่ง,eintausend (ausgeschriebene Form),phan-nueng,Zahl,"Grundlagen,A2",5,พันหนึ่ง,tausend
+พันหนึ่ง,eintausendeins,phan-nueng,Zahl,"Grundlagen,A2",5,พันหนึ่ง,eintausendeins
 เหนือ,Norden,nuea,Nomen,"Reisen,A2",5,ไปเหนือกันได้ไหม,Können wir in den Norden gehen?
 ใต้,Süden,tai,Nomen,"Reisen,A2",5,ใต้ร้อน,Der Süden ist heiß.
 ตะวันออก,Osten,ta-wan-ok,Nomen,"Reisen,A2",5,ตะวันออกไกล,Der Osten ist weit weg.
@@ -877,16 +877,16 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เส้น,Nudeln (allg.),sen,Nomen,"Essen,A2",5,เส้นนุ่ม,Die Nudeln sind weich.
 หมี่,Nudeln (thin),mii,Nomen,"Essen,A2",5,หมี่ทำเร็ว,Nudeln gehen schnell zu machen.
 แครอท,Karotte,khrae-rot,Nomen,"Essen,A2",5,แครอทส้ม,Die Karotte ist orange.
-ขิง,Ingwer,khing,Nomen,"Essen,A2",5,ขิงร้อน,Ingwer ist warm.
-ใบกะเพรา,Thai-Basilikum,bai-ga-phrao,Nomen,"Essen,A2",5,ใบกะเพราว่า,Thai-Basilikum aromatisch.
+ขิง,Ingwer,khing,Nomen,"Essen,A2",5,ในชานี้มีขิง,In diesem Tee ist Ingwer.
+ใบกะเพรา,Thai-Basilikum,bai-ga-phrao,Nomen,"Essen,A2",5,ใบกะเพราหอมมาก,Thai-Basilikum duftet sehr stark.
 น้ำชา,Tee (Getränk),nam-chaa,Nomen,"Essen,A2",5,น้ำชาร้อน,Tee ist heiß.
 ยาแก้ปวด,Schmerzmittel,yaa-kae-puat,Nomen,"Gesundheit,A2",5,ฉันต้องยาแก้ปวด,Ich brauche Schmerzmittel.
-แพ้,allergisch sein,phae,Verb,"Gesundheit,A2",5,ฉันแพ้,Ich allergisch sein.
+แพ้,allergisch sein,phae,Verb,"Gesundheit,A2",5,ฉันแพ้กุ้ง,Ich bin gegen Garnelen allergisch.
 อาการ,Symptom,aa-gaan,Nomen,"Gesundheit,A2",5,อาการเป็นไง,Wie sind die Symptome?
 นัดหมอ,Arzttermin,nat-mo,Nomen,"Gesundheit,A2",5,ฉันมีนัดหมอ,Ich habe einen Arzttermin.
 ห้องประชุม,Besprechungsraum,hong-pra-chum,Nomen,"Arbeit,A2",5,ห้องประชุมสะอาด,Der Besprechungsraum ist sauber.
 ไฟล์,Datei,fai,Nomen,"Arbeit,A2",5,เปิดไฟล์นี้,Öffne diese Datei.
-แพ็ก,Packung,phaek,Nomen,"Einkaufen,A2",5,คำนี้คือแพ็ก,Nimm bitte eine Packung Milch mit.
+แพ็ก,Packung,phaek,Nomen,"Einkaufen,A2",5,ช่วยซื้อนมมาหนึ่งแพ็ก,Nimm bitte eine Packung Milch mit.
 ขนาด,Größe,kha-naat,Nomen,"Einkaufen,A2",5,ขนาด S ได้ไหม,Hast du Größe S?
 สีไหน,welche Farbe,sii-nai,Phrase,"Einkaufen,A2",5,สีไหน,welche Farbe
 ลองได้ไหม,kann ich probieren?,long-dai-mai,Phrase,"Einkaufen,A2",5,ลองได้ไหม,kann ich probieren?
@@ -911,165 +911,165 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ค่อนข้าง,ziemlich,khon khang,Adverb,"Grammatik,A2",5,งานนี้ค่อนข้างยาก,Diese Aufgabe ist ziemlich schwer.
 ทีละ,jeweils/einer nach dem anderen,thi la,Adverb,"Grammatik,A2",5,กรุณาเข้าทีละคน,Bitte kommt einer nach dem anderen hinein.
 ต่างกัน,verschieden sein,tang kan,Verb,"Grammatik,A2",5,สองคำนี้ต่างกันนิดหน่อย,Die zwei Wörter sind etwas verschieden.
-อีกครั้ง,noch einmal,ik khrang,Adverb,"Grammatik,A2",5,คำนี้คืออีกครั้ง,Kannst du das bitte noch einmal sagen?
-ทัน,rechtzeitig schaffen,than,Verb,"Grammatik,A2",5,ฉันใช้คำว่าทันบ่อย,"Wir müssen uns beeilen, damit wir rechtzeitig ankommen."
-ภาพยนตร์,Film,phapphayon,Nomen,"Medien,A2",5,คำนี้คือภาพยนตร์,Am Wochenende schauen wir einen Film.
-ละคร,Drama/Serie,lakhon,Nomen,"Medien,A2",5,คำนี้คือละคร,Sie sieht jeden Abend eine Serie.
-รูปภาพ,Bild,rupphap,Nomen,"Medien,A2",5,คำนี้คือรูปภาพ,Abends sprechen wir über Bild.
-หูฟัง,Kopfhörer,hu fang,Nomen,"Technik,A2",5,คำนี้คือหูฟัง,Mit Kopfhörern kann ich besser lernen.
-ลำโพง,Lautsprecher,lamphong,Nomen,"Technik,A2",5,คำนี้คือลำโพง,Der Lautsprecher ist zu laut eingestellt.
-ปุ่ม,Knopf/Taste,pum,Nomen,"Technik,A2",5,คำนี้คือปุ่ม,Drück bitte die richtige Taste.
-คลิก,klicken,khlik,Verb,"Technik,A2",5,ฉันใช้คำว่าคลิกบ่อย,Klick bitte auf diesen Link.
-บันทึก,speichern/aufzeichnen,banthuek,Verb,"Technik,A2",5,ฉันใช้คำว่าบันทึกบ่อย,"Vergiss nicht, die Datei zu speichern."
-ลบ,löschen,lop,Verb,"Technik,A2",5,ฉันใช้คำว่าลบบ่อย,Lösch bitte die alte Version.
-แก้ไข,bearbeiten/korrigieren,kaekhai,Verb,"Technik,A2",5,ฉันใช้คำว่าแก้ไขบ่อย,Ich muss den Text noch korrigieren.
-ค้นหา,suchen,khonha,Verb,"Technik,A2",5,ฉันใช้คำว่าค้นหาบ่อย,Such bitte die Information im Internet.
-แชร์,teilen,chae,Verb,"Technik,A2",5,ฉันใช้คำว่าแชร์บ่อย,Teile den Link mit der Gruppe.
-ฟุตบอล,Fußball,futbon,Nomen,"Freizeit,A2",5,คำนี้คือฟุตบอล,Am Wochenende spielen wir Fußball.
-วอลเลย์บอล,Volleyball,wolleibon,Nomen,"Freizeit,A2",5,คำนี้คือวอลเลย์บอล,In der Schule spielen sie Volleyball.
-บาสเกตบอล,Basketball,basketbon,Nomen,"Freizeit,A2",5,คำนี้คือบาสเกตบอล,Mein Bruder trainiert Basketball.
-ว่ายน้ำ,schwimmen,wai nam,Verb,"Freizeit,A2",5,ฉันใช้คำว่าว่ายน้ำบ่อย,Im Sommer gehe ich oft schwimmen.
-เดินเล่น,spazieren,doen len,Verb,"Freizeit,A2",5,ฉันใช้คำว่าเดินเล่นบ่อย,Nach dem Essen gehen wir spazieren.
-ปีนเขา,wandern/bergsteigen,pin khao,Verb,"Freizeit,A2",5,ฉันใช้คำว่าปีนเขาบ่อย,Im Urlaub gehen wir in den Bergen wandern.
-ตั้งแคมป์,campen,tang khaemp,Verb,"Freizeit,A2",5,ฉันใช้คำว่าตั้งแคมป์บ่อย,Im Sommer gehen wir oft campen.
-ตกปลา,angeln,tok pla,Verb,"Freizeit,A2",5,ฉันใช้คำว่าตกปลาบ่อย,Mein Vater geht am Wochenende angeln.
-วาดรูป,zeichnen,wat rup,Verb,"Freizeit,A2",5,ฉันใช้คำว่าวาดรูปบ่อย,Das Kind zeichnet jeden Nachmittag.
-ระบายสี,ausmalen,rabai si,Verb,"Freizeit,A2",5,ฉันใช้คำว่าระบายสีบ่อย,Sie malt das Bild mit Buntstiften aus.
-อ่านหนังสือพิมพ์,Zeitung lesen,an nangsue phim,Verb,"Freizeit,A2",5,ฉันใช้คำว่าอ่านหนังสือพิมพ์บ่อย,Mein Opa liest morgens die Zeitung.
-ฟังเพลง,Musik hören,fang phleng,Verb,"Freizeit,A2",5,ฉันใช้คำว่าฟังเพลงบ่อย,Beim Arbeiten höre ich gerne Musik.
-เต้นรำ,tanzen,ten ram,Verb,"Freizeit,A2",5,ฉันใช้คำว่าเต้นรำบ่อย,Auf der Party tanzen alle zusammen.
-ทำสวน,gärtnern,tham suan,Verb,"Freizeit,A2",5,ฉันใช้คำว่าทำสวนบ่อย,Am Sonntag gärtnert meine Mutter im Hof.
-สะสม,sammeln,sasom,Verb,"Freizeit,A2",5,ฉันใช้คำว่าสะสมบ่อย,Er sammelt alte Münzen.
-เกม,Spiel,kem,Nomen,"Freizeit,A2",5,คำนี้คือเกม,Am Wochenende geht es oft um Spiel.
-ของเล่น,Spielzeug,khong len,Nomen,"Freizeit,A2",5,คำนี้คือของเล่น,Am Wochenende geht es oft um Spielzeug.
-เหตุผล,Grund,hetphon,Nomen,"Abstrakt,A2",5,คำนี้คือเหตุผล,Im Unterricht diskutieren wir über Grund.
-ผลลัพธ์,Ergebnis,phonlup,Nomen,"Abstrakt,A2",5,คำนี้คือผลลัพธ์,Im Unterricht diskutieren wir über Ergebnis.
-ความคิด,Gedanke,khwamkhit,Nomen,"Abstrakt,A2",5,คำนี้คือความคิด,Im Unterricht diskutieren wir über Gedanke.
-โอกาส,Gelegenheit,okat,Nomen,"Abstrakt,A2",5,คำนี้คือโอกาส,Im Unterricht diskutieren wir über Gelegenheit.
-แผน,Plan,phaen,Nomen,"Abstrakt,A2",5,คำนี้คือแผน,Im Unterricht diskutieren wir über Plan.
-เป้าหมาย,Ziel,paomai,Nomen,"Abstrakt,A2",5,คำนี้คือเป้าหมาย,Mein Ziel ist ein besseres Thai.
-อนาคต,Zukunft,anakhot,Nomen,"Abstrakt,A2",5,คำนี้คืออนาคต,Wir planen für die Zukunft.
-อดีต,Vergangenheit,adit,Nomen,"Abstrakt,A2",5,คำนี้คืออดีต,Über die Vergangenheit spricht er selten.
-ปัจจุบัน,Gegenwart,patchuban,Nomen,"Abstrakt,A2",5,คำนี้คือปัจจุบัน,Im Moment zählt die Gegenwart.
-ตัวอย่าง,Beispiel,tuayang,Nomen,"Abstrakt,A2",5,คำนี้คือตัวอย่าง,Im Unterricht diskutieren wir über Beispiel.
-วิธี,Methode,withi,Nomen,"Abstrakt,A2",5,คำนี้คือวิธี,Im Unterricht diskutieren wir über Methode.
-กฎ,Regel,kot,Nomen,"Abstrakt,A2",5,คำนี้คือกฎ,Im Unterricht diskutieren wir über Regel.
-สิทธิ,Recht,sitthi,Nomen,"Abstrakt,A2",5,คำนี้คือสิทธิ,Im Unterricht diskutieren wir über Recht.
-หน้าที่,Pflicht,nathi,Nomen,"Abstrakt,A2",5,คำนี้คือหน้าที่,Im Unterricht diskutieren wir über Pflicht.
-เสียงส่วนใหญ่,Mehrheit,siang suan yai,Nomen,"Abstrakt,A2",5,คำนี้คือเสียงส่วนใหญ่,Im Unterricht diskutieren wir über Mehrheit.
-ชนิด,Art/Sorte,chanit,Nomen,"Abstrakt,A2",5,คำนี้คือชนิด,Diese Frucht gibt es in vielen Sorten.
-ระดับ,Niveau,radap,Nomen,"Abstrakt,A2",5,คำนี้คือระดับ,Im Unterricht diskutieren wir über Niveau.
-ราคาเดิม,Originalpreis,rakha doem,Nomen,"Einkaufen,A2",5,คำนี้คือราคาเดิม,Beim Einkaufen achte ich auf Originalpreis.
-โปรโมชั่น,Aktion,pro mo chan,Nomen,"Einkaufen,A2",5,คำนี้คือโปรโมชั่น,Beim Einkaufen achte ich auf Aktion.
-คูปอง,Gutschein,khupong,Nomen,"Einkaufen,A2",5,คำนี้คือคูปอง,Mit dem Gutschein bekommst du Rabatt.
-บัตรเดบิต,Debitkarte,bat debit,Nomen,"Einkaufen,A2",5,คำนี้คือบัตรเดบิต,Ich bezahle heute mit der Debitkarte.
-ผ่อน,in Raten zahlen,phon,Verb,"Einkaufen,A2",5,ฉันใช้คำว่าผ่อนบ่อย,Im Geschäft will ich die Ware in Raten zahlen.
-คืนสินค้า,Ware zurückgeben,khuen sinkha,Verb,"Einkaufen,A2",5,ฉันใช้คำว่าคืนสินค้าบ่อย,Im Geschäft will ich die Ware Ware zurückgeben.
-แลกเปลี่ยน,umtauschen,laek plian,Verb,"Einkaufen,A2",5,ฉันใช้คำว่าแลกเปลี่ยนบ่อย,Im Geschäft will ich die Ware umtauschen.
-วัสดุ,Material,watsadu,Nomen,"Einkaufen,A2",5,คำนี้คือวัสดุ,Beim Einkaufen achte ich auf Material.
-ไม้,Holz,mai,Nomen,"Material,A2",5,คำนี้คือไม้,Dieses Produkt besteht aus Holz.
-เหล็ก,Eisen,lek,Nomen,"Material,A2",5,คำนี้คือเหล็ก,Dieses Produkt besteht aus Eisen.
-ทอง,Gold,thong,Nomen,"Material,A2",5,คำนี้คือทอง,Dieses Produkt besteht aus Gold.
-พลาสติก,Plastik,phlastik,Nomen,"Material,A2",5,คำนี้คือพลาสติก,Dieses Produkt besteht aus Plastik.
-แก้วน้ำ,Trinkglas,kaeo nam,Nomen,"Haushalt,A2",5,คำนี้คือแก้วน้ำ,In der Küche benutze ich Trinkglas.
-กระป๋อง,Dose,krapong,Nomen,"Einkaufen,A2",5,คำนี้คือกระป๋อง,Beim Einkaufen achte ich auf Dose.
-คู่,Paar,khu,Nomen,"Einkaufen,A2",5,คำนี้คือคู่,Beim Einkaufen achte ich auf Paar.
-โหล,Dutzend,lo,Nomen,"Einkaufen,A2",5,คำนี้คือโหล,Beim Einkaufen achte ich auf Dutzend.
-หลาน,Enkel/Neffe/Nichte,lan,Nomen,"Familie,A2",5,คำนี้คือหลาน,Am Wochenende besuchen uns unsere Enkel.
-ลุง,Onkel,lung,Nomen,"Familie,A2",5,คำนี้คือลุง,In unserer Familie spricht man oft über Onkel.
-ป้า,Tante,pa,Nomen,"Familie,A2",5,คำนี้คือป้า,In unserer Familie spricht man oft über Tante.
-เขย,Schwiegersohn,khoei,Nomen,"Familie,A2",5,คำนี้คือเขย,In unserer Familie spricht man oft über Schwiegersohn.
-สะใภ้,Schwiegertochter,saphai,Nomen,"Familie,A2",5,คำนี้คือสะใภ้,In unserer Familie spricht man oft über Schwiegertochter.
-คู่สมรส,Ehepartner,khu somrot,Nomen,"Familie,A2",5,คำนี้คือคู่สมรส,In unserer Familie spricht man oft über Ehepartner.
-ครอบครอง,besitzen,khropkhrong,Verb,"Familie,A2",5,ฉันใช้คำว่าครอบครองบ่อย,"Zu Hause versuche ich, besser zu besitzen."
-เลี้ยงดู,aufziehen,liang du,Verb,"Familie,A2",5,ฉันใช้คำว่าเลี้ยงดูบ่อย,"Zu Hause versuche ich, besser zu aufziehen."
-คลอด,gebären,khlot,Verb,"Familie,A2",5,ฉันใช้คำว่าคลอดบ่อย,"Zu Hause versuche ich, besser zu gebären."
-ตั้งครรภ์,schwanger sein,tang khan,Verb,"Familie,A2",5,ฉันใช้คำว่าตั้งครรภ์บ่อย,"Zu Hause versuche ich, besser zu schwanger sein."
-ทารก,Säugling,tharok,Nomen,"Familie,A2",5,คำนี้คือทารก,In unserer Familie spricht man oft über Säugling.
-วัยรุ่น,Jugendlicher,wai run,Nomen,"Personen,A2",5,คำนี้คือวัยรุ่น,Im Alltag treffe ich häufig Jugendlicher.
-ผู้ใหญ่,Erwachsener,phu yai,Nomen,"Personen,A2",5,คำนี้คือผู้ใหญ่,Im Alltag treffe ich häufig Erwachsener.
-ผู้สูงอายุ,Senior,phu sung ayu,Nomen,"Personen,A2",5,คำนี้คือผู้สูงอายุ,Im Alltag treffe ich häufig Senior.
-ถอนเงิน,Geld abheben,thon ngoen,Verb,"Finanzen,A2",5,ฉันใช้คำว่าถอนเงินบ่อย,Ich hebe am Automaten Geld ab.
-ฝากเงิน,Geld einzahlen,fak ngoen,Verb,"Finanzen,A2",5,ฉันใช้คำว่าฝากเงินบ่อย,Sie zahlt jeden Monat Geld ein.
-โอนเงิน,Geld überweisen,on ngoen,Verb,"Finanzen,A2",5,ฉันใช้คำว่าโอนเงินบ่อย,Ich überweise das Geld heute noch.
-หนี้,Schuld,ni,Nomen,"Finanzen,A2",5,คำนี้คือหนี้,Bei der Bank geht es heute um Schuld.
-ดอกเบี้ย,Zinsen,dok bia,Nomen,"Finanzen,A2",5,คำนี้คือดอกเบี้ย,Die Zinsen sind dieses Jahr gestiegen.
-ประหยัด,sparen,prayat,Verb,"Finanzen,A2",5,ฉันใช้คำว่าประหยัดบ่อย,Bei der Bank kann ich direkt sparen.
-ฟุ่มเฟือย,verschwenderisch,fum fueai,Adjektiv,"Finanzen,A2",5,คำนี้คือฟุ่มเฟือย,Im Moment fühlt sich die Lage eher verschwenderisch an.
-รวย,reich,ruai,Adjektiv,"Finanzen,A2",5,คำนี้คือรวย,Im Moment fühlt sich die Lage eher reich an.
-ค่าเช่า,Miete,kha chao,Nomen,"Finanzen,A2",5,คำนี้คือค่าเช่า,Die Miete in der Stadt ist teuer.
-ภาษี,Steuer,phasi,Nomen,"Finanzen,A2",5,คำนี้คือภาษี,Die Steuer ist dieses Jahr höher.
-หลังคา,Dach,langkha,Nomen,"Haus,A2",5,คำนี้คือหลังคา,Zu Hause brauchen wir Dach.
-บันไดเลื่อน,Rolltreppe,bandai luean,Nomen,"Orte,A2",5,คำนี้คือบันไดเลื่อน,Nimm die Rolltreppe nach oben.
-ระเบียง,Balkon,rabieng,Nomen,"Haus,A2",5,คำนี้คือระเบียง,Zu Hause brauchen wir Balkon.
-รั้ว,Zaun,rua,Nomen,"Haus,A2",5,คำนี้คือรั้ว,Zu Hause brauchen wir Zaun.
-ประแจ,Schraubenschlüssel,prachae,Nomen,"Werkzeug,A2",5,คำนี้คือประแจ,Für die Reparatur brauche ich Schraubenschlüssel.
-ค้อน,Hammer,khon,Nomen,"Werkzeug,A2",5,คำนี้คือค้อน,Für die Reparatur brauche ich Hammer.
-ตะปู,Nagel Metall,tapu,Nomen,"Werkzeug,A2",5,คำนี้คือตะปู,Für die Reparatur brauche ich Nagel Metall.
-สกรู,Schraube,sakru,Nomen,"Werkzeug,A2",5,คำนี้คือสกรู,Für die Reparatur brauche ich Schraube.
-กาว,Kleber,kao,Nomen,"Werkzeug,A2",5,คำนี้คือกาว,Für die Reparatur brauche ich Kleber.
-เชือก,Seil,chueak,Nomen,"Werkzeug,A2",5,คำนี้คือเชือก,Für die Reparatur brauche ich Seil.
-สายไฟ,Kabel,sai fai,Nomen,"Technik,A2",5,คำนี้คือสายไฟ,Für den Alltag ist Kabel sehr nützlich.
-หลอดไฟ,Glühbirne,lot fai,Nomen,"Haus,A2",5,คำนี้คือหลอดไฟ,Zu Hause brauchen wir Glühbirne.
-สวิตช์,Schalter,sawit,Nomen,"Haus,A2",5,คำนี้คือสวิตช์,Der Schalter ist neben der Tür.
-เขียง,Schneidebrett,khiang,Nomen,"Haushalt,A2",5,คำนี้คือเขียง,In der Küche benutze ich Schneidebrett.
-ตู้แช่แข็ง,Gefrierschrank,tu chae khaeng,Nomen,"Haushalt,A2",5,คำนี้คือตู้แช่แข็ง,In der Küche benutze ich Gefrierschrank.
-ผงซักฟอก,Waschmittel,phong sak fok,Nomen,"Haushalt,A2",5,คำนี้คือผงซักฟอก,In der Küche benutze ich Waschmittel.
-น้ำยาล้างจาน,Spülmittel,nam ya lang jan,Nomen,"Haushalt,A2",5,คำนี้คือน้ำยาล้างจาน,In der Küche benutze ich Spülmittel.
-แปรง,Bürste,praeng,Nomen,"Haushalt,A2",5,คำนี้คือแปรง,In der Küche benutze ich Bürste.
-ถัง,Eimer/Fass,thang,Nomen,"Haushalt,A2",5,คำนี้คือถัง,Hol bitte einen Eimer mit Wasser.
-ผ้าเช็ดจาน,Geschirrtuch,pha chet jan,Nomen,"Haushalt,A2",5,คำนี้คือผ้าเช็ดจาน,In der Küche benutze ich Geschirrtuch.
-ทางเท้า,Gehweg,thang thao,Nomen,"Verkehr,A2",5,คำนี้คือทางเท้า,Bitte geh auf dem Gehweg.
-สะพานลอย,Fußgängerbrücke,saphan loi,Nomen,"Verkehr,A2",5,คำนี้คือสะพานลอย,Wir überqueren die Straße über die Fußgängerbrücke.
-วงเวียน,Kreisverkehr,wong wian,Nomen,"Verkehr,A2",5,คำนี้คือวงเวียน,An diesem Kreisverkehr ist immer viel Verkehr.
-ช้าลง,langsamer werden,cha long,Verb,"Verkehr,A2",5,ฉันใช้คำว่าช้าลงบ่อย,Beim Fahren muss man rechtzeitig langsamer werden.
-เร่ง,beschleunigen,reng,Verb,"Verkehr,A2",5,ฉันใช้คำว่าเร่งบ่อย,Beim Fahren muss man rechtzeitig beschleunigen.
-เบรก,bremsen,brek,Verb,"Verkehr,A2",5,ฉันใช้คำว่าเบรกบ่อย,Brems bitte vor der Kurve.
-ที่นั่ง,Sitzplatz,thi nang,Nomen,"Verkehr,A2",5,คำนี้คือที่นั่ง,Unterwegs sehe ich oft Sitzplatz.
-คนขับ,Fahrer,khon khap,Nomen,"Verkehr,A2",5,คำนี้คือคนขับ,Unterwegs sehe ich oft Fahrer.
-ใบขับขี่,Führerschein,bai khap khi,Nomen,"Verkehr,A2",5,คำนี้คือใบขับขี่,Unterwegs sehe ich oft Führerschein.
-เติมน้ำมัน,tanken,toem nam man,Verb,"Verkehr,A2",5,ฉันใช้คำว่าเติมน้ำมันบ่อย,Ich tanke vor der langen Fahrt.
-ปั๊มน้ำมัน,Tankstelle,pam nam man,Nomen,"Verkehr,A2",5,คำนี้คือปั๊มน้ำมัน,Die nächste Tankstelle ist zwei Kilometer entfernt.
-ล้อ,Rad,lo,Nomen,"Verkehr,A2",5,คำนี้คือล้อ,Unterwegs sehe ich oft Rad.
-ฟ้าร้อง,Donner,fa rong,Nomen,"Natur,A2",5,คำนี้คือฟ้าร้อง,Bei Gewitter hört man lauten Donner.
-ฟ้าแลบ,Blitz,fa laep,Nomen,"Natur,A2",5,คำนี้คือฟ้าแลบ,Nachts sieht man oft Blitze am Himmel.
-น้ำท่วม,Überschwemmung,nam thuam,Nomen,"Natur,A2",5,คำนี้คือน้ำท่วม,Nach dem starken Regen gab es eine Überschwemmung.
-แผ่นดินไหว,Erdbeben,phaendin wai,Nomen,"Natur,A2",5,คำนี้คือแผ่นดินไหว,Das Erdbeben hat viele Häuser beschädigt.
-ภัยแล้ง,Dürre,phai laeng,Nomen,"Natur,A2",5,คำนี้คือภัยแล้ง,Im Norden gibt es dieses Jahr Dürre.
-คลื่น,Welle,khluen,Nomen,"Natur,A2",5,คำนี้คือคลื่น,In der Natur begegnet man oft Welle.
-กระแสลม,Luftströmung,krasae lom,Nomen,"Natur,A2",5,คำนี้คือกระแสลม,In der Natur begegnet man oft Luftströmung.
-รุ้ง,Regenbogen,rung,Nomen,"Natur,A2",5,คำนี้คือรุ้ง,Nach dem Regen sieht man einen Regenbogen.
-ฤดู,Jahreszeit,rue du,Nomen,"Zeit,A2",5,คำนี้คือฤดู,In Thailand gibt es drei Jahreszeiten.
-ฤดูฝน,Regenzeit,rue du fon,Nomen,"Zeit,A2",5,คำนี้คือฤดูฝน,In der Regenzeit regnet es fast jeden Tag.
-ฤดูร้อน,heiße Jahreszeit,rue du ron,Nomen,"Zeit,A2",5,คำนี้คือฤดูร้อน,In der heißen Jahreszeit ist es sehr heiß.
-ฤดูหนาว,kühle Jahreszeit,rue du nao,Nomen,"Zeit,A2",5,คำนี้คือฤดูหนาว,In der kühlen Jahreszeit trage ich eine Jacke.
-พยากรณ์อากาศ,Wettervorhersage,phayakon akat,Nomen,"Natur,A2",5,คำนี้คือพยากรณ์อากาศ,Ich schaue morgens immer die Wettervorhersage.
-ชุ่มชื้น,humid,chum chuen,Adjektiv,"Wetter,A2",5,คำนี้คือชุ่มชื้น,In dieser Situation klingt humid passend.
-แสงแดด,Sonnenlicht,saeng daet,Nomen,"Natur,A2",5,คำนี้คือแสงแดด,In der Natur begegnet man oft Sonnenlicht.
-วิชา,Fach,wicha,Nomen,"Bildung,A2",5,คำนี้คือวิชา,In der Schule verwenden wir oft Fach.
-ภาคเรียน,Semester,phak rian,Nomen,"Bildung,A2",5,คำนี้คือภาคเรียน,In der Schule verwenden wir oft Semester.
-สมุด,Heft,samut,Nomen,"Bildung,A2",5,คำนี้คือสมุด,In der Schule verwenden wir oft Heft.
-ยางลบ,Radiergummi,yang lop,Nomen,"Bildung,A2",5,คำนี้คือยางลบ,In der Schule verwenden wir oft Radiergummi.
-ไม้บรรทัด,Lineal,mai bantat,Nomen,"Bildung,A2",5,คำนี้คือไม้บรรทัด,In der Schule verwenden wir oft Lineal.
-ครูใหญ่,Schulleiter,khru yai,Nomen,"Bildung,A2",5,คำนี้คือครูใหญ่,Der Schulleiter spricht heute mit den Eltern.
-นักวิจัย,Forscher,nak wijai,Nomen,"Bildung,A2",5,คำนี้คือนักวิจัย,In der Schule verwenden wir oft Forscher.
-ทุนการศึกษา,Stipendium,thun kansueksa,Nomen,"Bildung,A2",5,คำนี้คือทุนการศึกษา,In der Schule verwenden wir oft Stipendium.
-สอบผ่าน,bestehen,sop phan,Verb,"Bildung,A2",5,ฉันใช้คำว่าสอบผ่านบ่อย,"Im Kurs lernen wir, korrekt zu bestehen."
-สอบตก,durchfallen,sop tok,Verb,"Bildung,A2",5,ฉันใช้คำว่าสอบตกบ่อย,"Im Kurs lernen wir, korrekt zu durchfallen."
-ทบทวน,wiederholen,thopthuan,Verb,"Bildung,A2",5,ฉันใช้คำว่าทบทวนบ่อย,"Im Kurs lernen wir, korrekt zu wiederholen."
-ฝึกฝน,üben,fuek fon,Verb,"Bildung,A2",5,ฉันใช้คำว่าฝึกฝนบ่อย,"Im Kurs lernen wir, korrekt zu üben."
-จด,notieren,chot,Verb,"Bildung,A2",5,ฉันใช้คำว่าจดบ่อย,"Im Kurs lernen wir, korrekt zu notieren."
-ทำบุญ,Verdienst machen,tham bun,Verb,"Kultur,A2",5,ฉันใช้คำว่าทำบุญบ่อย,Im Tempel sieht man viele Menschen Verdienst machen.
-ไหว้,grüßen/verehren,wai,Verb,"Kultur,A2",5,ฉันใช้คำว่าไหว้บ่อย,In Thailand grüßt man oft mit einem Wai.
-สวดมนต์,beten/chanten,suat mon,Verb,"Kultur,A2",5,ฉันใช้คำว่าสวดมนต์บ่อย,Am Abend hört man im Tempel Gebete.
-วันพระ,Buddhistischer Feiertag,wan phra,Nomen,"Kultur,A2",5,คำนี้คือวันพระ,Im Tempel lernen wir etwas über Buddhistischer Feiertag.
-เจดีย์,Pagode,chedi,Nomen,"Kultur,A2",5,คำนี้คือเจดีย์,Im Tempel lernen wir etwas über Pagode.
-พระพุทธรูป,Buddhastatue,phra phuttharup,Nomen,"Kultur,A2",5,คำนี้คือพระพุทธรูป,Im Tempel lernen wir etwas über Buddhastatue.
-นิทรรศการ,Ausstellung,nitthatsakan,Nomen,"Kultur,A2",5,คำนี้คือนิทรรศการ,Im Tempel lernen wir etwas über Ausstellung.
-ศิลปะ,Kunst,sinlapa,Nomen,"Kultur,A2",5,คำนี้คือศิลปะ,Im Tempel lernen wir etwas über Kunst.
-ภาพวาด,Gemälde,phap wat,Nomen,"Kultur,A2",5,คำนี้คือภาพวาด,Im Tempel lernen wir etwas über Gemälde.
-ประวัติศาสตร์,Geschichte Historie,prawattisat,Nomen,"Kultur,A2",5,คำนี้คือประวัติศาสตร์,Im Tempel lernen wir etwas über Geschichte Historie.
-สำเนียง,Akzent,samniang,Nomen,"Sprache,A2",5,คำนี้คือสำเนียง,Er hat einen klaren Akzent.
-คำศัพท์,Wortschatz,khamsap,Nomen,"Sprache,A2",5,คำนี้คือคำศัพท์,Ich wiederhole jeden Tag neuen Wortschatz.
-ไวยากรณ์,Grammatik,waiyakon,Nomen,"Sprache,A2",5,คำนี้คือไวยากรณ์,Grammatik braucht Zeit und Übung.
-กฎหมาย,Gesetz,kotmai,Nomen,"Gesellschaft,A2",5,คำนี้คือกฎหมาย,Jeder muss das Gesetz respektieren.
+อีกครั้ง,noch einmal,ik khrang,Adverb,"Grammatik,A2",5,ช่วยพูดอีกครั้งได้ไหม,Kannst du das bitte noch einmal sagen?
+ทัน,rechtzeitig schaffen,than,Verb,"Grammatik,A2",5,เราต้องรีบเพื่อให้ไปทัน,"Wir müssen uns beeilen, damit wir rechtzeitig ankommen."
+ภาพยนตร์,Film,phapphayon,Nomen,"Medien,A2",5,สุดสัปดาห์เราดูภาพยนตร์,Am Wochenende schauen wir einen Film.
+ละคร,Drama/Serie,lakhon,Nomen,"Medien,A2",5,ทุกเย็นเธอดูละคร,Sie sieht jeden Abend eine Serie.
+รูปภาพ,Bild,rupphap,Nomen,"Medien,A2",5,รูปภาพนี้สวยมาก,Dieses Bild ist sehr schön.
+หูฟัง,Kopfhörer,hu fang,Nomen,"Technik,A2",5,ใส่หูฟังแล้วฉันเรียนได้ดีขึ้น,Mit Kopfhörern kann ich besser lernen.
+ลำโพง,Lautsprecher,lamphong,Nomen,"Technik,A2",5,ลำโพงดังเกินไป,Der Lautsprecher ist zu laut eingestellt.
+ปุ่ม,Knopf/Taste,pum,Nomen,"Technik,A2",5,กดปุ่มที่ถูกหน่อย,Drück bitte die richtige Taste.
+คลิก,klicken,khlik,Verb,"Technik,A2",5,ช่วยคลิกลิงก์นี้,Klick bitte auf diesen Link.
+บันทึก,speichern/aufzeichnen,banthuek,Verb,"Technik,A2",5,อย่าลืมบันทึกไฟล์,"Vergiss nicht, die Datei zu speichern."
+ลบ,löschen,lop,Verb,"Technik,A2",5,ช่วยลบเวอร์ชันเก่า,Lösch bitte die alte Version.
+แก้ไข,bearbeiten/korrigieren,kaekhai,Verb,"Technik,A2",5,ฉันต้องแก้ไขข้อความอีก,Ich muss den Text noch korrigieren.
+ค้นหา,suchen,khonha,Verb,"Technik,A2",5,ช่วยค้นหาข้อมูลในอินเทอร์เน็ต,Such bitte die Information im Internet.
+แชร์,teilen,chae,Verb,"Technik,A2",5,ช่วยแชร์ลิงก์ให้กลุ่ม,Teile den Link mit der Gruppe.
+ฟุตบอล,Fußball,futbon,Nomen,"Freizeit,A2",5,สุดสัปดาห์เราเล่นฟุตบอล,Am Wochenende spielen wir Fußball.
+วอลเลย์บอล,Volleyball,wolleibon,Nomen,"Freizeit,A2",5,ที่โรงเรียนพวกเขาเล่นวอลเลย์บอล,In der Schule spielen sie Volleyball.
+บาสเกตบอล,Basketball,basketbon,Nomen,"Freizeit,A2",5,พี่ชายฉันซ้อมบาสเกตบอล,Mein Bruder trainiert Basketball.
+ว่ายน้ำ,schwimmen,wai nam,Verb,"Freizeit,A2",5,หน้าร้อนฉันไปว่ายน้ำบ่อย,Im Sommer gehe ich oft schwimmen.
+เดินเล่น,spazieren,doen len,Verb,"Freizeit,A2",5,หลังกินข้าวเราไปเดินเล่น,Nach dem Essen gehen wir spazieren.
+ปีนเขา,wandern/bergsteigen,pin khao,Verb,"Freizeit,A2",5,วันหยุดเราไปปีนเขา,Im Urlaub gehen wir in den Bergen wandern.
+ตั้งแคมป์,campen,tang khaemp,Verb,"Freizeit,A2",5,หน้าร้อนเราไปตั้งแคมป์บ่อย,Im Sommer gehen wir oft campen.
+ตกปลา,angeln,tok pla,Verb,"Freizeit,A2",5,สุดสัปดาห์พ่อไปตกปลา,Mein Vater geht am Wochenende angeln.
+วาดรูป,zeichnen,wat rup,Verb,"Freizeit,A2",5,เด็กวาดรูปทุกบ่าย,Das Kind zeichnet jeden Nachmittag.
+ระบายสี,ausmalen,rabai si,Verb,"Freizeit,A2",5,เธอระบายสีรูปด้วยสีไม้,Sie malt das Bild mit Buntstiften aus.
+อ่านหนังสือพิมพ์,Zeitung lesen,an nangsue phim,Verb,"Freizeit,A2",5,ตอนเช้าคุณปู่อ่านหนังสือพิมพ์,Mein Opa liest morgens die Zeitung.
+ฟังเพลง,Musik hören,fang phleng,Verb,"Freizeit,A2",5,ตอนทำงานฉันชอบฟังเพลง,Beim Arbeiten höre ich gerne Musik.
+เต้นรำ,tanzen,ten ram,Verb,"Freizeit,A2",5,ในงานปาร์ตี้ทุกคนเต้นรำด้วยกัน,Auf der Party tanzen alle zusammen.
+ทำสวน,gärtnern,tham suan,Verb,"Freizeit,A2",5,วันอาทิตย์แม่ทำสวนในบ้าน,Am Sonntag gärtnert meine Mutter im Hof.
+สะสม,sammeln,sasom,Verb,"Freizeit,A2",5,เขาสะสมเหรียญเก่า,Er sammelt alte Münzen.
+เกม,Spiel,kem,Nomen,"Freizeit,A2",5,สุดสัปดาห์เด็ก ๆ เล่นเกม,Am Wochenende spielen die Kinder ein Spiel.
+ของเล่น,Spielzeug,khong len,Nomen,"Freizeit,A2",5,เด็กเก็บของเล่นหลังเล่น,Das Kind räumt das Spielzeug nach dem Spielen weg.
+เหตุผล,Grund,hetphon,Nomen,"Abstrakt,A2",5,ช่วยบอกเหตุผลหน่อย,Sag mir bitte den Grund.
+ผลลัพธ์,Ergebnis,phonlup,Nomen,"Abstrakt,A2",5,ผลลัพธ์ดีกว่าที่คิด,Das Ergebnis ist besser als gedacht.
+ความคิด,Gedanke,khwamkhit,Nomen,"Abstrakt,A2",5,ความคิดนี้ดีมาก,Dieser Gedanke ist sehr gut.
+โอกาส,Gelegenheit,okat,Nomen,"Abstrakt,A2",5,นี่เป็นโอกาสดี,Das ist eine gute Gelegenheit.
+แผน,Plan,phaen,Nomen,"Abstrakt,A2",5,เรามีแผนสำหรับพรุ่งนี้,Wir haben einen Plan für morgen.
+เป้าหมาย,Ziel,paomai,Nomen,"Abstrakt,A2",5,เป้าหมายของฉันคือภาษาไทยที่ดีขึ้น,Mein Ziel ist ein besseres Thai.
+อนาคต,Zukunft,anakhot,Nomen,"Abstrakt,A2",5,เราวางแผนอนาคต,Wir planen für die Zukunft.
+อดีต,Vergangenheit,adit,Nomen,"Abstrakt,A2",5,เขาไม่ค่อยพูดถึงอดีต,Über die Vergangenheit spricht er selten.
+ปัจจุบัน,Gegenwart,patchuban,Nomen,"Abstrakt,A2",5,ตอนนี้ปัจจุบันสำคัญกว่า,Im Moment zählt die Gegenwart.
+ตัวอย่าง,Beispiel,tuayang,Nomen,"Abstrakt,A2",5,ครูให้ตัวอย่างในห้องเรียน,Der Lehrer gibt im Unterricht ein Beispiel.
+วิธี,Methode,withi,Nomen,"Abstrakt,A2",5,วิธีนี้ใช้ง่าย,Diese Methode ist einfach.
+กฎ,Regel,kot,Nomen,"Abstrakt,A2",5,ต้องทำตามกฎ,Man muss die Regel befolgen.
+สิทธิ,Recht,sitthi,Nomen,"Abstrakt,A2",5,ทุกคนมีสิทธิ,Jeder hat Rechte.
+หน้าที่,Pflicht,nathi,Nomen,"Abstrakt,A2",5,นี่เป็นหน้าที่ของฉัน,Das ist meine Pflicht.
+เสียงส่วนใหญ่,Mehrheit,siang suan yai,Nomen,"Abstrakt,A2",5,เสียงส่วนใหญ่เห็นด้วย,Die Mehrheit ist einverstanden.
+ชนิด,Art/Sorte,chanit,Nomen,"Abstrakt,A2",5,ผลไม้นี้มีหลายชนิด,Diese Frucht gibt es in vielen Sorten.
+ระดับ,Niveau,radap,Nomen,"Abstrakt,A2",5,ระดับภาษาไทยของฉันยังไม่สูง,Mein Thai-Niveau ist noch nicht hoch.
+ราคาเดิม,Originalpreis,rakha doem,Nomen,"Einkaufen,A2",5,ราคาเดิมแพงกว่านี้,Der Originalpreis ist höher.
+โปรโมชั่น,Aktion,pro mo chan,Nomen,"Einkaufen,A2",5,สัปดาห์นี้มีโปรโมชั่น,Diese Woche gibt es eine Aktion.
+คูปอง,Gutschein,khupong,Nomen,"Einkaufen,A2",5,ใช้คูปองแล้วได้ส่วนลด,Mit dem Gutschein bekommst du Rabatt.
+บัตรเดบิต,Debitkarte,bat debit,Nomen,"Einkaufen,A2",5,วันนี้ฉันจ่ายด้วยบัตรเดบิต,Ich bezahle heute mit der Debitkarte.
+ผ่อน,in Raten zahlen,phon,Verb,"Einkaufen,A2",5,ฉันอยากผ่อนสินค้า,Ich möchte die Ware in Raten zahlen.
+คืนสินค้า,Ware zurückgeben,khuen sinkha,Verb,"Einkaufen,A2",5,ที่ร้านฉันอยากคืนสินค้า,Im Geschäft möchte ich die Ware zurückgeben.
+แลกเปลี่ยน,umtauschen,laek plian,Verb,"Einkaufen,A2",5,ที่ร้านฉันอยากแลกเปลี่ยนสินค้า,Im Geschäft möchte ich die Ware umtauschen.
+วัสดุ,Material,watsadu,Nomen,"Einkaufen,A2",5,วัสดุนี้ทนมาก,Dieses Material ist sehr haltbar.
+ไม้,Holz,mai,Nomen,"Material,A2",5,สินค้านี้ทำจากไม้,Dieses Produkt besteht aus Holz.
+เหล็ก,Eisen,lek,Nomen,"Material,A2",5,สินค้านี้ทำจากเหล็ก,Dieses Produkt besteht aus Eisen.
+ทอง,Gold,thong,Nomen,"Material,A2",5,แหวนวงนี้ทำจากทอง,Dieser Ring besteht aus Gold.
+พลาสติก,Plastik,phlastik,Nomen,"Material,A2",5,ขวดนี้ทำจากพลาสติก,Diese Flasche besteht aus Plastik.
+แก้วน้ำ,Trinkglas,kaeo nam,Nomen,"Haushalt,A2",5,ช่วยหยิบแก้วน้ำให้หน่อย,Gib mir bitte ein Trinkglas.
+กระป๋อง,Dose,krapong,Nomen,"Einkaufen,A2",5,ฉันซื้อปลากระป๋อง,Ich kaufe eine Dose Fisch.
+คู่,Paar,khu,Nomen,"Einkaufen,A2",5,ฉันซื้อรองเท้าหนึ่งคู่,Ich kaufe ein Paar Schuhe.
+โหล,Dutzend,lo,Nomen,"Einkaufen,A2",5,ไข่หนึ่งโหลมีสิบสองฟอง,Ein Dutzend Eier hat zwölf Stück.
+หลาน,Enkel/Neffe/Nichte,lan,Nomen,"Familie,A2",5,สุดสัปดาห์หลานมาเยี่ยมเรา,Am Wochenende besuchen uns unsere Enkel.
+ลุง,Onkel,lung,Nomen,"Familie,A2",5,ลุงของฉันอยู่เชียงใหม่,Mein Onkel wohnt in Chiang Mai.
+ป้า,Tante,pa,Nomen,"Familie,A2",5,ป้าของฉันทำอาหารเก่ง,Meine Tante kocht sehr gut.
+เขย,Schwiegersohn,khoei,Nomen,"Familie,A2",5,เขยของเรามาเยี่ยมเมื่อวาน,Unser Schwiegersohn hat uns gestern besucht.
+สะใภ้,Schwiegertochter,saphai,Nomen,"Familie,A2",5,สะใภ้ของเราใจดีมาก,Unsere Schwiegertochter ist sehr nett.
+คู่สมรส,Ehepartner,khu somrot,Nomen,"Familie,A2",5,คู่สมรสของเขาทำงานที่โรงพยาบาล,Sein Ehepartner arbeitet im Krankenhaus.
+ครอบครอง,besitzen,khropkhrong,Verb,"Familie,A2",5,เขาครอบครองบ้านในเมือง,Er besitzt ein Haus in der Stadt.
+เลี้ยงดู,aufziehen,liang du,Verb,"Familie,A2",5,พ่อแม่เลี้ยงดูลูกด้วยความรัก,Die Eltern ziehen ihr Kind liebevoll auf.
+คลอด,gebären,khlot,Verb,"Familie,A2",5,เธอคลอดลูกเมื่อเดือนที่แล้ว,Sie hat letzten Monat ein Kind geboren.
+ตั้งครรภ์,schwanger sein,tang khan,Verb,"Familie,A2",5,เพื่อนของฉันตั้งครรภ์,Meine Freundin ist schwanger.
+ทารก,Säugling,tharok,Nomen,"Familie,A2",5,ทารกนอนหลับแล้ว,Der Säugling schläft schon.
+วัยรุ่น,Jugendlicher,wai run,Nomen,"Personen,A2",5,วัยรุ่นคนนั้นขยันเรียน,Dieser Jugendliche lernt fleißig.
+ผู้ใหญ่,Erwachsener,phu yai,Nomen,"Personen,A2",5,ผู้ใหญ่ควรเป็นตัวอย่างให้เด็ก,Erwachsene sollten Kindern ein Vorbild sein.
+ผู้สูงอายุ,Senior,phu sung ayu,Nomen,"Personen,A2",5,ผู้สูงอายุต้องการที่นั่ง,Senioren brauchen einen Sitzplatz.
+ถอนเงิน,Geld abheben,thon ngoen,Verb,"Finanzen,A2",5,ฉันถอนเงินที่ตู้เอทีเอ็ม,Ich hebe am Automaten Geld ab.
+ฝากเงิน,Geld einzahlen,fak ngoen,Verb,"Finanzen,A2",5,เธอฝากเงินทุกเดือน,Sie zahlt jeden Monat Geld ein.
+โอนเงิน,Geld überweisen,on ngoen,Verb,"Finanzen,A2",5,วันนี้ฉันโอนเงิน,Ich überweise das Geld heute noch.
+หนี้,Schuld,ni,Nomen,"Finanzen,A2",5,เขายังมีหนี้ที่ธนาคาร,Er hat noch Schulden bei der Bank.
+ดอกเบี้ย,Zinsen,dok bia,Nomen,"Finanzen,A2",5,ปีนี้ดอกเบี้ยสูงขึ้น,Die Zinsen sind dieses Jahr gestiegen.
+ประหยัด,sparen,prayat,Verb,"Finanzen,A2",5,ฉันพยายามประหยัดเงิน,"Ich versuche, Geld zu sparen."
+ฟุ่มเฟือย,verschwenderisch,fum fueai,Adjektiv,"Finanzen,A2",5,อย่าใช้เงินอย่างฟุ่มเฟือย,Sei nicht verschwenderisch mit dem Geld.
+รวย,reich,ruai,Adjektiv,"Finanzen,A2",5,ครอบครัวนี้รวย,Diese Familie ist reich.
+ค่าเช่า,Miete,kha chao,Nomen,"Finanzen,A2",5,ค่าเช่าในเมืองแพง,Die Miete in der Stadt ist teuer.
+ภาษี,Steuer,phasi,Nomen,"Finanzen,A2",5,ปีนี้ภาษีสูงขึ้น,Die Steuer ist dieses Jahr höher.
+หลังคา,Dach,langkha,Nomen,"Haus,A2",5,หลังคารั่ว,Das Dach ist undicht.
+บันไดเลื่อน,Rolltreppe,bandai luean,Nomen,"Orte,A2",5,ขึ้นบันไดเลื่อนไปชั้นบน,Nimm die Rolltreppe nach oben.
+ระเบียง,Balkon,rabieng,Nomen,"Haus,A2",5,ตอนเย็นฉันนั่งที่ระเบียง,Abends sitze ich auf dem Balkon.
+รั้ว,Zaun,rua,Nomen,"Haus,A2",5,บ้านมีรั้วสีขาว,Das Haus hat einen weißen Zaun.
+ประแจ,Schraubenschlüssel,prachae,Nomen,"Werkzeug,A2",5,สำหรับซ่อมฉันต้องใช้ประแจ,Für die Reparatur brauche ich einen Schraubenschlüssel.
+ค้อน,Hammer,khon,Nomen,"Werkzeug,A2",5,สำหรับซ่อมฉันต้องใช้ค้อน,Für die Reparatur brauche ich einen Hammer.
+ตะปู,Nagel Metall,tapu,Nomen,"Werkzeug,A2",5,สำหรับซ่อมฉันต้องใช้ตะปู,Für die Reparatur brauche ich einen Nagel.
+สกรู,Schraube,sakru,Nomen,"Werkzeug,A2",5,สำหรับซ่อมฉันต้องใช้สกรู,Für die Reparatur brauche ich eine Schraube.
+กาว,Kleber,kao,Nomen,"Werkzeug,A2",5,สำหรับซ่อมฉันต้องใช้กาว,Für die Reparatur brauche ich Kleber.
+เชือก,Seil,chueak,Nomen,"Werkzeug,A2",5,สำหรับซ่อมฉันต้องใช้เชือก,Für die Reparatur brauche ich ein Seil.
+สายไฟ,Kabel,sai fai,Nomen,"Technik,A2",5,สายไฟนี้ยาวเกินไป,Dieses Kabel ist zu lang.
+หลอดไฟ,Glühbirne,lot fai,Nomen,"Haus,A2",5,หลอดไฟเสียแล้ว,Die Glühbirne ist kaputt.
+สวิตช์,Schalter,sawit,Nomen,"Haus,A2",5,สวิตช์อยู่ข้างประตู,Der Schalter ist neben der Tür.
+เขียง,Schneidebrett,khiang,Nomen,"Haushalt,A2",5,ในครัวฉันใช้เขียง,In der Küche benutze ich ein Schneidebrett.
+ตู้แช่แข็ง,Gefrierschrank,tu chae khaeng,Nomen,"Haushalt,A2",5,เนื้ออยู่ในตู้แช่แข็ง,Das Fleisch liegt im Gefrierschrank.
+ผงซักฟอก,Waschmittel,phong sak fok,Nomen,"Haushalt,A2",5,ฉันซักผ้าด้วยผงซักฟอก,Ich wasche die Wäsche mit Waschmittel.
+น้ำยาล้างจาน,Spülmittel,nam ya lang jan,Nomen,"Haushalt,A2",5,ในครัวฉันใช้น้ำยาล้างจาน,In der Küche benutze ich Spülmittel.
+แปรง,Bürste,praeng,Nomen,"Haushalt,A2",5,ฉันใช้แปรงขัดพื้น,Ich schrubbe den Boden mit der Bürste.
+ถัง,Eimer/Fass,thang,Nomen,"Haushalt,A2",5,ช่วยหยิบถังน้ำมาหน่อย,Hol bitte einen Eimer mit Wasser.
+ผ้าเช็ดจาน,Geschirrtuch,pha chet jan,Nomen,"Haushalt,A2",5,ในครัวฉันใช้ผ้าเช็ดจาน,In der Küche benutze ich ein Geschirrtuch.
+ทางเท้า,Gehweg,thang thao,Nomen,"Verkehr,A2",5,กรุณาเดินบนทางเท้า,Bitte geh auf dem Gehweg.
+สะพานลอย,Fußgängerbrücke,saphan loi,Nomen,"Verkehr,A2",5,เราข้ามถนนทางสะพานลอย,Wir überqueren die Straße über die Fußgängerbrücke.
+วงเวียน,Kreisverkehr,wong wian,Nomen,"Verkehr,A2",5,ที่วงเวียนนี้รถติดเสมอ,An diesem Kreisverkehr ist immer viel Verkehr.
+ช้าลง,langsamer werden,cha long,Verb,"Verkehr,A2",5,ตอนขับรถต้องช้าลงให้ทัน,Beim Fahren muss man rechtzeitig langsamer werden.
+เร่ง,beschleunigen,reng,Verb,"Verkehr,A2",5,ตอนนี้ไม่ต้องเร่ง,Jetzt musst du nicht beschleunigen.
+เบรก,bremsen,brek,Verb,"Verkehr,A2",5,ช่วยเบรกก่อนถึงโค้ง,Brems bitte vor der Kurve.
+ที่นั่ง,Sitzplatz,thi nang,Nomen,"Verkehr,A2",5,ที่นั่งนี้ว่างไหม,Ist dieser Sitzplatz frei?
+คนขับ,Fahrer,khon khap,Nomen,"Verkehr,A2",5,คนขับพูดช้า ๆ,Der Fahrer spricht langsam.
+ใบขับขี่,Führerschein,bai khap khi,Nomen,"Verkehr,A2",5,กรุณาแสดงใบขับขี่,Bitte zeigen Sie den Führerschein.
+เติมน้ำมัน,tanken,toem nam man,Verb,"Verkehr,A2",5,ก่อนเดินทางไกลฉันเติมน้ำมัน,Ich tanke vor der langen Fahrt.
+ปั๊มน้ำมัน,Tankstelle,pam nam man,Nomen,"Verkehr,A2",5,ปั๊มน้ำมันที่ใกล้ที่สุดอยู่ห่างสองกิโลเมตร,Die nächste Tankstelle ist zwei Kilometer entfernt.
+ล้อ,Rad,lo,Nomen,"Verkehr,A2",5,ล้อรถแบน,Das Rad ist platt.
+ฟ้าร้อง,Donner,fa rong,Nomen,"Natur,A2",5,ตอนพายุมีฟ้าร้องดัง,Bei Gewitter hört man lauten Donner.
+ฟ้าแลบ,Blitz,fa laep,Nomen,"Natur,A2",5,ตอนกลางคืนเห็นฟ้าแลบบนฟ้า,Nachts sieht man oft Blitze am Himmel.
+น้ำท่วม,Überschwemmung,nam thuam,Nomen,"Natur,A2",5,หลังฝนตกหนักเกิดน้ำท่วม,Nach dem starken Regen gab es eine Überschwemmung.
+แผ่นดินไหว,Erdbeben,phaendin wai,Nomen,"Natur,A2",5,แผ่นดินไหวทำให้บ้านหลายหลังเสียหาย,Das Erdbeben hat viele Häuser beschädigt.
+ภัยแล้ง,Dürre,phai laeng,Nomen,"Natur,A2",5,ปีนี้ทางเหนือมีภัยแล้ง,Im Norden gibt es dieses Jahr Dürre.
+คลื่น,Welle,khluen,Nomen,"Natur,A2",5,วันนี้คลื่นสูง,Heute sind die Wellen hoch.
+กระแสลม,Luftströmung,krasae lom,Nomen,"Natur,A2",5,วันนี้มีกระแสลมแรง,Heute gibt es eine starke Luftströmung.
+รุ้ง,Regenbogen,rung,Nomen,"Natur,A2",5,หลังฝนตกเห็นรุ้ง,Nach dem Regen sieht man einen Regenbogen.
+ฤดู,Jahreszeit,rue du,Nomen,"Zeit,A2",5,ในไทยมีสามฤดู,In Thailand gibt es drei Jahreszeiten.
+ฤดูฝน,Regenzeit,rue du fon,Nomen,"Zeit,A2",5,ในฤดูฝนฝนตกเกือบทุกวัน,In der Regenzeit regnet es fast jeden Tag.
+ฤดูร้อน,heiße Jahreszeit,rue du ron,Nomen,"Zeit,A2",5,ในฤดูร้อนร้อนมาก,In der heißen Jahreszeit ist es sehr heiß.
+ฤดูหนาว,kühle Jahreszeit,rue du nao,Nomen,"Zeit,A2",5,ในฤดูหนาวฉันใส่เสื้อแจ็กเก็ต,In der kühlen Jahreszeit trage ich eine Jacke.
+พยากรณ์อากาศ,Wettervorhersage,phayakon akat,Nomen,"Natur,A2",5,ตอนเช้าฉันดูพยากรณ์อากาศเสมอ,Ich schaue morgens immer die Wettervorhersage.
+ชุ่มชื้น,humid,chum chuen,Adjektiv,"Wetter,A2",5,ในฤดูฝนอากาศชุ่มชื้น,In der Regenzeit ist die Luft feucht.
+แสงแดด,Sonnenlicht,saeng daet,Nomen,"Natur,A2",5,ต้นไม้ต้องการแสงแดด,Die Bäume brauchen Sonnenlicht.
+วิชา,Fach,wicha,Nomen,"Bildung,A2",5,วิชาที่ฉันชอบคือภาษาไทย,Mein Lieblingsfach ist Thai.
+ภาคเรียน,Semester,phak rian,Nomen,"Bildung,A2",5,ภาคเรียนนี้ฉันเรียนหนัก,In diesem Semester lerne ich viel.
+สมุด,Heft,samut,Nomen,"Bildung,A2",5,ฉันเขียนในสมุด,Ich schreibe ins Heft.
+ยางลบ,Radiergummi,yang lop,Nomen,"Bildung,A2",5,ฉันลืมยางลบ,Ich habe den Radiergummi vergessen.
+ไม้บรรทัด,Lineal,mai bantat,Nomen,"Bildung,A2",5,ช่วยส่งไม้บรรทัดให้หน่อย,Gib mir bitte das Lineal.
+ครูใหญ่,Schulleiter,khru yai,Nomen,"Bildung,A2",5,วันนี้ครูใหญ่คุยกับผู้ปกครอง,Der Schulleiter spricht heute mit den Eltern.
+นักวิจัย,Forscher,nak wijai,Nomen,"Bildung,A2",5,นักวิจัยทำงานในห้องทดลอง,Der Forscher arbeitet im Labor.
+ทุนการศึกษา,Stipendium,thun kansueksa,Nomen,"Bildung,A2",5,เธอได้ทุนการศึกษา,Sie hat ein Stipendium bekommen.
+สอบผ่าน,bestehen,sop phan,Verb,"Bildung,A2",5,ฉันอยากสอบผ่าน,Ich möchte die Prüfung bestehen.
+สอบตก,durchfallen,sop tok,Verb,"Bildung,A2",5,เขาไม่อยากสอบตก,Er möchte nicht durchfallen.
+ทบทวน,wiederholen,thopthuan,Verb,"Bildung,A2",5,ก่อนสอบฉันทบทวนบทเรียน,Vor der Prüfung wiederhole ich die Lektion.
+ฝึกฝน,üben,fuek fon,Verb,"Bildung,A2",5,ฉันฝึกฝนภาษาไทยทุกวัน,Ich übe jeden Tag Thai.
+จด,notieren,chot,Verb,"Bildung,A2",5,ฉันจดคำศัพท์ใหม่,Ich notiere neue Wörter.
+ทำบุญ,Verdienst machen,tham bun,Verb,"Kultur,A2",5,ที่วัดมีคนมาทำบุญเยอะ,"Im Tempel sieht man viele Menschen, die Verdienste machen."
+ไหว้,grüßen/verehren,wai,Verb,"Kultur,A2",5,ในไทยคนไหว้กันบ่อย,In Thailand grüßt man oft mit einem Wai.
+สวดมนต์,beten/chanten,suat mon,Verb,"Kultur,A2",5,ตอนเย็นที่วัดมีคนสวดมนต์,Am Abend hört man im Tempel Gebete.
+วันพระ,Buddhistischer Feiertag,wan phra,Nomen,"Kultur,A2",5,วันพระที่วัดมีคนเยอะ,An buddhistischen Feiertagen ist der Tempel voll.
+เจดีย์,Pagode,chedi,Nomen,"Kultur,A2",5,ที่วัดมีเจดีย์สูง,Im Tempel steht eine hohe Pagode.
+พระพุทธรูป,Buddhastatue,phra phuttharup,Nomen,"Kultur,A2",5,ในวัดมีพระพุทธรูปใหญ่,Im Tempel steht eine große Buddhastatue.
+นิทรรศการ,Ausstellung,nitthatsakan,Nomen,"Kultur,A2",5,สุดสัปดาห์เราไปดูนิทรรศการ,Am Wochenende besuchen wir eine Ausstellung.
+ศิลปะ,Kunst,sinlapa,Nomen,"Kultur,A2",5,ฉันชอบเรียนศิลปะ,Ich lerne gern Kunst.
+ภาพวาด,Gemälde,phap wat,Nomen,"Kultur,A2",5,ภาพวาดนี้สวยมาก,Dieses Gemälde ist sehr schön.
+ประวัติศาสตร์,Geschichte Historie,prawattisat,Nomen,"Kultur,A2",5,ฉันชอบอ่านประวัติศาสตร์,Ich lese gern Geschichte.
+สำเนียง,Akzent,samniang,Nomen,"Sprache,A2",5,เขามีสำเนียงชัด,Er hat einen klaren Akzent.
+คำศัพท์,Wortschatz,khamsap,Nomen,"Sprache,A2",5,ฉันทบทวนคำศัพท์ใหม่ทุกวัน,Ich wiederhole jeden Tag neuen Wortschatz.
+ไวยากรณ์,Grammatik,waiyakon,Nomen,"Sprache,A2",5,ไวยากรณ์ต้องใช้เวลาฝึก,Grammatik braucht Zeit und Übung.
+กฎหมาย,Gesetz,kotmai,Nomen,"Gesellschaft,A2",5,ทุกคนต้องเคารพกฎหมาย,Jeder muss das Gesetz respektieren.
