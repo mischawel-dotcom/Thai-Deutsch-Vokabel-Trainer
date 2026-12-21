@@ -66,10 +66,10 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ทำไม,warum,tham-mai,Fragewort,"Grundlagen,A1",1,ทำไมคุณมาสาย,Warum kommst du zu spät?
 ยังไง,wie (auf welche Weise),yang-ngai,Fragewort,"Grundlagen,A1",1,จะไปยังไง,Wie soll ich hingehen?
 เท่าไหร่,wie viel / wie teuer,thao-rai,Fragewort,"Grundlagen,A1",1,ของนี้เท่าไหร่,Wie viel kostet das?
-ครับ,"(höflich, männlich)",khrap,Partikel,"Grundlagen,A1",1,ครับ,"(höflich, männlich)"
-ค่ะ,"(höflich, weiblich)",kha,Partikel,"Grundlagen,A1",1,ค่ะ,"(höflich, weiblich)"
-นะ,bitte/okay? (weich),na,Partikel,"Grundlagen,A1",1,นะ,bitte/okay? (weich)
-ไหม,Fragepartikel,mai,Partikel,"Grundlagen,A1",1,ไหม,Fragepartikel
+ครับ,"(höflich, männlich)",khrap,Partikel,"Grundlagen,A1",1,สวัสดีครับ,Hallo.
+ค่ะ,"(höflich, weiblich)",kha,Partikel,"Grundlagen,A1",1,สวัสดีค่ะ,Hallo.
+นะ,bitte/okay? (weich),na,Partikel,"Grundlagen,A1",1,ไปนะ,Geh bitte.
+ไหม,Fragepartikel,mai,Partikel,"Grundlagen,A1",1,สบายดีไหม,Geht es dir gut?
 แล้ว,schon/bereits,laeo,Partikel,"Grundlagen,A1",1,ฉันทำเสร็จแล้ว,Ich bin schon fertig.
 ยัง,noch,yang,Partikel,"Grundlagen,A1",1,เขายังไม่มาถึง,Er ist immer noch nicht da.
 กำลัง,gerade (Progressiv),kamlang,Partikel,"Grundlagen,A1",1,ฉันกำลังเรียนภาษาไทย,Ich lerne gerade Thailändisch.
@@ -166,8 +166,8 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 พ่อ,Vater,pho,Nomen,"Familie,A1",1,พ่อของฉันชื่อสมชาย,Mein Vater heißt Somchai.
 แม่,Mutter,mae,Nomen,"Familie,A1",1,แม่ของฉันใจดี,Meine Mutter ist nett.
 พ่อแม่,Eltern,pho mae,Nomen,"Familie,A1",1,พ่อแม่ของฉันอยู่ที่นี่,Meine Eltern sind hier.
-พี่,ältere Bezugsperson / ältere*r (Anrede),phi,Anrede,"Familie,A1",1,พี่ครับ ร้านกาแฟอยู่ที่ไหน,"Entschuldigung, wo ist das Café?"
-น้อง,jüngere Bezugsperson / jüngere*r (Anrede),nong,Anrede,"Familie,A1",1,น้องครับ ช่วยหน่อย,"Hey, kannst du bitte helfen?"
+พี่,älterer Bruder / ältere Schwester / Anrede,phi,Anrede,"Familie,A1",1,พี่ครับ ร้านกาแฟอยู่ที่ไหน,"Entschuldigung, wo ist das Café?"
+น้อง,jüngerer Bruder / jüngere Schwester / Anrede,nong,Anrede,"Familie,A1",1,น้องครับ ช่วยหน่อย,"Hey, kannst du bitte helfen?"
 พี่ชาย,älterer Bruder,phi chai,Nomen,"Familie,A1",1,พี่ชายของฉันทำงาน,Mein älterer Bruder arbeitet.
 พี่สาว,ältere Schwester,phi sao,Nomen,"Familie,A1",1,พี่สาวของฉันสวย,Meine ältere Schwester ist schön.
 น้องชาย,jüngerer Bruder,nong chai,Nomen,"Familie,A1",1,น้องชายของฉันกินข้าว,Mein jüngerer Bruder isst Reis.
@@ -198,7 +198,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ขวด,Flasche,khuat,Nomen,"Essen,Trinken,A1",1,ช่วยวางขวดไว้บนโต๊ะหน่อย,Stell die Flasche bitte auf den Tisch.
 แก้ว,Glas / Becher,kaeo,Nomen,"Essen,Trinken,A1",1,ฉันขอแก้วน้ำ,Ich möchte ein Glas Wasser.
 ขา,Bein,kha,Nomen,"Körper,A1",1,ขาของฉันเจ็บ,Mein Bein tut weh.
-ผัด,gebraten / pfannenrühren,phat,Verb,"Essen,Verben,A1",1,ฉันผัดผัก,Ich brate Gemüse an.
+ผัด,braten / pfannenrühren,phat,Verb,"Essen,Verben,A1",1,ฉันผัดผัก,Ich brate Gemüse an.
 ขอบคุณ,Danke,khop khun,Interjektion,"Höflichkeit,A1",2,ขอบคุณครับ,Danke.
 ขอบคุณมาก,vielen Dank,khop khun mak,Interjektion,"Höflichkeit,A1",2,ขอบคุณมากครับ,Vielen Dank.
 ขอโทษ,Entschuldigung,kho thot,Interjektion,"Höflichkeit,A1",2,ขอโทษครับ,Entschuldigung.
@@ -291,7 +291,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 เท้า,Fuß,thao,Nomen,"Körper,A1",2,เท้าของฉันเจ็บ,Mein Fuß tut weh.
 ปวด,Schmerzen haben (dumpf/innerlich),puat,Verb,"Gesundheit,A1",2,ฉันปวดหัว,Ich habe Kopfschmerzen.
 ประตู,Tür,pra-tuu,Nomen,"Zuhause,A1",2,ประตูเปิด,Die Tür ist offen.
-เตียง,Bett,tiang,Nomen,"Zuhause,A1",2,ฉันนอนในเตียง,Ich schlafe im Bett.
+เตียง,Bett,tiang,Nomen,"Zuhause,A1",2,ฉันนอนบนเตียง,Ich schlafe im Bett.
 ไฟ,Licht,fai,Nomen,"Zuhause,A1",2,กรุณาเปิดไฟ,Bitte mach das Licht an.
 โทรศัพท์,Telefon,tho-ra-sap,Nomen,"Telefon,A1",2,โทรศัพท์ของฉันหาย,Mein Telefon ist weg.
 ซูเปอร์มาร์เก็ต,Supermarkt,su-poe-ma-get,Nomen,"Einkaufen,Orte,A1",2,ซูเปอร์มาร์เก็ตอยู่ใกล้บ้าน,Der Supermarkt ist in der Nähe des Hauses.
@@ -320,14 +320,14 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 สีเขียว,grün,si khiao,Adjektiv,"Farben,A1",2,ต้นไม้สีเขียว,Der Baum ist grün.
 สีดำ,schwarz,si dam,Adjektiv,"Farben,A1",2,รถสีดำ,Das Auto ist schwarz.
 สีขาว,weiß,si khao,Adjektiv,"Farben,A1",2,รองเท้าสีขาว,Weiße Schuhe.
-สีน้ำเงิน,dunkelblau,si nam ngoen,Adjektiv,"Farben,A1",2,กระเป๋าสีน้ำเงิน,Die Tasche ist dunkelblau.
+สีน้ำเงิน,blau,si nam ngoen,Adjektiv,"Farben,A1",2,กระเป๋าสีน้ำเงิน,Die Tasche ist blau.
 สี,Farbe,sii,Nomen,"Grundlagen,A1",2,ฉันชอบสีแดง,Ich mag rot.
-แดง,rot,daeng,Adjektiv,"Grundlagen,A1",2,มันแดง,Es ist rot.
-เขียว,grün,khiao,Adjektiv,"Grundlagen,A1",2,มันเขียว,Es ist grün.
-เหลือง,gelb,lueang,Adjektiv,"Grundlagen,A1",2,มันเหลือง,Es ist gelb.
-น้ำเงิน,blau,naam-ngoen,Adjektiv,"Grundlagen,A1",2,มันน้ำเงิน,Es ist blau.
-ดำ,schwarz,dam,Adjektiv,"Grundlagen,A1",2,มันดำ,Es ist schwarz.
-ขาว,weiß,khao,Adjektiv,"Grundlagen,A1",2,มันขาว,Es ist weiß.
+แดง,rot,daeng,Adjektiv,"Grundlagen,A1",2,อันนี้สีแดง,Es ist rot.
+เขียว,grün,khiao,Adjektiv,"Grundlagen,A1",2,อันนี้สีเขียว,Es ist grün.
+เหลือง,gelb,lueang,Adjektiv,"Grundlagen,A1",2,อันนี้สีเหลือง,Es ist gelb.
+น้ำเงิน,blau,naam-ngoen,Adjektiv,"Grundlagen,A1",2,อันนี้สีน้ำเงิน,Es ist blau.
+ดำ,schwarz,dam,Adjektiv,"Grundlagen,A1",2,อันนี้สีดำ,Es ist schwarz.
+ขาว,weiß,khao,Adjektiv,"Grundlagen,A1",2,อันนี้สีขาว,Es ist weiß.
 หยุด,anhalten / stoppen,yut,Verb,"Transport,Verben,A1",2,รถหยุดแล้ว,Das Fahrzeug hat angehalten.
 ลอง,anprobieren / versuchen,long,Verb,"Einkaufen,Verben,A1",2,ฉันลองเสื้อ,Ich probiere das Shirt an.
 เลือก,auswählen,lueak,Verb,"Einkaufen,Verben,A1",2,ฉันเลือกอันนี้,Ich wähle dieses hier.
@@ -382,10 +382,10 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 มืด,dunkel,muet,Adjektiv,"Eigenschaften,A1",2,ห้องนี้มืดเกินไป,Dieses Zimmer ist zu dunkel.
 บางครั้ง,manchmal,baang-khrang,Adverb,"Grundlagen,A1",2,บางครั้งฉันทำอาหาร,Manchmal koche ich.
 เสมอ,immer,sa-moe,Adverb,"Grundlagen,A1",2,ฉันตื่นเช้าเสมอ,Ich wache immer früh auf.
-สับปะรด,Ananas,sapparot,Nomen,"Essen,A1",2,สับปะรดเขียว,Die Ananas ist grün.
-มะเขือเทศ,Tomate,makhuea thet,Nomen,"Essen,A1",2,มะเขือเทศแดง,Die Tomate ist rot.
-แตงกวา,Gurke,taeng kwa,Nomen,"Essen,A1",2,แตงกวาสด,Die Gurke ist frisch.
-มันฝรั่ง,Kartoffel,man farang,Nomen,"Essen,A1",2,มันฝรั่งขาว,Die Kartoffel ist weiß.
+สับปะรด,Ananas,sapparot,Nomen,"Essen,A1",2,สับปะรดนี้สีเขียว,Die Ananas ist grün.
+มะเขือเทศ,Tomate,makhuea thet,Nomen,"Essen,A1",2,มะเขือเทศนี้สีแดง,Die Tomate ist rot.
+แตงกวา,Gurke,taeng kwa,Nomen,"Essen,A1",2,แตงกวานี้สด,Die Gurke ist frisch.
+มันฝรั่ง,Kartoffel,man farang,Nomen,"Essen,A1",2,มันฝรั่งนี้สีขาว,Die Kartoffel ist weiß.
 ข้าวผัด,Gebratener Reis,khao phat,Nomen,"Essen,A1",2,ข้าวผัดอร่อย,Gebratener Reis ist lecker.
 ผัดไทย,Pad Thai,phat thai,Nomen,"Essen,A1",2,วันนี้ตอนเที่ยงเรากินผัดไทย,Heute essen wir zum Mittag Pad Thai.
 ต้มยำ,Tom Yum Suppe,tom yam,Nomen,"Essen,A1",2,ต้มยำเผ็ดเกินไปสำหรับฉัน,Tom Yum ist für mich zu scharf.
@@ -395,7 +395,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 อากาศ,Wetter,akat,Nomen,"Natur,A1",2,วันนี้อากาศดี,Das Wetter ist heute schön.
 เมฆ,Wolke,mek,Nomen,"Natur,A1",2,ท้องฟ้ามีเมฆมาก,Der Himmel ist voll von Wolken.
 พายุ,Sturm,phayu,Nomen,"Natur,A1",2,คืนนี้น่าจะมีพายุ,Heute Nacht kommt wahrscheinlich ein Sturm.
-ฟ้า,Himmel,fa,Nomen,"Natur,A1",2,วันนี้ฟ้าใส่มาก,Der Himmel ist heute sehr klar.
+ฟ้า,Himmel,fa,Nomen,"Natur,A1",2,วันนี้ฟ้าใสมาก,Der Himmel ist heute sehr klar.
 แดด,Sonne,daet,Nomen,"Natur,A1",2,แดดวันนี้แรงมาก,Die Sonne scheint heute sehr stark.
 หนาว,kalt,nao,Adjektiv,"Wetter,A1",2,ฤดูหนาวหนาวมาก,Im Winter ist es sehr kalt.
 อุ่น,warm,un,Adjektiv,"Wetter,A1",2,ชาอุ่นๆ,Warmer Tee.
@@ -492,7 +492,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 นิดหน่อย,ein bisschen,nit noi,Adverb,"Grundwortschatz,A1",3,ฉันพูดภาษาไทยได้นิดหน่อย,Ich spreche ein bisschen Thai.
 สำหรับ,für,samrap,Präposition,"Grundwortschatz,A1",3,ขอบคุณมากสำหรับความช่วยเหลือ,Vielen Dank für Ihre Hilfe.
 ความ,Nominalpräfix (Abstraktbildung),khwam,Präfix,"Grundwortschatz,A1",3,ความฝันของฉันคือการเดินทางรอบโลก,Mein Traum ist eine Weltreise.
-นี้,"dieser/diese/dieses (nah, unhöflich-neutral)",nii,Demonstrativpronomen,"Grundwortschatz,A1",3,เมืองนี้มีสะพาน,Diese Stadt hat eine Brücke.
+นี้,dieser/diese/dieses,nii,Demonstrativpronomen,"Grundwortschatz,A1",3,เมืองนี้มีสะพาน,Diese Stadt hat eine Brücke.
 นี่,hier/dies hier,nii,Adverb,"Grundwortschatz,A1",3,ลุงกับป้าอยู่ที่นี่,Onkel und Tante sind hier.
 พก,mitnehmen / bei sich tragen,phok,Verb,"Grundwortschatz,A1",3,ฉันพกร่ม,Ich habe einen Regenschirm dabei.
 ต้อง,müssen,tong,Modalverb,"Grundwortschatz,A1",3,ฉันต้องไปธนาคาร,Ich muss zur Bank.
@@ -564,7 +564,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 น้ำผึ้ง,Honig,nam phueng,Nomen,"Essen,A2",3,ฉันดื่มชากับน้ำผึ้งนิดหน่อย,Ich trinke Tee mit etwas Honig.
 น้ำมัน,Öl,nam man,Nomen,"Essen,A2",3,ตอนทอดฉันใช้น้ำมันน้อย,Zum Braten nehme ich nur wenig Öl.
 น้ำส้ม,Orangensaft,nam som,Nomen,"Essen,A2",3,ตอนเช้าฉันดื่มน้ำส้มหนึ่งแก้ว,Morgens trinke ich ein Glas Orangensaft.
-น้ำแข็ง,Eiswürfel,nam khaeng,Nomen,"Essen,A2",3,ช่วยใส่น้ำแข็งสามก้อนในแก้ว,Bitte gib drei Eiswürfel ins Glas.
+น้ำแข็ง,Eis,nam khaeng,Nomen,"Essen,A2",3,ช่วยใส่น้ำแข็งสามก้อนในแก้ว,Bitte gib drei Eiswürfel ins Glas.
 บะหมี่,Nudeln,ba mi,Nomen,"Essen,A2",3,ตอนเย็นฉันทำบะหมี่บ่อย,Abends koche ich oft Nudeln.
 บัญชี,Konto,banchi,Nomen,"Arbeit,A2",3,ฉันมีบัญชีที่ธนาคารนี้,Ich habe ein Konto bei dieser Bank.
 ประชุม,Besprechung,prachum,Nomen,"Arbeit,A2",3,เก้าโมงเรามีประชุม,Um neun Uhr haben wir eine Besprechung.
@@ -649,7 +649,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 โซฟา,Sofa,sofa,Nomen,"Haushalt,A2",4,ในห้องนั่งเล่นมีโซฟานุ่ม,Im Wohnzimmer steht ein bequemes Sofa.
 โต๊ะ,Tisch,to,Nomen,"Haushalt,A2",4,หนังสืออยู่บนโต๊ะ,Das Buch liegt auf dem Tisch.
 โยเกิร์ต,Joghurt,yokoet,Nomen,"Essen,A2",4,ตอนบ่ายฉันกินโยเกิร์ตกับผลไม้บ่อย,Nachmittags esse ich oft Joghurt mit Obst.
-ใบกำกับภาษี,Rechnung,bai kamkap phasi,Nomen,"Arbeit,A2",4,ใบกำกับภาษีจะส่งวันนี้,Die Rechnung wird heute noch geschickt.
+ใบกำกับภาษี,Steuerrechnung,bai kamkap phasi,Nomen,"Arbeit,A2",4,ใบกำกับภาษีจะส่งวันนี้,Die Steuerrechnung wird heute noch geschickt.
 ใบเสร็จ,Quittung,baiset,Nomen,"Arbeit,A2",4,ขอใบเสร็จได้ไหม,Kann ich bitte die Quittung bekommen?
 ไกด์,Reiseführer,gai,Nomen,"Reisen,A2",4,ไกด์ของเราพูดเยอรมันเก่งมาก,Unser Reiseführer spricht sehr gut Deutsch.
 ไข้,Fieber,khai,Nomen,"Gesundheit,A2",4,ฉันมีไข้,Ich habe Fieber.
@@ -723,9 +723,9 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 นัดหมาย,Termin,nat-maai,Nomen,"Grundlagen,A2",4,ฉันมีนัดหมายวันพรุ่งนี้,Ich habe morgen einen Termin.
 ข่าว,Nachrichten,khao,Nomen,"Medien,A2",4,ทุกเย็นฉันดูข่าว,Ich schaue jeden Abend die Nachrichten.
 ภาษาเยอรมัน,Deutsch (Sprache),phaa-saa-yoe-ra-man,Nomen,"Bildung,A2",4,ฉันรักภาษาเยอรมัน,Ich liebe Deutsch.
-น้ำตาล,braun,naam-taan,Adjektiv,"Grundlagen,A2",4,มันน้ำตาล,Es ist braun.
-ชมพู,rosa,chom-phuu,Adjektiv,"Grundlagen,A2",4,มันชมพู,Es ist rosa.
-เทา,grau,thao,Adjektiv,"Grundlagen,A2",4,มันเทา,Es ist grau.
+น้ำตาล,braun,naam-taan,Adjektiv,"Grundlagen,A2",4,เสื้อตัวนี้สีน้ำตาล,Dieses Shirt ist braun.
+ชมพู,rosa,chom-phuu,Adjektiv,"Grundlagen,A2",4,อันนี้สีชมพู,Es ist rosa.
+เทา,grau,thao,Adjektiv,"Grundlagen,A2",4,อันนี้สีเทา,Es ist grau.
 เลี้ยวซ้าย,links abbiegen,liao sai,Verb,"Verkehr,A2",4,ที่สี่แยกหน้าเลี้ยวซ้าย,An der nächsten Kreuzung bieg links ab.
 เลี้ยวขวา,rechts abbiegen,liao khwa,Verb,"Verkehr,A2",4,หลังตลาดเลี้ยวขวา,Nach dem Markt bieg rechts ab.
 เริ่มต้น,anfangen,roem-ton,Verb,"Grundlagen,A2",4,ฉันเริ่มต้น,Ich fange an.
@@ -748,18 +748,18 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ชำระเงิน,eine Zahlung leisten / begleichen,cham-ra-ngoen,Verb,"Einkaufen,A2",4,ฉันชำระเงิน,Ich bezahle.
 ขึ้นรถ,einsteigen,khuen-rot,Verb,"Reisen,A2",4,ฉันขึ้นรถ,Ich steige ein.
 ลงรถ,aussteigen,long-rot,Verb,"Reisen,A2",4,ฉันลงรถ,Ich steige aus.
-เปลี่ยน,wechseln,plian,Verb,"Grundlagen,A2",4,ฉันเปลี่ยน,Ich wechsle.
-ย้าย,umziehen/versetzen,yaai,Verb,"Grundlagen,A2",4,ฉันย้าย,Ich ziehe um/versetze.
+เปลี่ยน,wechseln,plian,Verb,"Grundlagen,A2",4,ฉันเปลี่ยนเสื้อ,Ich wechsle das Shirt.
+ย้าย,umziehen/versetzen,yaai,Verb,"Grundlagen,A2",4,ฉันย้ายบ้าน,Ich ziehe um.
 เริ่มเรียน,anfangen zu lernen,roem-rian,Verb,"Bildung,A2",4,ฉันเริ่มเรียน,Ich fange an zu lernen.
 หยุดพัก,Pause machen,yut-phak,Verb,"Arbeit,A2",4,ฉันหยุดพัก,Ich mache Pause.
 พร้อม,bereit,phrom,Adjektiv,"Grundlagen,A2",4,มันพร้อม,Es ist bereit.
 จริง,echt/wirklich,jing,Adjektiv,"Grundlagen,A2",4,มันจริง,Es ist echt/wirklich.
-เร็วๆนี้,bald,reo-reo-nii,Adverb,"Grundlagen,A2",4,เร็วๆนี้,bald
-ช้าๆ,langsam (bitte),chaa-chaa,Adverb,"Grundlagen,A2",4,ช้าๆ,langsam (bitte)
+เร็วๆนี้,bald,reo-reo-nii,Adverb,"Grundlagen,A2",4,เร็วๆ นี้ฉันจะไปไทย,Bald fahre ich nach Thailand.
+ช้าๆ,langsam (bitte),chaa-chaa,Adverb,"Grundlagen,A2",4,พูดช้าๆ,Sprich bitte langsam.
 โต๊ะทำงาน,Schreibtisch,to-tham-ngaan,Nomen,"Arbeit,A2",4,โต๊ะทำงานของฉันสะอาด,Mein Schreibtisch ist sauber.
 คีย์บอร์ด,Tastatur,khii-bot,Nomen,"Arbeit,A2",4,ฉันพิมพ์ด้วยคีย์บอร์ด,Ich tippe mit der Tastatur.
 เมาส์,Maus (PC),mao,Nomen,"Arbeit,A2",4,เมาส์ไม่ทำงาน,Die Maus funktioniert nicht.
-หน้าจอ,Bildschirm,na jo,Nomen,"Technik,A2",4,หน้าจอมืดเกินไป,Der Bildschirm ist zu dunkel eingestellt.
+หน้าจอ,Bildschirm,na jo,Nomen,"Technik,A2",4,หน้าจอมืดเกินไป,Der Bildschirm ist zu dunkel.
 เครื่องพิมพ์,Drucker,khrueang-phim,Nomen,"Arbeit,A2",4,เครื่องพิมพ์เสีย,Der Drucker ist kaputt.
 ปลั๊กไฟ,Steckdose,plak fai,Nomen,"Haus,A2",4,ปลั๊กไฟอยู่หลังตู้,Die Steckdose ist hinter dem Schrank.
 สายชาร์จ,Ladekabel,sai chat,Nomen,"Technik,A2",4,สายชาร์จของฉันหายไปไหน,Wo ist mein Ladekabel geblieben?
@@ -772,10 +772,10 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ห้องสมุด,Bibliothek,hong samut,Nomen,"Bildung,A2",4,ในห้องสมุดเงียบ,In der Bibliothek ist es ruhig.
 สระว่ายน้ำ,Schwimmbad/Pool,sa-waai-nam,Nomen,"Freizeit,A2",4,สระว่ายน้ำเปิดวันจันทร์,Das Schwimmbad ist montags geöffnet.
 ส้มตำ,Papayasalat,som-tam,Nomen,"Essen,A2",4,ส้มตำเผ็ด,Der Papayasalat ist scharf.
-พริก,Chili,phrik,Nomen,"Essen,A2",4,พริกแดง,Die Chili ist rot.
+พริก,Chili,phrik,Nomen,"Essen,A2",4,พริกนี้สีแดง,Die Chili ist rot.
 กระเทียม,Knoblauch,kra-thiam,Nomen,"Essen,A2",4,ฉันใส่กระเทียมในซุป,Ich gebe Knoblauch in die Suppe.
-หัวหอม,Zwiebel,hua-hom,Nomen,"Essen,A2",4,หัวหอมอ่อน,Die Zwiebel ist zart.
-ข้าวโพด,Mais,khao-phot,Nomen,"Essen,A2",4,ข้าวโพดนุ่ม,Mais ist zart.
+หัวหอม,Zwiebel,hua-hom,Nomen,"Essen,A2",4,หัวหอมนี้ยังอ่อน,Diese Zwiebel ist noch jung.
+ข้าวโพด,Mais,khao-phot,Nomen,"Essen,A2",4,ข้าวโพดนุ่ม,Der Mais ist weich.
 เสื้อกันฝน,Regenjacke,suea-kan-fon,Nomen,"Kleidung,A2",4,เสื้อกันฝนสีเขียว,Die Regenjacke ist grün.
 กาต้มน้ำ,Wasserkocher,ka tom nam,Nomen,"Haushalt,A2",4,กาต้มน้ำร้อนแล้ว,Der Wasserkocher ist schon heiß.
 ผ้าปูที่นอน,Bettlaken,pha pu thi non,Nomen,"Haushalt,A2",4,ฉันซักผ้าปูที่นอนทุกสัปดาห์,Ich wasche das Bettlaken jede Woche.
@@ -831,7 +831,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ยินดีต้อนรับ,willkommen,yin di ton rap,Interjektion,"Soziales,A2",5,ยินดีต้อนรับสู่บ้านของเรา,Willkommen in unserem Zuhause.
 สุภาพ,höflich,suphap,Adjektiv,"Soziales,A2",5,เธอพูดอย่างสุภาพมาก,Sie spricht sehr höflich.
 ใจดี,nett,jai di,Adjektiv,"Soziales,A2",5,ครูคนนี้ใจดีมาก,Diese Lehrerin ist sehr nett.
-ใจร้าย,gemein,jai rai,Adjektiv,"Soziales,A2",5,อย่าใจร้ายกับน้อง,Sei nicht gemein zum Jüngeren.
+ใจร้าย,gemein,jai rai,Adjektiv,"Soziales,A2",5,อย่าใจร้ายกับน้อง,Sei nicht gemein zu dem Jüngeren.
 ขี้อาย,schüchtern,khi ai,Adjektiv,"Soziales,A2",5,เขาขี้อายนิดหน่อย,Er ist etwas schüchtern.
 มั่นใจ,selbstsicher,manchai,Adjektiv,"Soziales,A2",5,เธอดูมั่นใจเวลาพูด,Sie wirkt beim Sprechen selbstsicher.
 ซื่อสัตย์,ehrlich,suesat,Adjektiv,"Soziales,A2",5,ฉันชอบคนที่ซื่อสัตย์,Ich mag ehrliche Menschen.
@@ -840,9 +840,9 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ครึ่ง,Hälfte,khrueng,Nomen,"Zeit,A2",5,แบ่งเค้กให้ฉันครึ่งหนึ่ง,Gib mir die Hälfte des Kuchens.
 นก,Vogel,nok,Nomen,"Tiere,A2",5,นกร้องเพลง,Der Vogel singt.
 วัว,Kuh,wua,Nomen,"Tiere,A2",5,วัวกินหญ้า,Die Kuh isst Gras.
-ดีใจ,froh,dii-jai,Adjektiv,"Grundlagen,A2",5,มันดีใจ,Es ist froh.
-เสียใจ,traurig,sia-jai,Adjektiv,"Grundlagen,A2",5,มันเสียใจ,Es ist traurig.
-กังวล,besorgt,kang-won,Adjektiv,"Grundlagen,A2",5,มันกังวล,Es ist besorgt.
+ดีใจ,froh,dii-jai,Adjektiv,"Grundlagen,A2",5,ฉันดีใจมาก,Ich bin sehr froh.
+เสียใจ,traurig,sia-jai,Adjektiv,"Grundlagen,A2",5,เธอเสียใจมาก,Sie ist sehr traurig.
+กังวล,besorgt,kang-won,Adjektiv,"Grundlagen,A2",5,แม่กังวลเรื่องนี้,Mama ist deswegen besorgt.
 ขอหน่อย,bitte (kurz),kho-noi,Phrase,"Grundlagen,A2",5,ขอหน่อย,bitte (kurz)
 ไปทางไหน,wo geht's lang?,pai-thaang-nai,Phrase,"Reisen,A2",5,ไปทางไหน,wo geht's lang?
 ฉันเข้าใจแล้ว,ich habe verstanden,chan-khao-jai-laeo,Phrase,"Grundlagen,A2",5,ฉันเข้าใจแล้ว,ich habe verstanden
@@ -866,11 +866,11 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 หนึ่งร้อย,hundert,nueng-roi,Zahl,"Grundlagen,A2",5,หนึ่งร้อย,hundert
 สองร้อย,zweihundert,song-roi,Zahl,"Grundlagen,A2",5,สองร้อย,zweihundert
 พันหนึ่ง,eintausendeins,phan-nueng,Zahl,"Grundlagen,A2",5,พันหนึ่ง,eintausendeins
-เหนือ,Norden,nuea,Nomen,"Reisen,A2",5,ไปเหนือกันได้ไหม,Können wir in den Norden gehen?
-ใต้,Süden,tai,Nomen,"Reisen,A2",5,ใต้ร้อน,Der Süden ist heiß.
-ตะวันออก,Osten,ta-wan-ok,Nomen,"Reisen,A2",5,ตะวันออกไกล,Der Osten ist weit weg.
-ตะวันตก,Westen,ta-wan-tok,Nomen,"Reisen,A2",5,ตะวันตกสวย,Der Westen ist schön.
-ข้างหน้า,vorne,khaang-naa,Nomen,"Reisen,A2",5,มีรถข้างหน้า,Es gibt ein Auto vorne.
+เหนือ,Norden,nuea,Nomen,"Reisen,A2",5,ไปภาคเหนือกันได้ไหม,Können wir in den Norden fahren?
+ใต้,Süden,tai,Nomen,"Reisen,A2",5,ภาคใต้ร้อน,Der Süden ist heiß.
+ตะวันออก,Osten,ta-wan-ok,Nomen,"Reisen,A2",5,ทางตะวันออกไกล,Der Osten ist weit weg.
+ตะวันตก,Westen,ta-wan-tok,Nomen,"Reisen,A2",5,ทางตะวันตกสวย,Der Westen ist schön.
+ข้างหน้า,vorne,khaang-naa,Nomen,"Reisen,A2",5,มีรถข้างหน้า,Vorne ist ein Auto.
 ข้างหลัง,hinten,khaang-lang,Nomen,"Reisen,A2",5,นั่งข้างหลัง,Hinten sitzen.
 ลมแรง,starker Wind,lom-raeng,Phrase,"Wetter,A2",5,ลมแรง,starker Wind
 ข้าวสวย,Reis (gekocht),khao-suay,Nomen,"Essen,A2",5,ข้าวสวยอร่อย,Der Reis ist lecker.
@@ -917,7 +917,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ละคร,Drama/Serie,lakhon,Nomen,"Medien,A2",5,ทุกเย็นเธอดูละคร,Sie sieht jeden Abend eine Serie.
 รูปภาพ,Bild,rupphap,Nomen,"Medien,A2",5,รูปภาพนี้สวยมาก,Dieses Bild ist sehr schön.
 หูฟัง,Kopfhörer,hu fang,Nomen,"Technik,A2",5,ใส่หูฟังแล้วฉันเรียนได้ดีขึ้น,Mit Kopfhörern kann ich besser lernen.
-ลำโพง,Lautsprecher,lamphong,Nomen,"Technik,A2",5,ลำโพงดังเกินไป,Der Lautsprecher ist zu laut eingestellt.
+ลำโพง,Lautsprecher,lamphong,Nomen,"Technik,A2",5,ลำโพงดังเกินไป,Der Lautsprecher ist zu laut.
 ปุ่ม,Knopf/Taste,pum,Nomen,"Technik,A2",5,กดปุ่มที่ถูกหน่อย,Drück bitte die richtige Taste.
 คลิก,klicken,khlik,Verb,"Technik,A2",5,ช่วยคลิกลิงก์นี้,Klick bitte auf diesen Link.
 บันทึก,speichern/aufzeichnen,banthuek,Verb,"Technik,A2",5,อย่าลืมบันทึกไฟล์,"Vergiss nicht, die Datei zu speichern."
@@ -938,7 +938,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 อ่านหนังสือพิมพ์,Zeitung lesen,an nangsue phim,Verb,"Freizeit,A2",5,ตอนเช้าคุณปู่อ่านหนังสือพิมพ์,Mein Opa liest morgens die Zeitung.
 ฟังเพลง,Musik hören,fang phleng,Verb,"Freizeit,A2",5,ตอนทำงานฉันชอบฟังเพลง,Beim Arbeiten höre ich gerne Musik.
 เต้นรำ,tanzen,ten ram,Verb,"Freizeit,A2",5,ในงานปาร์ตี้ทุกคนเต้นรำด้วยกัน,Auf der Party tanzen alle zusammen.
-ทำสวน,gärtnern,tham suan,Verb,"Freizeit,A2",5,วันอาทิตย์แม่ทำสวนในบ้าน,Am Sonntag gärtnert meine Mutter im Hof.
+ทำสวน,gärtnern,tham suan,Verb,"Freizeit,A2",5,วันอาทิตย์แม่ทำสวนหลังบ้าน,Am Sonntag gärtnert meine Mutter hinter dem Haus.
 สะสม,sammeln,sasom,Verb,"Freizeit,A2",5,เขาสะสมเหรียญเก่า,Er sammelt alte Münzen.
 เกม,Spiel,kem,Nomen,"Freizeit,A2",5,สุดสัปดาห์เด็ก ๆ เล่นเกม,Am Wochenende spielen die Kinder ein Spiel.
 ของเล่น,Spielzeug,khong len,Nomen,"Freizeit,A2",5,เด็กเก็บของเล่นหลังเล่น,Das Kind räumt das Spielzeug nach dem Spielen weg.
@@ -1022,7 +1022,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ทางเท้า,Gehweg,thang thao,Nomen,"Verkehr,A2",5,กรุณาเดินบนทางเท้า,Bitte geh auf dem Gehweg.
 สะพานลอย,Fußgängerbrücke,saphan loi,Nomen,"Verkehr,A2",5,เราข้ามถนนทางสะพานลอย,Wir überqueren die Straße über die Fußgängerbrücke.
 วงเวียน,Kreisverkehr,wong wian,Nomen,"Verkehr,A2",5,ที่วงเวียนนี้รถติดเสมอ,An diesem Kreisverkehr ist immer viel Verkehr.
-ช้าลง,langsamer werden,cha long,Verb,"Verkehr,A2",5,ตอนขับรถต้องช้าลงให้ทัน,Beim Fahren muss man rechtzeitig langsamer werden.
+ช้าลง,langsamer werden,cha long,Verb,"Verkehr,A2",5,ตอนขับรถต้องช้าลง,Beim Fahren muss man langsamer werden.
 เร่ง,beschleunigen,reng,Verb,"Verkehr,A2",5,ตอนนี้ไม่ต้องเร่ง,Jetzt musst du nicht beschleunigen.
 เบรก,bremsen,brek,Verb,"Verkehr,A2",5,ช่วยเบรกก่อนถึงโค้ง,Brems bitte vor der Kurve.
 ที่นั่ง,Sitzplatz,thi nang,Nomen,"Verkehr,A2",5,ที่นั่งนี้ว่างไหม,Ist dieser Sitzplatz frei?
@@ -1059,7 +1059,7 @@ thai,german,transliteration,pos,tags,lesson,exampleThai,exampleGerman
 ทบทวน,wiederholen,thopthuan,Verb,"Bildung,A2",5,ก่อนสอบฉันทบทวนบทเรียน,Vor der Prüfung wiederhole ich die Lektion.
 ฝึกฝน,üben,fuek fon,Verb,"Bildung,A2",5,ฉันฝึกฝนภาษาไทยทุกวัน,Ich übe jeden Tag Thai.
 จด,notieren,chot,Verb,"Bildung,A2",5,ฉันจดคำศัพท์ใหม่,Ich notiere neue Wörter.
-ทำบุญ,Verdienst machen,tham bun,Verb,"Kultur,A2",5,ที่วัดมีคนมาทำบุญเยอะ,"Im Tempel sieht man viele Menschen, die Verdienste machen."
+ทำบุญ,Verdienst erwerben / gute Taten tun,tham bun,Verb,"Kultur,A2",5,ที่วัดมีคนมาทำบุญเยอะ,Im Tempel erwerben viele Menschen Verdienst.
 ไหว้,grüßen/verehren,wai,Verb,"Kultur,A2",5,ในไทยคนไหว้กันบ่อย,In Thailand grüßt man oft mit einem Wai.
 สวดมนต์,beten / rezitieren,suat mon,Verb,"Kultur,A2",5,ตอนเย็นที่วัดมีคนสวดมนต์,Am Abend hört man im Tempel Gebete.
 วันพระ,Buddhistischer Feiertag,wan phra,Nomen,"Kultur,A2",5,วันพระที่วัดมีคนเยอะ,An buddhistischen Feiertagen ist der Tempel voll.
