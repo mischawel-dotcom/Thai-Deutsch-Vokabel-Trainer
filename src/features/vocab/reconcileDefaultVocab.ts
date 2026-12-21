@@ -1,5 +1,10 @@
 import { db, type SrsProgress, type VocabEntry } from "../../db/db";
 
+/** Frühere Thai-Schreibweisen, damit der Lernstand beim Korrigieren erhalten bleibt. */
+const PREVIOUS_THAI: Record<string, string[]> = {
+  อินเทอร์เน็ต: ["อินเทอร์เณ็ต"],
+};
+
 function progressScore(row: SrsProgress | undefined, viewed: boolean | undefined): number {
   if (!row) return viewed ? 1 : 0;
   return (
@@ -12,6 +17,7 @@ function progressScore(row: SrsProgress | undefined, viewed: boolean | undefined
 
 /**
  * Findet Standardkarten über das Thai-Wort, auch wenn sich die Lautschrift geändert hat.
+ * Frühere Schreibweisen bleiben über PREVIOUS_THAI mit der korrigierten Karte verbunden.
  * Sonst legt der Abgleich über Thai+Lautschrift eine zweite Karte an und die alte bleibt liegen.
  * Bei Dubletten bleibt die Karte mit dem Lernfortschritt erhalten.
  */
@@ -31,7 +37,11 @@ export async function reconcileDefaultVocab(defaults: VocabEntry[]): Promise<num
   let updated = 0;
 
   for (const defaultsEntry of defaults) {
-    const matches = byThai.get(defaultsEntry.thai.trim()) ?? [];
+    const thaiKey = defaultsEntry.thai.trim();
+    const matches = [
+      ...(byThai.get(thaiKey) ?? []),
+      ...(PREVIOUS_THAI[thaiKey] ?? []).flatMap((previous) => byThai.get(previous) ?? []),
+    ];
     if (matches.length === 0) continue;
 
     const ranked = [...matches].sort((a, b) => {

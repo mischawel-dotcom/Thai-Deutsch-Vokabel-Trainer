@@ -79,4 +79,46 @@ describe("reconcileDefaultVocab", () => {
     expect(await db.progress.get(oldId)).toMatchObject({ dueTestPassed: true, repetitions: 5 });
     expect(await db.progress.get(newId)).toBeUndefined();
   });
+
+  it("übernimmt die korrigierte Thai-Schreibweise und behält den Lernstand", async () => {
+    const id = await db.vocab.add(
+      card({
+        thai: "อินเทอร์เณ็ต",
+        german: "Internet",
+        transliteration: "in-thoe-noet",
+        viewed: true,
+        lesson: 4,
+      })
+    );
+    await db.progress.put({
+      entryId: id,
+      ease: 2.5,
+      intervalDays: 6,
+      repetitions: 4,
+      dueAt: 1,
+      dueTestPassed: true,
+      updatedAt: 1,
+    });
+
+    await reconcileDefaultVocab([
+      card({
+        thai: "อินเทอร์เน็ต",
+        german: "Internet",
+        transliteration: "in-thoe-noet",
+        lesson: 4,
+        exampleThai: "อินเทอร์เน็ตเร็วมาก",
+        exampleGerman: "Das Internet ist schnell.",
+      }),
+    ]);
+
+    const rows = await db.vocab.toArray();
+    expect(rows).toHaveLength(1);
+    expect(rows[0]).toMatchObject({
+      id,
+      thai: "อินเทอร์เน็ต",
+      exampleThai: "อินเทอร์เน็ตเร็วมาก",
+      viewed: true,
+    });
+    expect(await db.progress.get(id)).toMatchObject({ dueTestPassed: true, repetitions: 4 });
+  });
 });
