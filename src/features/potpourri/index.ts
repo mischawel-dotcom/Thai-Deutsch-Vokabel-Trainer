@@ -1,4 +1,4 @@
-export { PotpourriStartDialog } from "./PotpourriStartDialog";
+export { ALL_POTPOURRI_LIMIT, PotpourriStartDialog } from "./PotpourriStartDialog";
 export { PotpourriSessionView } from "./PotpourriSessionView";
 export { loadPotpourriCards } from "./loadPotpourriCards";
 export type { PotpourriPoolMode } from "./loadPotpourriCards";

@@ -111,7 +111,7 @@ export function RecentLearnedQuickStartDialog({
               aria-label="Anzahl der zuletzt gelernten Karten"
             />
             <div className="flex flex-wrap gap-2">
-              {[5, 10, 15, 20].map((preset) => (
+              {[5, 10, 20, 50, 100].map((preset) => (
                 <Button
                   key={preset}
                   type="button"

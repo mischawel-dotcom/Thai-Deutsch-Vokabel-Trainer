@@ -8,6 +8,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { LessonFilterChips } from "./LessonFilterChips";
 
 const ALL_VOCAB_MIX_LIMIT = "all";
 
@@ -18,6 +19,9 @@ type VocabMixQuickStartDialogProps = {
   onDirectionChange: (direction: LearnDirection) => void;
   showTransliteration: boolean;
   onShowTransliterationChange: (checked: boolean) => void;
+  lessonOptions: Array<{ lesson: number; count: number }>;
+  selectedLessons: number[];
+  onSelectedLessonsChange: (lessons: number[]) => void;
   limit: string;
   onLimitChange: (value: string) => void;
   onStart: () => void;
@@ -30,6 +34,9 @@ export function VocabMixQuickStartDialog({
   onDirectionChange,
   showTransliteration,
   onShowTransliterationChange,
+  lessonOptions,
+  selectedLessons,
+  onSelectedLessonsChange,
   limit,
   onLimitChange,
   onStart,
@@ -94,6 +101,12 @@ export function VocabMixQuickStartDialog({
             Lautschrift anzeigen
           </label>
 
+          <LessonFilterChips
+            lessonOptions={lessonOptions}
+            selectedLessons={selectedLessons}
+            onSelectedLessonsChange={onSelectedLessonsChange}
+          />
+
           <div className="space-y-2">
             <label className="text-sm font-medium" htmlFor="vocabMixLimit">
               Anzahl Karten
@@ -111,7 +124,7 @@ export function VocabMixQuickStartDialog({
               aria-label="Anzahl der Karten für Vokabel Mix"
             />
             <div className="flex flex-wrap gap-2">
-              {[5, 10, 15, 20].map((preset) => (
+              {[5, 10, 20, 50, 100].map((preset) => (
                 <Button
                   key={preset}
                   type="button"
@@ -138,7 +151,7 @@ export function VocabMixQuickStartDialog({
           </div>
 
           <p className="text-xs text-muted-foreground">
-            Zufallsauswahl aus allen gelernten Karten. Falsche Antworten erhöhen den Fehlerzähler
+            Zufallsauswahl aus den gelernten Karten der gewählten Lektionen. Falsche Antworten erhöhen den Fehlerzähler
             (wie bei anderen Vokabeltests). <strong>1× richtig</strong> pro Karte.
           </p>
         </div>

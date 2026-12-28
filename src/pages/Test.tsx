@@ -1,8 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { db } from "../db/db";
-import type { SentenceEntry, VocabEntry } from "../db/db";
+import type { SentenceEntry } from "../db/db";
 import {
-  ensureProgressForEntries,
   ensureProgressForNumberEntries,
   isVocabTestPassed,
 } from "../db/srs";
@@ -12,11 +11,9 @@ import { useKeyboardNavigation } from "../hooks/useKeyboardNavigation";
 import { useSessionState } from "../hooks/useSessionState";
 import { useCardGrading } from "../hooks/useCardGrading";
 import { useSessionNavigation } from "../hooks/useSessionNavigation";
-import { useSessionStart } from "../hooks/useSessionStart";
-import { useSessionStartWithFilters } from "../hooks/useSessionStartWithFilters";
 import { useQuickStartLearned } from "../hooks/useQuickStartLearned";
+import { countLearnedVocabByLesson } from "../hooks/quickStartShared";
 import { useNumberQuickStart } from "../hooks/useNumberQuickStart";
-import { useStartLessonFromDialog } from "../hooks/useStartLessonFromDialog";
 import { usePersistedSession } from "../hooks/usePersistedSession";
 import { serializeTestSession } from "../lib/testSessionCodec";
 import { MAX_GENERATED_NUMBER } from "../lib/number-generator";
@@ -53,18 +50,17 @@ import {
   VocabMixQuickStartDialog,
 } from "../features/test/components/VocabMixQuickStartDialog";
 import {
+  ALL_POTPOURRI_LIMIT,
   loadPotpourriCards,
   PotpourriSessionView,
   PotpourriStartDialog,
 } from "../features/potpourri";
 import type { PotpourriCard, PotpourriPoolMode } from "../features/potpourri";
 import { NumberQuickStartDialog } from "../features/test/components/NumberQuickStartDialog";
-import { LessonTestDialog } from "../features/test/components/LessonTestDialog";
 import { SessionActionConfirmDialog } from "../features/test/components/SessionActionConfirmDialog";
 import { ensureDefaultSentencesSeeded } from "../features/sentences/defaults";
 import { buildSentenceSegments } from "../features/sentences/transliteration";
 import { applyCefrFirstFilter } from "../features/vocab/cefrFirst";
-import { isVocabExcludedFromPractice } from "../features/vocab/practiceExclusions";
 import {
   Dialog,
   DialogContent,
@@ -78,8 +74,8 @@ export default function Test() {
   const [allVocab, setAllVocab] = useState<TestCard[]>([]);
   const [allNumbers, setAllNumbers] = useState<TestCard[]>([]);
   const [allSentences, setAllSentences] = useState<TestCard[]>([]);
-  const [lessonMetadata, setLessonMetadata] = useState<{lesson: number, count: number}[]>([]);
-  const [lessonCache, setLessonCache] = useState<Map<number, TestCard[]>>(new Map());
+  /** count = gelernte Karten je Lektion (für Lektionsauswahl in Kritische Karten / Vokabel Mix) */
+  const [learnedLessonOptions, setLearnedLessonOptions] = useState<{ lesson: number; count: number }[]>([]);
   const [testEntryView, setTestEntryView] = useState<"hub" | "vocab">("hub");
   const [sentenceModeDialogOpen, setSentenceModeDialogOpen] = useState<boolean>(false);
   const [sessionMode, setSessionMode] = useState<
@@ -87,9 +83,6 @@ export default function Test() {
   >(null);
   const [status, setStatus] = useState<string>("");
   const [error, setError] = useState<string>("");
-  const [showAdvancedFilters, setShowAdvancedFilters] = useState<boolean>(false);
-  /** Tag-Chips für erweiterte Filter: aus kompletter DB (ohne CEFR-first A2-Ausblendung), damit z.B. A2 sichtbar bleibt. */
-  const [vocabTagIndex, setVocabTagIndex] = useState<Array<{ tag: string; count: number }>>([]);
 
   // Richtung (während Session gesperrt)
   const [direction, setDirection] = useState<LearnDirection>(() => {
@@ -103,15 +96,6 @@ export default function Test() {
     localStorage.setItem("learnDirection", next);
   }, []);
 
-  // Tag-Auswahl (OR-Logik)
-  const [selectedTags, setSelectedTags] = useState<string[]>([]);
-
-  // Lektion-Auswahl
-  const [selectedLesson, setSelectedLesson] = useState<number | undefined>(undefined);
-  // Nur gelernte Karten
-  const [onlyViewed, setOnlyViewed] = useState<boolean>(false);
-  // Nur fällige Karten (SRS dueAt <= now)
-  const [onlyDue, setOnlyDue] = useState<boolean>(false);
   // Lautschrift unter Thai ein-/ausblenden
   const [showTransliteration, setShowTransliteration] = useState<boolean>(() => {
     const saved = localStorage.getItem("showTransliterationInTest");
@@ -124,20 +108,16 @@ export default function Test() {
     return false;
   });
 
-  // Dialog für Lektion-Auswahl
-  const [dialogOpen, setDialogOpen] = useState<boolean>(false);
-  const [selectedDialogLesson, setSelectedDialogLesson] = useState<number | null>(null);
-  const [cardLimit, setCardLimit] = useState<string>("");
-  const [includeLearnedInDialog, setIncludeLearnedInDialog] = useState<boolean>(false);
-  const [cardLimitAdvanced, setCardLimitAdvanced] = useState<string>("");
   const [quickStartLimit, setQuickStartLimit] = useState<string>("");
   const [quickStartDialogOpen, setQuickStartDialogOpen] = useState<boolean>(false);
   const [recentLearnedDialogOpen, setRecentLearnedDialogOpen] = useState<boolean>(false);
   const [recentLearnedLimit, setRecentLearnedLimit] = useState<string>("10");
   const [oftenWrongDialogOpen, setOftenWrongDialogOpen] = useState<boolean>(false);
   const [oftenWrongLimit, setOftenWrongLimit] = useState<string>("10");
+  const [oftenWrongLessons, setOftenWrongLessons] = useState<number[]>([]);
   const [vocabMixDialogOpen, setVocabMixDialogOpen] = useState<boolean>(false);
   const [vocabMixLimit, setVocabMixLimit] = useState<string>("10");
+  const [vocabMixLessons, setVocabMixLessons] = useState<number[]>([]);
   const [potpourriDialogOpen, setPotpourriDialogOpen] = useState<boolean>(false);
   const [potpourriLimit, setPotpourriLimit] = useState<string>("");
   const [potpourriPoolMode, setPotpourriPoolMode] = useState<PotpourriPoolMode>("recent");
@@ -196,7 +176,6 @@ export default function Test() {
   const [confirmAction, setConfirmAction] = useState<ConfirmAction | null>(null);
 
   const flipButtonRef = useRef<HTMLButtonElement | null>(null);
-  const lastFocusedElement = useRef<HTMLElement | null>(null);
   const {
     hydrated: testSessionHydrated,
     savePersistedSession: saveTestSession,
@@ -240,7 +219,7 @@ export default function Test() {
         flipped,
         roundIndex,
         direction,
-        onlyDue,
+        onlyDue: false,
         streaks,
         doneIds,
       });
@@ -248,7 +227,7 @@ export default function Test() {
     } else {
       clearTestSession();
     }
-  }, [testSessionHydrated, sessionActive, queue, currentId, flipped, streaks, doneIds, currentRound, roundIndex, direction, onlyDue, saveTestSession, clearTestSession]);
+  }, [testSessionHydrated, sessionActive, queue, currentId, flipped, streaks, doneIds, currentRound, roundIndex, direction, saveTestSession, clearTestSession]);
 
   useEffect(() => {
     localStorage.setItem("showTransliterationInTest", showTransliteration ? "true" : "false");
@@ -274,25 +253,6 @@ export default function Test() {
 
 
   // ===== Derived data =====
-  // Tag-Index (bevorzugt vocabTagIndex = alle übungsrelevanten Karten; Fallback: gefiltertes allVocab)
-  const allTags = useMemo(() => {
-    if (vocabTagIndex.length > 0) return vocabTagIndex;
-    const map = new Map<string, number>();
-    for (const v of allVocab) {
-      for (const t of v.tags ?? []) {
-        const key = t.trim();
-        if (!key) continue;
-        map.set(key, (map.get(key) ?? 0) + 1);
-      }
-    }
-    return Array.from(map.entries())
-      .sort((a, b) => a[0].localeCompare(b[0], "de"))
-      .map(([tag, count]) => ({ tag, count }));
-  }, [vocabTagIndex, allVocab]);
-
-  // Lektionen-Index (aus Metadaten, nicht aus allVocab)
-  const allLessons = lessonMetadata;
-
   const current = useMemo(() => {
     if (!currentId) return null;
     if (sessionMode === "numbers") {
@@ -301,18 +261,8 @@ export default function Test() {
     if (sessionMode === "sentences_regular" || sessionMode === "sentences_important") {
       return allSentences.find((v) => v.id === currentId) ?? null;
     }
-    // Suche erst in allVocab, dann im Cache
-    let found = allVocab.find((v) => v.id === currentId);
-    if (found) return found;
-    
-    // Durchsuche Cache
-    for (const cachedVocab of lessonCache.values()) {
-      found = cachedVocab.find((v) => v.id === currentId);
-      if (found) return found;
-    }
-    
-    return null;
-  }, [allVocab, allNumbers, allSentences, lessonCache, currentId, sessionMode]);
+    return allVocab.find((v) => v.id === currentId) ?? null;
+  }, [allVocab, allNumbers, allSentences, currentId, sessionMode]);
 
   const cardDirection: LearnDirection =
     dueBothDirections && sessionActive ? promptDirection : direction;
@@ -391,74 +341,6 @@ export default function Test() {
   const completedCount = useMemo(() => doneIds.size, [doneIds]);
 
   // ===== Data loading =====
-  function updateVocabTagIndexFromEntries(raw: VocabEntry[]): void {
-    const map = new Map<string, number>();
-    for (const entry of raw) {
-      if (isVocabExcludedFromPractice(entry)) continue;
-      for (const t of entry.tags ?? []) {
-        const key = t.trim();
-        if (!key) continue;
-        map.set(key, (map.get(key) ?? 0) + 1);
-      }
-    }
-    const sorted = Array.from(map.entries())
-      .sort((a, b) => a[0].localeCompare(b[0], "de"))
-      .map(([tag, count]) => ({ tag, count }));
-    setVocabTagIndex(sorted);
-  }
-
-  async function refreshVocabTagIndex(): Promise<void> {
-    try {
-      const raw = await db.vocab.toArray();
-      updateVocabTagIndexFromEntries(raw);
-    } catch (e) {
-      console.error(e);
-    }
-  }
-
-  async function loadAllVocab(silent: boolean = false): Promise<VocabEntry[]> {
-    setError("");
-    if (!silent) {
-      setStatus("Lade alle Vokabeln …");
-    }
-    try {
-      const rawVocab = await db.vocab.toArray();
-      updateVocabTagIndexFromEntries(rawVocab);
-      const { entries: cefrFilteredEntries, activeGate } = applyCefrFirstFilter(rawVocab);
-      const vocab = cefrFilteredEntries
-        .map((entry) => ({
-          ...entry,
-          sourceType: "vocab" as const,
-        }));
-      const ids = vocab
-        .map((v) => v.id)
-        .filter((id): id is number => typeof id === "number");
-      await ensureProgressForEntries(ids);
-
-      setAllVocab(vocab);
-
-      if (!silent) {
-        if (!vocab.length) {
-          setStatus("Keine Einträge vorhanden.");
-        } else {
-          const gateHint =
-            activeGate === "A1"
-              ? " (CEFR-first aktiv: A2 wird ausgeblendet, bis A1 gelernt ist)"
-              : "";
-          setStatus(`Geladen: ${vocab.length} Einträge${gateHint}`);
-        }
-      }
-      return vocab;
-    } catch (e: any) {
-      console.error(e);
-      setError(e?.message ?? String(e));
-      if (!silent) {
-        setStatus("");
-      }
-      return [];
-    }
-  }
-
   async function loadAllNumbers(silent: boolean = false) {
     setError("");
     if (!silent) {
@@ -579,72 +461,35 @@ export default function Test() {
     };
   }
 
-  async function loadLessonMetadata() {
-    setError("");
-    setStatus("Lade Lektionen …");
+  async function loadLearnedLessonOptions() {
     try {
-      const lessons = await db.vocab.orderBy("lesson").uniqueKeys();
-
-      const metadata = await Promise.all(
-        lessons.map(async (lesson) => ({
-          lesson: lesson as number,
-          count: await db.vocab.where("lesson").equals(lesson).count(),
-        }))
-      );
-
-      setLessonMetadata(metadata.sort((a, b) => a.lesson - b.lesson));
-      setStatus("");
-      return metadata;
+      setLearnedLessonOptions(countLearnedVocabByLesson(await db.vocab.toArray()));
     } catch (e: any) {
       console.error(e);
       setError(e?.message ?? String(e));
-      setStatus("");
     }
   }
 
-  async function loadLesson(lessonNumber: number): Promise<TestCard[]> {
-    // Prüfe Cache
-    if (lessonCache.has(lessonNumber)) {
-      return lessonCache.get(lessonNumber)!;
-    }
-    
-    setStatus(`Lade Lektion ${lessonNumber} …`);
-    
-    const vocab = (await db.vocab
-      .where("lesson")
-      .equals(lessonNumber)
-      .toArray()).map((entry) => ({ ...entry, sourceType: "vocab" as const }));
-    const ids = vocab
-      .map((v) => v.id)
-      .filter((id): id is number => typeof id === "number");
-    await ensureProgressForEntries(ids);
-    
-    // Cache aktualisieren
-    setLessonCache(prev => new Map(prev).set(lessonNumber, vocab));
-    
-    setStatus(`Lektion ${lessonNumber} geladen: ${vocab.length} Karten`);
-    return vocab;
+  async function openOftenWrongDialog() {
+    await loadLearnedLessonOptions();
+    setOftenWrongDialogOpen(true);
+  }
+
+  async function openVocabMixDialog(preselectedLessons?: number[]) {
+    await loadLearnedLessonOptions();
+    if (preselectedLessons) setVocabMixLessons(preselectedLessons);
+    setVocabMixDialogOpen(true);
   }
 
   useEffect(() => {
-    // Lade nur Metadaten beim Start (Lazy Loading)
-    loadLessonMetadata().then(() => {
-      // Check if user came from Home with a lesson selected
-      const selectedLesson = localStorage.getItem("selectedLessonForTest");
-      if (selectedLesson) {
-        const lesson = parseInt(selectedLesson, 10);
-        if (!isNaN(lesson) && [1, 2, 3, 4, 5].includes(lesson)) {
-          setSelectedLesson(lesson);
-          setSessionMode("vocab");
-          setSessionRequiredStreak(5);
-          setDueBothDirections(false);
-          setTimeout(() => {
-            startSessionWithFiltersHook(lesson, false);
-          }, 0);
-          localStorage.removeItem("selectedLessonForTest");
-        }
-      }
-    });
+    // Von Home: komplett gelernte Lektion öffnet Vokabel Mix mit dieser Lektion
+    const selectedLesson = localStorage.getItem("selectedLessonForTest");
+    if (!selectedLesson) return;
+    localStorage.removeItem("selectedLessonForTest");
+    const lesson = parseInt(selectedLesson, 10);
+    if (isNaN(lesson) || lesson <= 0) return;
+    setTestEntryView("vocab");
+    void openVocabMixDialog([lesson]);
   }, []);
 
   useEffect(() => {
@@ -653,14 +498,6 @@ export default function Test() {
     setNumberQuickStartDialogOpen(true);
     localStorage.removeItem("openNumberQuickStartDialog");
   }, []);
-
-  // Beim Öffnen der erweiterten Filter: Tag-Index aus DB (inkl. A2), ggf. allVocab nachladen
-  useEffect(() => {
-    if (!showAdvancedFilters) return;
-    void refreshVocabTagIndex();
-    if (allVocab.length > 0) return;
-    void loadAllVocab(true);
-  }, [showAdvancedFilters, allVocab.length]);
 
   // Focus Management: Fokussiere Flip-Button wenn Session startet oder neue Karte kommt
   useEffect(() => {
@@ -672,17 +509,6 @@ export default function Test() {
     }
   }, [sessionActive, currentId, flipped]);
 
-  // Focus Management: Restore focus when dialog closes
-  useEffect(() => {
-    if (!dialogOpen && lastFocusedElement.current) {
-      // Restore focus nach Dialog-Close
-      setTimeout(() => {
-        lastFocusedElement.current?.focus();
-        lastFocusedElement.current = null;
-      }, 100);
-    }
-  }, [dialogOpen]);
-
   // Session Navigation Hook (muss vor gradeAnswer Hook kommen)
   const { goNext, requeueCurrentToEnd } = useSessionNavigation({
     dispatchSession,
@@ -691,30 +517,6 @@ export default function Test() {
     currentRound,
     currentId,
     queue,
-  });
-
-  // Session Start Hook
-  const { startSession: startSessionHook } = useSessionStart({
-    dispatchSession,
-    allVocab,
-    loadAllVocab,
-    buildSessionIds,
-    cardLimitAdvanced,
-    selectedTags,
-    selectedLesson,
-    onlyViewed,
-    onlyDue,
-    setStatus,
-  });
-
-  const { startSessionWithFilters: startSessionWithFiltersHook } = useSessionStartWithFilters({
-    dispatchSession,
-    allVocab,
-    loadAllVocab,
-    loadLesson,
-    setSelectedLesson,
-    setOnlyViewed,
-    setStatus,
   });
 
   const { quickStartLearned: quickStartLearnedHook } = useQuickStartLearned({
@@ -729,16 +531,6 @@ export default function Test() {
     loadAllNumbers,
     setStatus,
     setDialogOpen: setNumberQuickStartDialogOpen,
-  });
-
-  const { startLessonFromDialog: startLessonFromDialogHook } = useStartLessonFromDialog({
-    selectedDialogLesson,
-    cardLimit,
-      includeLearnedCards: includeLearnedInDialog,
-    loadLesson,
-    dispatchSession,
-    setStatus,
-    setDialogOpen,
   });
 
   // gradeAnswer Hook
@@ -787,60 +579,6 @@ export default function Test() {
   });
 
   // ===== Helpers =====
-  // Helper: Build session IDs
-  function buildSessionIds(source: VocabEntry[] = allVocab): number[] {
-    const ids: number[] = [];
-    for (const v of source) {
-      if (!v.id) continue;
-      if (!matchesLessonFilter(v)) continue;
-      if (!matchesTagFilter(v)) continue;
-      if (!matchesViewedFilter(v)) continue;
-      ids.push(v.id);
-    }
-    return ids;
-  }
-
-  // startSessionWithFilters ist jetzt im useSessionStartWithFilters Hook
-  // quickStartLearned ist jetzt im useQuickStartLearned Hook
-  // startLessonFromDialog ist jetzt im useStartLessonFromDialog Hook
-
-  // Quick-Start: Specific lesson, learned cards only
-  function openLessonDialog(lesson: number) {
-    // Speichere aktuell fokussiertes Element
-    lastFocusedElement.current = document.activeElement as HTMLElement;
-    setSelectedDialogLesson(lesson);
-    setCardLimit(""); // Leer lassen, damit nichts markiert ist
-    setDialogOpen(true);
-  }
-
-  function toggleTag(tag: string) {
-    setSelectedTags((prev) => (prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]));
-  }
-
-  function matchesLessonFilter(v: VocabEntry): boolean {
-    if (selectedLesson === undefined) return true;
-    return v.lesson === selectedLesson;
-  }
-
-  function matchesTagFilter(v: VocabEntry): boolean {
-    if (selectedTags.length === 0) return true;
-    const tags = (v.tags ?? []).map((t) => t.trim()).filter(Boolean);
-    return selectedTags.some((t) => tags.includes(t));
-  }
-
-  function matchesViewedFilter(v: VocabEntry): boolean {
-    // Option 1: Nur gelernte Karten
-    if (onlyViewed) {
-      return v.viewed === true;
-    }
-    // Option 2 (Standard): keine Einschränkung über viewed
-    return true;
-  }
-
-  function clearSelectedTags() {
-    setSelectedTags([]);
-  }
-
   function startQuickStartSession() {
     setSessionMode("vocab");
     setSessionRequiredStreak(5);
@@ -882,6 +620,7 @@ export default function Test() {
     if (oftenWrongLimit === ALL_OFTEN_WRONG_LIMIT) {
       void quickStartLearnedHook({
         oftenWrong: true,
+        lessons: oftenWrongLessons,
       });
     } else {
       const parsedLimit = oftenWrongLimit.trim() ? Number.parseInt(oftenWrongLimit, 10) : NaN;
@@ -889,6 +628,7 @@ export default function Test() {
         Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
       void quickStartLearnedHook({
         oftenWrong: true,
+        lessons: oftenWrongLessons,
         limit: wrongLimit,
       });
     }
@@ -902,6 +642,7 @@ export default function Test() {
     if (vocabMixLimit === ALL_VOCAB_MIX_LIMIT) {
       void quickStartLearnedHook({
         randomLearned: true,
+        lessons: vocabMixLessons,
       });
     } else {
       const parsedLimit = vocabMixLimit.trim() ? Number.parseInt(vocabMixLimit, 10) : NaN;
@@ -909,6 +650,7 @@ export default function Test() {
         Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
       void quickStartLearnedHook({
         randomLearned: true,
+        lessons: vocabMixLessons,
         limit: mixLimit,
       });
     }
@@ -917,7 +659,12 @@ export default function Test() {
 
   async function startPotpourriSession() {
     const parsedLimit = potpourriLimit.trim() ? Number.parseInt(potpourriLimit, 10) : NaN;
-    const limit = Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 20;
+    const limit =
+      potpourriLimit === ALL_POTPOURRI_LIMIT
+        ? Number.POSITIVE_INFINITY
+        : Number.isFinite(parsedLimit) && parsedLimit > 0
+          ? parsedLimit
+          : 20;
     const result = await loadPotpourriCards(limit, potpourriPoolMode);
     if (!result.ok) {
       setStatus(result.message);
@@ -1105,9 +852,6 @@ export default function Test() {
     return { ok: true };
   }
 
-  const selectedCardsCount = useMemo(() => {
-    return buildSessionIds().length;
-  }, [allVocab, selectedLesson, selectedTags, onlyViewed]);
   const sentenceDialogMaxCount = useMemo(() => {
     const selectedOptions = sentenceLessonOptions.filter(
       (option) => option.enabled && sentenceSelectedLessons[option.lesson]
@@ -1162,11 +906,6 @@ export default function Test() {
           },
         });
         setDueDirProgress(new Map());
-      } else {
-        setSessionMode("vocab");
-        setSessionRequiredStreak(5);
-        setDueBothDirections(false);
-        startSessionHook();
       }
       setStatus("Session neu gestartet");
       setConfirmAction(null);
@@ -1188,8 +927,6 @@ export default function Test() {
       return;
     }
   }
-
-  // startSession ist jetzt im useSessionStart Hook
 
   const finished = sessionActive && currentId == null;
   const isSentenceSession =
@@ -1319,7 +1056,7 @@ export default function Test() {
               🕐 Zuletzt gelernt testen
             </Button>
             <Button
-              onClick={() => setOftenWrongDialogOpen(true)}
+              onClick={() => void openOftenWrongDialog()}
               size="lg"
               className="w-full h-12 text-base font-semibold bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800"
               title="Gelernte Karten mit den meisten Fehlern zuerst"
@@ -1328,7 +1065,7 @@ export default function Test() {
               ⚡ Kritische Karten
             </Button>
             <Button
-              onClick={() => setVocabMixDialogOpen(true)}
+              onClick={() => void openVocabMixDialog()}
               size="lg"
               className="w-full h-12 text-base font-semibold bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800"
               title="Zufällige gelernte Karten umdrehen und bewerten"
@@ -1345,248 +1082,6 @@ export default function Test() {
             >
               🔀 Vokabel-Potpourri
             </Button>
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-5">
-              {allLessons.length > 0 ? (
-                allLessons.map(({ lesson, count }) => (
-                  <Button
-                    key={lesson}
-                    onClick={() => openLessonDialog(lesson)}
-                    variant="secondary"
-                    className="h-10 text-sm font-medium"
-                    title={`Lektion ${lesson} testen (${count} Karten)`}
-                    aria-label={`Lektion ${lesson} starten, ${count} Karten verfügbar`}
-                  >
-                    L{lesson} <span className="text-xs opacity-75">({count})</span>
-                  </Button>
-                ))
-              ) : null}
-            </div>
-          </div>
-        </Card>
-      ) : null}
-
-      {/* Filter / Controls */}
-      {!sessionActive && testEntryView === "vocab" && showAdvancedFilters ? (
-        <Card className="p-4" id="advanced-filters" role="region" aria-label="Erweiterte Filter-Optionen">
-          <div className="space-y-3">
-            <div className="flex flex-wrap items-center gap-3">
-              <label className="inline-flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 accent-primary"
-                  checked={onlyViewed}
-                  onChange={(e) => setOnlyViewed(e.target.checked)}
-                  aria-label="Nur bereits gelernte Karten anzeigen"
-                />
-                nur gelernte Karten
-              </label>
-              <label className="inline-flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 accent-primary"
-                  checked={onlyDue}
-                  onChange={(e) => setOnlyDue(e.target.checked)}
-                  aria-label="Nur fällige Karten anzeigen"
-                />
-                nur fällige Karten
-              </label>
-              <label className="inline-flex items-center gap-2 text-sm">
-                <input
-                  type="checkbox"
-                  className="h-4 w-4 accent-primary"
-                  checked={showTransliteration}
-                  onChange={(e) => setShowTransliteration(e.target.checked)}
-                  aria-label="Lautschrift unter Thai anzeigen"
-                />
-                Lautschrift anzeigen
-              </label>
-              <p className="w-full text-xs text-muted-foreground">
-                Hinweis: "nur fällige Karten" nutzt SRS-Fälligkeit (dueAt kleiner/gleich jetzt). Ohne diesen Filter testest du alle Karten der aktuellen Auswahl.
-              </p>
-
-              {/* Richtung */}
-              <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Lernrichtung wählen">
-                <span className="text-sm text-muted-foreground">Richtung:</span>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={direction === "TH_DE" ? "default" : "secondary"}
-                  className={`min-h-[44px] transition-all ${
-                    direction === "TH_DE"
-                      ? "shadow-sm ring-2 ring-primary/30"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
-                  }`}
-                  onClick={() => handleTestDirectionChange("TH_DE")}
-                  title="Thai → Deutsch"
-                  aria-pressed={direction === "TH_DE"}
-                  aria-label="Richtung: Thai nach Deutsch"
-                >
-                  Thai → Deutsch
-                </Button>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={direction === "DE_TH" ? "default" : "secondary"}
-                  className={`min-h-[44px] transition-all ${
-                    direction === "DE_TH"
-                      ? "shadow-sm ring-2 ring-primary/30"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
-                  }`}
-                  onClick={() => handleTestDirectionChange("DE_TH")}
-                  title="Deutsch → Thai"
-                  aria-pressed={direction === "DE_TH"}
-                  aria-label="Richtung: Deutsch nach Thai"
-                >
-                  Deutsch → Thai
-                </Button>
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-sm text-muted-foreground">Lektionen auswählen:</div>
-
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Lektion filtern">
-                <Button
-                  type="button"
-                  size="sm"
-                  variant={selectedLesson === undefined ? "default" : "secondary"}
-                  onClick={() => setSelectedLesson(undefined)}
-                  className={`h-8 min-h-[36px] transition-all ${
-                    selectedLesson === undefined
-                      ? "shadow-sm ring-2 ring-primary/30"
-                      : "border-transparent text-muted-foreground hover:text-foreground"
-                  }`}
-                  aria-pressed={selectedLesson === undefined}
-                  aria-label="Alle Lektionen wählen"
-                >
-                  Alle
-                </Button>
-                {allLessons.map(({ lesson, count }) => (
-                  <Button
-                    key={lesson}
-                    type="button"
-                    size="sm"
-                    variant={selectedLesson === lesson ? "default" : "secondary"}
-                    onClick={() => setSelectedLesson(lesson)}
-                    className={`h-8 min-h-[36px] transition-all ${
-                      selectedLesson === lesson
-                        ? "shadow-sm ring-2 ring-primary/30"
-                        : "border-transparent text-muted-foreground hover:text-foreground"
-                    }`}
-                    title={`Lektion ${lesson}`}
-                    aria-pressed={selectedLesson === lesson}
-                    aria-label={`Lektion ${lesson} auswählen, ${count} Karten`}
-                  >
-                    L{lesson} <span className="text-muted-foreground">({count})</span>
-                  </Button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <div className="text-sm text-muted-foreground">Tags auswählen:</div>
-
-              <div className="flex flex-wrap gap-2" role="group" aria-label="Tags filtern">
-                {allTags.length === 0 ? (
-                  <div className="text-sm text-muted-foreground">Keine Tags vorhanden.</div>
-                ) : (
-                  allTags.map(({ tag, count }) => {
-                    const selected = selectedTags.includes(tag);
-
-                    return (
-                      <Button
-                        key={tag}
-                        type="button"
-                        size="sm"
-                        variant={selected ? "default" : "secondary"}
-                        onClick={() => toggleTag(tag)}
-                        className={`h-8 rounded-full px-3 transition-all ${
-                          selected
-                            ? "shadow-sm ring-2 ring-primary/30"
-                            : "border-transparent text-muted-foreground hover:text-foreground"
-                        }`}
-                        title="Klicken zum Filtern"
-                        aria-pressed={selected}
-                        aria-label={`Tag ${tag} ${selected ? 'abwählen' : 'auswählen'}, ${count} Karten`}
-                      >
-                        <span className="inline-flex items-center gap-2">
-                          <span className="font-normal">
-                            {tag} <span className="text-muted-foreground">({count})</span>
-                          </span>
-                          {selected ? (
-                            <span className="text-muted-foreground" aria-hidden="true">
-                              ×
-                            </span>
-                          ) : null}
-                        </span>
-                      </Button>
-                    );
-                  })
-                )}
-
-                {selectedTags.length > 0 ? (
-                  <Button
-                    type="button"
-                    size="sm"
-                    variant="ghost"
-                    onClick={clearSelectedTags}
-                    className="h-8 rounded-full"
-                  >
-                    Auswahl löschen
-                  </Button>
-                ) : null}
-              </div>
-
-              {selectedTags.length > 0 ? (
-                <p className="text-xs text-muted-foreground">
-                  Aktiv:{" "}
-                  {selectedTags.map((t) => (
-                    <span key={t} className="mr-1">
-                      {t}
-                    </span>
-                  ))}
-                </p>
-              ) : (
-                <p className="text-xs text-muted-foreground">Keine Tag-Filter aktiv (alle Karten).</p>
-              )}
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-medium" htmlFor="cardLimitAdvanced">Anzahl Karten (optional)</label>
-              <input
-                id="cardLimitAdvanced"
-                type="number"
-                value={cardLimitAdvanced}
-                onChange={(e) => setCardLimitAdvanced(e.target.value)}
-                placeholder={`Alle (${selectedCardsCount} verfügbar)`}
-                min="1"
-                max={selectedCardsCount}
-                className="w-full px-3 py-2 border rounded-md border-input bg-background text-foreground ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                aria-describedby="cardLimitAdvanced-description"
-              />
-              <p className="text-xs text-muted-foreground" id="cardLimitAdvanced-description">
-                Leer lassen für alle verfügbaren Karten ({selectedCardsCount})
-              </p>
-            </div>
-
-            <div className="pt-4 border-t">
-              <Button 
-                onClick={() => {
-                  setSessionMode("vocab");
-                  setSessionRequiredStreak(5);
-                  setDueBothDirections(false);
-                  startSessionHook();
-                }}
-                size="lg"
-                className="w-full h-14 text-lg font-semibold"
-              >
-                {(() => {
-                  const limit = cardLimitAdvanced ? parseInt(cardLimitAdvanced, 10) : 0;
-                  const actualCount = limit > 0 && limit < selectedCardsCount ? limit : selectedCardsCount;
-                  return `🚀 Session starten (${actualCount} ${actualCount === 1 ? "Karte" : "Karten"})`;
-                })()}
-              </Button>
-            </div>
           </div>
         </Card>
       ) : null}
@@ -1622,30 +1117,6 @@ export default function Test() {
               Wähle einen Vokabeltest. Richtung und Optionen konfigurierst du im jeweiligen
               Startdialog.
             </p>
-          ) : null}
-          {testEntryView === "vocab" ? (
-            <div className="flex flex-col items-center gap-2">
-            <Button
-              type="button"
-              variant={showAdvancedFilters ? "secondary" : "outline"}
-              size="sm"
-              className="h-10 min-w-[220px] font-medium"
-              onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
-              aria-expanded={showAdvancedFilters}
-              aria-controls="advanced-filters"
-              aria-label={
-                showAdvancedFilters
-                  ? "Erweiterte Filter ausblenden"
-                  : "Erweiterte Filter anzeigen"
-              }
-            >
-              {showAdvancedFilters ? "⬆️ Erweiterte Filter ausblenden" : "⬇️ Erweiterte Filter anzeigen"}
-            </Button>
-            <p className="text-xs text-muted-foreground text-center">
-              Erweiterte Filter sind optional für einen individuellen Testlauf (Tags, Lektionen,
-              fällige/gelernte Karten, Kartenanzahl).
-            </p>
-            </div>
           ) : null}
         </div>
       ) : null}
@@ -2188,6 +1659,9 @@ export default function Test() {
         onDirectionChange={handleTestDirectionChange}
         showTransliteration={showTransliteration}
         onShowTransliterationChange={setShowTransliteration}
+        lessonOptions={learnedLessonOptions}
+        selectedLessons={oftenWrongLessons}
+        onSelectedLessonsChange={setOftenWrongLessons}
         limit={oftenWrongLimit}
         onLimitChange={setOftenWrongLimit}
         onStart={startOftenWrongSession}
@@ -2200,6 +1674,9 @@ export default function Test() {
         onDirectionChange={handleTestDirectionChange}
         showTransliteration={showTransliteration}
         onShowTransliterationChange={setShowTransliteration}
+        lessonOptions={learnedLessonOptions}
+        selectedLessons={vocabMixLessons}
+        onSelectedLessonsChange={setVocabMixLessons}
         limit={vocabMixLimit}
         onLimitChange={setVocabMixLimit}
         onStart={startVocabMixSession}
@@ -2234,27 +1711,6 @@ export default function Test() {
         limit={numberQuickStartLimit}
         onLimitChange={setNumberQuickStartLimit}
         onStart={() => void startNumberQuickStartSession()}
-      />
-
-      {/* Dialog für Lektion-Auswahl */}
-      <LessonTestDialog
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        selectedLesson={selectedDialogLesson}
-        direction={direction}
-        onDirectionChange={handleTestDirectionChange}
-        showTransliteration={showTransliteration}
-        onShowTransliterationChange={setShowTransliteration}
-        cardLimit={cardLimit}
-        onCardLimitChange={setCardLimit}
-        includeLearnedInDialog={includeLearnedInDialog}
-        onIncludeLearnedInDialogChange={setIncludeLearnedInDialog}
-        onStart={() => {
-          setSessionMode("vocab");
-          setSessionRequiredStreak(5);
-          setDueBothDirections(false);
-          startLessonFromDialogHook();
-        }}
       />
 
       <Dialog open={sentenceModeDialogOpen} onOpenChange={setSentenceModeDialogOpen}>

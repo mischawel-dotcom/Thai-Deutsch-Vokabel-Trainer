@@ -80,6 +80,31 @@ export async function selectRecentlyLearnedVocabIds(
 }
 
 /**
+ * Leere Auswahl bedeutet alle Lektionen.
+ */
+export function filterVocabByLessons(vocab: VocabEntry[], lessons: number[] | undefined): VocabEntry[] {
+  if (!lessons || lessons.length === 0) return vocab;
+  const allowed = new Set(lessons);
+  return vocab.filter((entry) => typeof entry.lesson === "number" && allowed.has(entry.lesson));
+}
+
+/**
+ * Gelernte Karten (`viewed === true`) je Lektion.
+ */
+export function countLearnedVocabByLesson(vocab: VocabEntry[]): Array<{ lesson: number; count: number }> {
+  const counts = new Map<number, number>();
+  for (const entry of vocab) {
+    const lesson = entry.lesson;
+    if (typeof lesson !== "number" || !Number.isFinite(lesson) || lesson <= 0) continue;
+    if (!counts.has(lesson)) counts.set(lesson, 0);
+    if (entry.viewed === true) counts.set(lesson, (counts.get(lesson) ?? 0) + 1);
+  }
+  return Array.from(counts.entries())
+    .sort((a, b) => a[0] - b[0])
+    .map(([lesson, count]) => ({ lesson, count }));
+}
+
+/**
  * Zufällige Auswahl aus gelernten Karten (`viewed === true`).
  */
 export function selectRandomLearnedVocabIds(
