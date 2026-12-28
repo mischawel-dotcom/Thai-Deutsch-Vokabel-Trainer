@@ -96,15 +96,20 @@ export function filterVocabByLessons(vocab: VocabEntry[], lessons: number[] | un
 }
 
 /**
- * Gelernte Karten (`viewed === true`) je Lektion.
+ * Gelernte Karten (`viewed === true`) je Lektion, optional nur Karten aus `onlyIds`.
  */
-export function countLearnedVocabByLesson(vocab: VocabEntry[]): Array<{ lesson: number; count: number }> {
+export function countLearnedVocabByLesson(
+  vocab: VocabEntry[],
+  onlyIds?: Set<number>
+): Array<{ lesson: number; count: number }> {
   const counts = new Map<number, number>();
   for (const entry of vocab) {
     const lesson = entry.lesson;
     if (typeof lesson !== "number" || !Number.isFinite(lesson) || lesson <= 0) continue;
     if (!counts.has(lesson)) counts.set(lesson, 0);
-    if (entry.viewed === true) counts.set(lesson, (counts.get(lesson) ?? 0) + 1);
+    if (entry.viewed !== true) continue;
+    if (onlyIds && (typeof entry.id !== "number" || !onlyIds.has(entry.id))) continue;
+    counts.set(lesson, (counts.get(lesson) ?? 0) + 1);
   }
   return Array.from(counts.entries())
     .sort((a, b) => a[0] - b[0])
@@ -128,8 +133,14 @@ export function selectRandomLearnedVocabIds(
   return shuffled.slice(0, Math.min(safeLimit, shuffled.length));
 }
 
+/** Karten, die in Vokabeltests mindestens einmal falsch beantwortet wurden. */
+export async function loadWrongVocabIds(): Promise<Set<number>> {
+  const rows = await db.progress.toArray();
+  return new Set(rows.filter((row) => (row.wrongCount ?? 0) > 0).map((row) => row.entryId));
+}
+
 /**
- * Gelernte Karten (`viewed`) nach Fehlerhäufigkeit: wrongCount absteigend,
+ * Gelernte Karten (`viewed`) mit mindestens einem Fehler: wrongCount absteigend,
  * bei Gleichstand länger nicht gesehen zuerst (`lastReviewed` aufsteigend, fehlend = 0).
  */
 export async function selectOftenWrongVocabIds(
@@ -150,6 +161,7 @@ export async function selectOftenWrongVocabIds(
         typeof row?.lastReviewed === "number" && row.lastReviewed > 0 ? row.lastReviewed : 0;
       return { id, wrongCount, lastReviewed };
     })
+    .filter((row) => row.wrongCount > 0)
     .sort((a, b) => {
       if (b.wrongCount !== a.wrongCount) return b.wrongCount - a.wrongCount;
       if (a.lastReviewed !== b.lastReviewed) return a.lastReviewed - b.lastReviewed;
