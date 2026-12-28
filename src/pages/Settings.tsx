@@ -4,6 +4,7 @@ import { useSettingsDataHandlers } from "../features/settings/hooks/useSettingsD
 import { useSettingsMaintenance } from "../features/settings/hooks/useSettingsMaintenance";
 import { useSettingsPreferences } from "../features/settings/hooks/useSettingsPreferences";
 import { useSettingsPwaInstall } from "../features/settings/hooks/useSettingsPwaInstall";
+import { showAllTestHelp } from "../features/test/testHelp";
 import PageShell from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -32,6 +33,7 @@ export default function Settings({ darkMode, onThemeChange }: SettingsPageProps)
   const [isLoading, setIsLoading] = useState(false);
   const [showHelpDialog, setShowHelpDialog] = useState<boolean>(false);
   const [activeSection, setActiveSection] = useState<SettingsSectionId | null>(null);
+  const [testHelpRestored, setTestHelpRestored] = useState(false);
   const [lastBackupTime, setLastBackupTime] = useState<number | null>(null);
   const [renderNow] = useState<number>(() => Date.now());
   const settingsSections: Array<{
@@ -42,7 +44,7 @@ export default function Settings({ darkMode, onThemeChange }: SettingsPageProps)
     {
       id: "learn",
       title: "App Einstellungen",
-      description: "Erscheinungsbild, Tagesziel, Lernrichtung und Sound.",
+      description: "Erscheinungsbild, Tagesziel, Lernrichtung, Sound und Hilfetexte.",
     },
     {
       id: "install",
@@ -77,6 +79,7 @@ export default function Settings({ darkMode, onThemeChange }: SettingsPageProps)
 
   function openSection(section: SettingsSectionId) {
     setActiveSection(section);
+    setTestHelpRestored(false);
     if (section === "danger") {
       void refreshVocabCount();
     }
@@ -264,6 +267,26 @@ export default function Settings({ darkMode, onThemeChange }: SettingsPageProps)
               <p className="text-xs text-muted-foreground mt-2">
                 Deaktiviere Soundeffekte, wenn du lieber ohne Audio lernen möchtest.
               </p>
+            </div>
+
+            <div className="pt-4 border-t">
+              <label className="text-sm font-medium block mb-2">Hilfetexte</label>
+              <p className="text-xs text-muted-foreground mb-3">
+                Vor jedem Vokabeltest erscheint eine Erklärkarte, bis du sie dort ausblendest.
+              </p>
+              <Button
+                type="button"
+                variant="outline"
+                className="w-full"
+                onClick={() => {
+                  showAllTestHelp();
+                  setTestHelpRestored(true);
+                }}
+              >
+                {testHelpRestored
+                  ? "✓ Hilfetexte werden wieder angezeigt"
+                  : "Hilfetexte wieder einblenden"}
+              </Button>
             </div>
           </div>
         );

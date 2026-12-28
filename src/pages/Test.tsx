@@ -12,7 +12,7 @@ import { useSessionState } from "../hooks/useSessionState";
 import { useCardGrading } from "../hooks/useCardGrading";
 import { useSessionNavigation } from "../hooks/useSessionNavigation";
 import { useQuickStartLearned } from "../hooks/useQuickStartLearned";
-import { countLearnedVocabByLesson } from "../hooks/quickStartShared";
+import { countLearnedVocabByLesson, parseQuickStartLimit } from "../hooks/quickStartShared";
 import { useNumberQuickStart } from "../hooks/useNumberQuickStart";
 import { usePersistedSession } from "../hooks/usePersistedSession";
 import { serializeTestSession } from "../lib/testSessionCodec";
@@ -31,6 +31,8 @@ import PageShell from "@/components/PageShell";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { QuickStartDialog } from "../features/test/components/QuickStartDialog";
+import { TestHelpDialog } from "../features/test/components/TestHelpDialog";
+import { hideTestHelp, isTestHelpHidden, type TestHelpId } from "../features/test/testHelp";
 import {
   DUE_DIRECTION_TARGET,
   emptyDueDirectionCounts,
@@ -111,14 +113,18 @@ export default function Test() {
   const [quickStartLimit, setQuickStartLimit] = useState<string>("");
   const [quickStartDialogOpen, setQuickStartDialogOpen] = useState<boolean>(false);
   const [recentLearnedDialogOpen, setRecentLearnedDialogOpen] = useState<boolean>(false);
-  const [recentLearnedLimit, setRecentLearnedLimit] = useState<string>("10");
+  const [recentLearnedLimit, setRecentLearnedLimit] = useState<string>("");
   const [oftenWrongDialogOpen, setOftenWrongDialogOpen] = useState<boolean>(false);
-  const [oftenWrongLimit, setOftenWrongLimit] = useState<string>("10");
+  const [oftenWrongLimit, setOftenWrongLimit] = useState<string>("");
   const [oftenWrongLessons, setOftenWrongLessons] = useState<number[]>([]);
   const [vocabMixDialogOpen, setVocabMixDialogOpen] = useState<boolean>(false);
-  const [vocabMixLimit, setVocabMixLimit] = useState<string>("10");
+  const [vocabMixLimit, setVocabMixLimit] = useState<string>("");
   const [vocabMixLessons, setVocabMixLessons] = useState<number[]>([]);
   const [potpourriDialogOpen, setPotpourriDialogOpen] = useState<boolean>(false);
+  const [pendingTestHelp, setPendingTestHelp] = useState<{
+    id: TestHelpId;
+    openConfig: () => void;
+  } | null>(null);
   const [potpourriLimit, setPotpourriLimit] = useState<string>("");
   const [potpourriPoolMode, setPotpourriPoolMode] = useState<PotpourriPoolMode>("recent");
   const [potpourriSession, setPotpourriSession] = useState<{
@@ -470,6 +476,21 @@ export default function Test() {
     }
   }
 
+  function openWithTestHelp(id: TestHelpId, openConfig: () => void) {
+    if (isTestHelpHidden(id)) {
+      openConfig();
+      return;
+    }
+    setPendingTestHelp({ id, openConfig });
+  }
+
+  function continueFromTestHelp(hideInFuture: boolean) {
+    if (!pendingTestHelp) return;
+    if (hideInFuture) hideTestHelp(pendingTestHelp.id);
+    setPendingTestHelp(null);
+    pendingTestHelp.openConfig();
+  }
+
   async function openOftenWrongDialog() {
     await loadLearnedLessonOptions();
     setOftenWrongDialogOpen(true);
@@ -489,7 +510,7 @@ export default function Test() {
     const lesson = parseInt(selectedLesson, 10);
     if (isNaN(lesson) || lesson <= 0) return;
     setTestEntryView("vocab");
-    void openVocabMixDialog([lesson]);
+    openWithTestHelp("vocabMix", () => void openVocabMixDialog([lesson]));
   }, []);
 
   useEffect(() => {
@@ -597,14 +618,12 @@ export default function Test() {
     setSessionMode("vocab");
     setSessionRequiredStreak(1);
     setDueBothDirections(false);
-    if (recentLearnedLimit === ALL_LEARNED_LIMIT) {
+    const recentLimit = parseQuickStartLimit(recentLearnedLimit, ALL_LEARNED_LIMIT);
+    if (recentLimit === undefined) {
       void quickStartLearnedHook({
         includeAllLearned: true,
       });
     } else {
-      const parsedLimit = recentLearnedLimit.trim() ? Number.parseInt(recentLearnedLimit, 10) : NaN;
-      const recentLimit =
-        Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
       void quickStartLearnedHook({
         recentLearned: true,
         limit: recentLimit,
@@ -617,21 +636,11 @@ export default function Test() {
     setSessionMode("vocab");
     setSessionRequiredStreak(1);
     setDueBothDirections(false);
-    if (oftenWrongLimit === ALL_OFTEN_WRONG_LIMIT) {
-      void quickStartLearnedHook({
-        oftenWrong: true,
-        lessons: oftenWrongLessons,
-      });
-    } else {
-      const parsedLimit = oftenWrongLimit.trim() ? Number.parseInt(oftenWrongLimit, 10) : NaN;
-      const wrongLimit =
-        Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
-      void quickStartLearnedHook({
-        oftenWrong: true,
-        lessons: oftenWrongLessons,
-        limit: wrongLimit,
-      });
-    }
+    void quickStartLearnedHook({
+      oftenWrong: true,
+      lessons: oftenWrongLessons,
+      limit: parseQuickStartLimit(oftenWrongLimit, ALL_OFTEN_WRONG_LIMIT),
+    });
     setOftenWrongDialogOpen(false);
   }
 
@@ -639,32 +648,17 @@ export default function Test() {
     setSessionMode("vocab");
     setSessionRequiredStreak(1);
     setDueBothDirections(false);
-    if (vocabMixLimit === ALL_VOCAB_MIX_LIMIT) {
-      void quickStartLearnedHook({
-        randomLearned: true,
-        lessons: vocabMixLessons,
-      });
-    } else {
-      const parsedLimit = vocabMixLimit.trim() ? Number.parseInt(vocabMixLimit, 10) : NaN;
-      const mixLimit =
-        Number.isFinite(parsedLimit) && parsedLimit > 0 ? parsedLimit : 10;
-      void quickStartLearnedHook({
-        randomLearned: true,
-        lessons: vocabMixLessons,
-        limit: mixLimit,
-      });
-    }
+    void quickStartLearnedHook({
+      randomLearned: true,
+      lessons: vocabMixLessons,
+      limit: parseQuickStartLimit(vocabMixLimit, ALL_VOCAB_MIX_LIMIT),
+    });
     setVocabMixDialogOpen(false);
   }
 
   async function startPotpourriSession() {
-    const parsedLimit = potpourriLimit.trim() ? Number.parseInt(potpourriLimit, 10) : NaN;
     const limit =
-      potpourriLimit === ALL_POTPOURRI_LIMIT
-        ? Number.POSITIVE_INFINITY
-        : Number.isFinite(parsedLimit) && parsedLimit > 0
-          ? parsedLimit
-          : 20;
+      parseQuickStartLimit(potpourriLimit, ALL_POTPOURRI_LIMIT) ?? Number.POSITIVE_INFINITY;
     const result = await loadPotpourriCards(limit, potpourriPoolMode);
     if (!result.ok) {
       setStatus(result.message);
@@ -1038,7 +1032,7 @@ export default function Test() {
           </div>
           <div className="grid grid-cols-1 gap-2">
             <Button
-              onClick={() => setQuickStartDialogOpen(true)}
+              onClick={() => openWithTestHelp("due", () => setQuickStartDialogOpen(true))}
               size="lg"
               className="w-full h-12 text-base font-semibold bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
               title="Gelernte Karten in beiden Richtungen, je 3× richtig"
@@ -1047,7 +1041,7 @@ export default function Test() {
               📖 Fällige Karten testen
             </Button>
             <Button
-              onClick={() => setRecentLearnedDialogOpen(true)}
+              onClick={() => openWithTestHelp("recentLearned", () => setRecentLearnedDialogOpen(true))}
               size="lg"
               className="w-full h-12 text-base font-semibold bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800"
               title="Die zuletzt gelernten oder getesteten Karten üben"
@@ -1056,7 +1050,7 @@ export default function Test() {
               🕐 Zuletzt gelernt testen
             </Button>
             <Button
-              onClick={() => void openOftenWrongDialog()}
+              onClick={() => openWithTestHelp("oftenWrong", () => void openOftenWrongDialog())}
               size="lg"
               className="w-full h-12 text-base font-semibold bg-gradient-to-r from-rose-600 to-rose-700 hover:from-rose-700 hover:to-rose-800"
               title="Gelernte Karten mit den meisten Fehlern zuerst"
@@ -1065,7 +1059,7 @@ export default function Test() {
               ⚡ Kritische Karten
             </Button>
             <Button
-              onClick={() => void openVocabMixDialog()}
+              onClick={() => openWithTestHelp("vocabMix", () => void openVocabMixDialog())}
               size="lg"
               className="w-full h-12 text-base font-semibold bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800"
               title="Zufällige gelernte Karten umdrehen und bewerten"
@@ -1074,7 +1068,7 @@ export default function Test() {
               🎲 Vokabel Mix
             </Button>
             <Button
-              onClick={() => setPotpourriDialogOpen(true)}
+              onClick={() => openWithTestHelp("potpourri", () => setPotpourriDialogOpen(true))}
               size="lg"
               className="w-full h-12 text-base font-semibold bg-gradient-to-r from-violet-600 to-violet-700 hover:from-violet-700 hover:to-violet-800"
               title="Zufällige Richtung und Audio, Multiple Choice, Zähler-Ziel"
@@ -1628,6 +1622,12 @@ export default function Test() {
           </div>
         </div>
       ) : null}
+
+      <TestHelpDialog
+        helpId={pendingTestHelp?.id ?? null}
+        onCancel={() => setPendingTestHelp(null)}
+        onContinue={continueFromTestHelp}
+      />
 
       {/* Dialoge für Schnellstart */}
       <QuickStartDialog

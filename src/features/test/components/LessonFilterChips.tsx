@@ -9,7 +9,7 @@ type LessonFilterChipsProps = {
 };
 
 const chipClass = (selected: boolean) =>
-  `h-9 min-w-[44px] transition-all ${
+  `h-11 flex-col gap-0 px-0 leading-tight transition-all ${
     selected
       ? "shadow-sm ring-2 ring-primary/30"
       : "border-transparent text-muted-foreground hover:text-foreground"
@@ -31,9 +31,9 @@ export function LessonFilterChips({
   }
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-1.5">
       <p className="text-sm font-medium">Lektionen</p>
-      <div className="flex flex-wrap gap-2" role="group" aria-label="Lektionen auswählen">
+      <div className="grid grid-cols-6 gap-1.5" role="group" aria-label="Lektionen auswählen">
         <Button
           type="button"
           size="sm"
@@ -43,7 +43,8 @@ export function LessonFilterChips({
           aria-pressed={allSelected}
           aria-label={`Alle Lektionen, ${totalCount} gelernte Karten`}
         >
-          Alle <span className="ml-1 opacity-75">({totalCount})</span>
+          <span>Alle</span>
+          <span className="text-[10px] opacity-75">{totalCount}</span>
         </Button>
         {lessonOptions.map(({ lesson, count }) => {
           const selected = selectedLessons.includes(lesson);
@@ -59,14 +60,12 @@ export function LessonFilterChips({
               aria-pressed={selected}
               aria-label={`Lektion ${lesson}, ${count} gelernte Karten`}
             >
-              L{lesson} <span className="ml-1 opacity-75">({count})</span>
+              <span>L{lesson}</span>
+              <span className="text-[10px] opacity-75">{count}</span>
             </Button>
           );
         })}
       </div>
-      <p className="text-xs text-muted-foreground">
-        In Klammern: gelernte Karten. Mehrere Lektionen sind wählbar.
-      </p>
     </div>
   );
 }
