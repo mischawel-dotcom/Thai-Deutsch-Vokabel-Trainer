@@ -1,0 +1,1 @@
+const e=[`due`,`recentLearned`,`oftenWrong`,`vocabMix`,`potpourri`];var t=`testHelpHidden:`;function n(e){return localStorage.getItem(t+e)===`true`}function r(e){localStorage.setItem(t+e,`true`)}function i(){for(let n of e)localStorage.removeItem(t+n)}export{n,i as r,r as t};
