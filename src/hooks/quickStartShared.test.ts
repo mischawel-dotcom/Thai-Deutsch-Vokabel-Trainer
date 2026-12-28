@@ -1,7 +1,11 @@
 import "fake-indexeddb/auto";
 import { describe, expect, it } from "vitest";
 import type { VocabEntry } from "../db/db";
-import { countLearnedVocabByLesson, filterVocabByLessons } from "./quickStartShared";
+import {
+  countLearnedVocabByLesson,
+  filterVocabByLessons,
+  parseQuickStartLimit,
+} from "./quickStartShared";
 
 function entry(id: number, lesson: number, viewed = false): VocabEntry {
   return {
@@ -25,6 +29,19 @@ describe("filterVocabByLessons", () => {
 
   it("behält nur Karten der gewählten Lektionen", () => {
     expect(filterVocabByLessons(vocab, [1, 3]).map((v) => v.id)).toEqual([1, 3]);
+  });
+});
+
+describe("parseQuickStartLimit", () => {
+  it("liefert bei leerem Feld oder „Alle“ keine Begrenzung", () => {
+    expect(parseQuickStartLimit("", "all")).toBeUndefined();
+    expect(parseQuickStartLimit("  ", "all")).toBeUndefined();
+    expect(parseQuickStartLimit("all", "all")).toBeUndefined();
+    expect(parseQuickStartLimit("0", "all")).toBeUndefined();
+  });
+
+  it("übernimmt eine eingegebene Anzahl", () => {
+    expect(parseQuickStartLimit("50", "all")).toBe(50);
   });
 });
 

@@ -12,6 +12,13 @@ export function normalizeOptionalLimit(limit: number | undefined): number | unde
   return Math.floor(limit);
 }
 
+/** Anzahl aus dem Startdialog. Leeres Feld, „Alle“ oder ungültige Eingabe ergeben `undefined` (= alle Karten). */
+export function parseQuickStartLimit(value: string, allValue: string): number | undefined {
+  const trimmed = value.trim();
+  if (!trimmed || trimmed === allValue) return undefined;
+  return normalizeOptionalLimit(Number.parseInt(trimmed, 10));
+}
+
 /**
  * Noch nicht „fertig getestet“: repetitions &lt; 5.
  * (Kein SRS-dueAt – der Quick-Start „Fällige Karten“ ist zum Aufholen auf 5× gedacht.)
