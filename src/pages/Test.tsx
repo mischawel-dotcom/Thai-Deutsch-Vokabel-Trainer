@@ -12,7 +12,11 @@ import { useSessionState } from "../hooks/useSessionState";
 import { useCardGrading } from "../hooks/useCardGrading";
 import { useSessionNavigation } from "../hooks/useSessionNavigation";
 import { useQuickStartLearned } from "../hooks/useQuickStartLearned";
-import { countLearnedVocabByLesson, parseQuickStartLimit } from "../hooks/quickStartShared";
+import {
+  countLearnedVocabByLesson,
+  loadWrongVocabIds,
+  parseQuickStartLimit,
+} from "../hooks/quickStartShared";
 import { useNumberQuickStart } from "../hooks/useNumberQuickStart";
 import { usePersistedSession } from "../hooks/usePersistedSession";
 import { serializeTestSession } from "../lib/testSessionCodec";
@@ -76,8 +80,10 @@ export default function Test() {
   const [allVocab, setAllVocab] = useState<TestCard[]>([]);
   const [allNumbers, setAllNumbers] = useState<TestCard[]>([]);
   const [allSentences, setAllSentences] = useState<TestCard[]>([]);
-  /** count = gelernte Karten je Lektion (für Lektionsauswahl in Kritische Karten / Vokabel Mix) */
+  /** count = gelernte Karten je Lektion (Vokabel Mix) */
   const [learnedLessonOptions, setLearnedLessonOptions] = useState<{ lesson: number; count: number }[]>([]);
+  /** count = gelernte Karten mit mindestens einem Fehler je Lektion (Kritische Karten) */
+  const [wrongLessonOptions, setWrongLessonOptions] = useState<{ lesson: number; count: number }[]>([]);
   const [testEntryView, setTestEntryView] = useState<"hub" | "vocab">("hub");
   const [sentenceModeDialogOpen, setSentenceModeDialogOpen] = useState<boolean>(false);
   const [sessionMode, setSessionMode] = useState<
@@ -476,7 +482,23 @@ export default function Test() {
     }
   }
 
+  async function loadWrongLessonOptions() {
+    try {
+      const [vocab, wrongIds] = await Promise.all([db.vocab.toArray(), loadWrongVocabIds()]);
+      setWrongLessonOptions(countLearnedVocabByLesson(vocab, wrongIds));
+    } catch (e: any) {
+      console.error(e);
+      setError(e?.message ?? String(e));
+    }
+  }
+
   function openWithTestHelp(id: TestHelpId, openConfig: () => void) {
+    // Anzahl startet bei jedem Öffnen leer (= alle Karten)
+    setQuickStartLimit("");
+    setRecentLearnedLimit("");
+    setOftenWrongLimit("");
+    setVocabMixLimit("");
+    setPotpourriLimit("");
     if (isTestHelpHidden(id)) {
       openConfig();
       return;
@@ -492,7 +514,7 @@ export default function Test() {
   }
 
   async function openOftenWrongDialog() {
-    await loadLearnedLessonOptions();
+    await loadWrongLessonOptions();
     setOftenWrongDialogOpen(true);
   }
 
@@ -1659,7 +1681,7 @@ export default function Test() {
         onDirectionChange={handleTestDirectionChange}
         showTransliteration={showTransliteration}
         onShowTransliterationChange={setShowTransliteration}
-        lessonOptions={learnedLessonOptions}
+        lessonOptions={wrongLessonOptions}
         selectedLessons={oftenWrongLessons}
         onSelectedLessonsChange={setOftenWrongLessons}
         limit={oftenWrongLimit}

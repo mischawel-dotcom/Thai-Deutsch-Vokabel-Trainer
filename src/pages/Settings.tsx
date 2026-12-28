@@ -544,7 +544,7 @@ export default function Settings({ darkMode, onThemeChange }: SettingsPageProps)
                 <li><strong>Zuletzt gelernt:</strong> 1×-Wiederholung (5/10/15/20 oder alle gelernten)</li>
                 <li><strong>Lektions-Tests:</strong> Direktstart pro Lektion mit optionalem Kartenlimit (DB/SRS-basiert)</li>
                 <li><strong>Zahlentest (🔢):</strong> Wahl zwischen SRS-Mode (DB-Zahlen) und Generator-Mode (von-bis Bereich)</li>
-                <li><strong>Bewertung:</strong> Karte umdrehen, dann Falsch/Richtig tippen. Lektions- und Zahlentests: 5× richtig in Folge. Zuletzt gelernt, Kritische Karten und Vokabel Mix: 1×. Fällige Karten: 3× je Richtung.</li>
+                <li><strong>Bewertung:</strong> Karte umdrehen, dann Falsch/Richtig tippen. Zahlentests: 5× richtig in Folge. Zuletzt gelernt, Kritische Karten und Vokabel Mix: 1×. Fällige Karten: 3× je Richtung.</li>
                 <li><strong>Filter:</strong> Optional nach Lektion, Tags, nur gelernt und nur fällig</li>
               </ul>
             </div>

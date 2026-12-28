@@ -64,6 +64,7 @@ export function OftenWrongQuickStartDialog({
             lessonOptions={lessonOptions}
             selectedLessons={selectedLessons}
             onSelectedLessonsChange={onSelectedLessonsChange}
+            countLabel="Karten mit Fehlern"
           />
           <LimitPresetField
             id="oftenWrongLimit"

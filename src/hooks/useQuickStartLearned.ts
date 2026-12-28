@@ -24,7 +24,7 @@ interface QuickStartLearnedOptions {
   includeAllLearned?: boolean;
   /** Neueste gelernte/getestete Karten statt Fälligkeitsfilter */
   recentLearned?: boolean;
-  /** Gelernte Karten mit höchstem wrongCount zuerst */
+  /** Gelernte Karten mit mindestens einem Fehler, höchster wrongCount zuerst */
   oftenWrong?: boolean;
   /** Zufällige gelernte Karten (Vokabel Mix) */
   randomLearned?: boolean;
@@ -74,7 +74,7 @@ export function useQuickStartLearned({
         ids = await selectOftenWrongVocabIds(filterVocabByLessons(vocab, lessons), limit);
         if (ids.length === 0) {
           setStatus(
-            `Keine gelernten Karten${lessonHint} für „Kritische Karten“. Lerne zuerst Karten auf der Seite 'Lernen'.`
+            `Keine Karten mit Fehlern${lessonHint}. Hier erscheinen Karten, die in einem Vokabeltest mindestens einmal falsch waren.`
           );
           return;
         }

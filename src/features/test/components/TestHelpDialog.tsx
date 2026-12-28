@@ -55,18 +55,18 @@ const HELP_CONTENT: Record<TestHelpId, { title: string; body: ReactNode }> = {
     title: "Kritische Karten",
     body: (
       <>
-        <p>Übt gezielt die gelernten Karten, bei denen du bisher die meisten Fehler gemacht hast.</p>
+        <p>Übt gezielt gelernte Karten, die in einem Vokabeltest mindestens einmal falsch waren.</p>
         <ul>
+          <li>Der Fehlerzähler steigt bei jeder falschen Antwort und sinkt nie.</li>
           <li>
-            Sortiert nach Fehlerzähler: Er steigt bei jeder falschen Antwort in einem Vokabeltest
-            und sinkt nie.
+            Mit Anzahl: die Karten mit den meisten Fehlern, bei Gleichstand die länger nicht
+            getesteten. Abgefragt wird in gemischter Reihenfolge.
           </li>
-          <li>Bei gleich vielen Fehlern kommen länger nicht getestete Karten zuerst.</li>
+          <li>Anzahl leer lassen = alle Karten mit Fehlern in den gewählten Lektionen.</li>
           <li>
             Lektionen: „Alle“ oder eine bzw. mehrere Lektionen. Die kleine Zahl darunter ist die
-            Anzahl gelernter Karten.
+            Anzahl der Karten mit Fehlern.
           </li>
-          <li>Anzahl leer lassen = alle Karten der gewählten Lektionen.</li>
           <li>Pro Karte reicht 1× richtig. Falsche Karten kommen am Ende der Runde wieder.</li>
         </ul>
         <p>{LERNZIEL_HINT}</p>
