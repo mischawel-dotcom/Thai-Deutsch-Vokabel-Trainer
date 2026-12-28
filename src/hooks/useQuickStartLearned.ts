@@ -7,6 +7,7 @@ import type { SessionDispatch } from "./useSessionState";
 import {
   buildQuickStartSessionPayload,
   filterVocabAwaitingDueTest,
+  filterVocabByLessons,
   normalizeOptionalLimit,
   selectOftenWrongVocabIds,
   selectRandomLearnedVocabIds,
@@ -27,6 +28,8 @@ interface QuickStartLearnedOptions {
   oftenWrong?: boolean;
   /** Zufällige gelernte Karten (Vokabel Mix) */
   randomLearned?: boolean;
+  /** Nur „Kritische Karten“ und „Vokabel Mix“: leer = alle Lektionen */
+  lessons?: number[];
   limit?: number;
 }
 
@@ -48,6 +51,8 @@ export function useQuickStartLearned({
       const oftenWrong = options?.oftenWrong ?? false;
       const randomLearned = options?.randomLearned ?? false;
       const limit = normalizeOptionalLimit(options?.limit);
+      const lessons = options?.lessons ?? [];
+      const lessonHint = lessons.length > 0 ? " in den gewählten Lektionen" : "";
 
       // Ensure progress fuer alle
       const idsToEnsure = vocab
@@ -58,18 +63,18 @@ export function useQuickStartLearned({
       let ids: number[] = [];
 
       if (randomLearned) {
-        ids = selectRandomLearnedVocabIds(vocab, limit);
+        ids = selectRandomLearnedVocabIds(filterVocabByLessons(vocab, lessons), limit);
         if (ids.length === 0) {
           setStatus(
-            "Keine gelernten Karten für „Vokabel Mix“. Lerne zuerst Karten auf der Seite 'Lernen'."
+            `Keine gelernten Karten${lessonHint} für „Vokabel Mix“. Lerne zuerst Karten auf der Seite 'Lernen'.`
           );
           return;
         }
       } else if (oftenWrong) {
-        ids = await selectOftenWrongVocabIds(vocab, limit);
+        ids = await selectOftenWrongVocabIds(filterVocabByLessons(vocab, lessons), limit);
         if (ids.length === 0) {
           setStatus(
-            "Keine gelernten Karten für „Kritische Karten“. Lerne zuerst Karten auf der Seite 'Lernen'."
+            `Keine gelernten Karten${lessonHint} für „Kritische Karten“. Lerne zuerst Karten auf der Seite 'Lernen'.`
           );
           return;
         }

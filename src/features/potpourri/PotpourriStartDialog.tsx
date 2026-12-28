@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/dialog";
 import type { PotpourriPoolMode } from "./loadPotpourriCards";
 
+export const ALL_POTPOURRI_LIMIT = "all";
+
 type PotpourriStartDialogProps = {
   open: boolean;
   onOpenChange: (open: boolean) => void;
@@ -28,6 +30,7 @@ export function PotpourriStartDialog({
   onPoolModeChange,
   onStart,
 }: PotpourriStartDialogProps) {
+  const allSelected = limit === ALL_POTPOURRI_LIMIT;
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
@@ -85,12 +88,12 @@ export function PotpourriStartDialog({
               max={200}
               className="w-full rounded-md border bg-background px-3 py-2 text-sm"
               placeholder="z.B. 20"
-              value={limit}
+              value={allSelected ? "" : limit}
               onChange={(e) => onLimitChange(e.target.value)}
               aria-label="Anzahl der Potpourri-Karten"
             />
             <div className="flex flex-wrap gap-2">
-              {[10, 15, 20, 30].map((preset) => (
+              {[5, 10, 20, 50, 100].map((preset) => (
                 <Button
                   key={preset}
                   type="button"
@@ -102,6 +105,17 @@ export function PotpourriStartDialog({
                   {preset}
                 </Button>
               ))}
+              <Button
+                type="button"
+                size="sm"
+                variant={allSelected ? "default" : "outline"}
+                className="h-9"
+                onClick={() => onLimitChange(ALL_POTPOURRI_LIMIT)}
+                aria-pressed={allSelected}
+                aria-label="Alle passenden Karten"
+              >
+                Alle
+              </Button>
             </div>
           </div>
 
